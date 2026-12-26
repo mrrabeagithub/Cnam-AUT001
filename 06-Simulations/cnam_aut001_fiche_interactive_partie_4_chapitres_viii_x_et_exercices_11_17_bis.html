@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNAM UE AUT001 — Fiche Interactive : Partie 4 (Chapitres VIII à X et Exercices 11 à 17 Bis, Pages 79 à 113)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEMES (Light / Dark + Print-ready A4)
+       ========================================================================= */
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f5f8fc;
+      --surface-zebra: #f8fafd;
+      --navy: #16325b;
+      --navy-soft: #e6eef7;
+      --steel: #2563a6;
+      --steel-light: #cfe0f5;
+      --text: #1e293b;
+      --muted: #526173;
+      --border: #cfdbe8;
+      --amber-bg: #fff8e6;
+      --amber-border: #d97706;
+      --amber-text: #7c3f00;
+      --green: #146c43;
+      --green-bg: #e7f6ee;
+      --red: #b4232c;
+      --red-bg: #fdecec;
+      --highlight: #fff3a1;
+      --shadow: 0 3px 14px rgba(22, 50, 91, 0.08);
+      --radius: 10px;
+      --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-math: "Cambria Math", "STIX Two Math", "Liberation Serif", Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0d1522;
+      --surface: #152134;
+      --surface-alt: #1b2a42;
+      --surface-zebra: #19263c;
+      --navy: #93c5fd;
+      --navy-soft: #1f3352;
+      --steel: #60a5fa;
+      --steel-light: #2a4369;
+      --text: #e6edf5;
+      --muted: #9eb0c6;
+      --border: #2c3f5d;
+      --amber-bg: #332611;
+      --amber-border: #f59e0b;
+      --amber-text: #fde68a;
+      --green: #6ee7b7;
+      --green-bg: #123326;
+      --red: #fca5a5;
+      --red-bg: #3a181d;
+      --highlight: #665c00;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.52;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* =========================================================================
+       STICKY NAVIGATION TOOLBAR
+       ========================================================================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      stroke: var(--muted);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 7px 30px 7px 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--steel);
+      background: var(--surface);
+    }
+
+    #clearSearch {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .btn-primary {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    .btn-primary:hover {
+      background: #2563a6;
+      border-color: #2563a6;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--steel); }
+
+    .tab-btn.active {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    #matchInfo {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       LAYOUT & CHAPTER CARDS
+       ========================================================================= */
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid #16325b;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55em;
+      color: var(--navy);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      background: linear-gradient(90deg, #16325b 0%, #2563a6 100%);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chapter-header h2 {
+      margin: 0;
+      font-size: 1.12em;
+      font-weight: 700;
+    }
+
+    .page-tag {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .chapter-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--steel);
+      border-radius: 8px;
+      padding: 14px 16px;
+      break-inside: avoid;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02em;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .card h4 {
+      margin: 10px 0 5px;
+      font-size: 0.95em;
+      color: var(--steel);
+    }
+
+    .card p { margin: 5px 0; }
+    .card ul, .card ol { margin: 5px 0; padding-left: 20px; }
+    .card li { margin-bottom: 4px; }
+
+    .note-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .ok-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green);
+      border-left: 4px solid var(--green);
+      color: var(--green);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .err-box {
+      background: var(--red-bg);
+      border: 1px solid var(--red);
+      border-left: 4px solid var(--red);
+      color: var(--red);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .formula-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      background: var(--navy-soft);
+      border: 1px solid var(--steel-light);
+      border-radius: 7px;
+      padding: 6px 12px;
+    }
+
+    .svg-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .svg-panel svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 12px;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 180px;
+      font-size: 12.5px;
+    }
+
+    .slider-group input[type="range"] {
+      flex: 1;
+      accent-color: var(--steel);
+      cursor: pointer;
+    }
+
+    .num-input {
+      width: 66px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--font-math);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .val-pill {
+      display: inline-block;
+      min-width: 52px;
+      text-align: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sub-tab {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sub-tab.active {
+      background: var(--steel);
+      color: #ffffff;
+      border-color: var(--steel);
+    }
+
+    .info-callout {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--steel-light);
+      border-left: 4px solid var(--steel);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.94em;
+    }
+
+    .metrics-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .metric-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .metric-tile .mlbl {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .metric-tile .mval {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      font-family: var(--font-math);
+    }
+
+    /* =========================================================================
+       NATIVE HTML + CSS MATH TYPOGRAPHY (ZERO LaTeX / ZERO CDN)
+       ========================================================================= */
+    .m {
+      font-family: var(--font-math);
+      font-size: 1.07em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .m-wrap {
+      font-family: var(--font-math);
+      font-size: 1.05em;
+      line-height: 1.5;
+    }
+
+    .m var, .m-wrap var { font-style: italic; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-family: var(--font-math);
+      font-size: 0.92em;
+      line-height: 1.12;
+    }
+
+    .frac > .num {
+      padding: 0 4px 1px;
+      border-bottom: 1.15px solid currentColor;
+      text-align: center;
+    }
+
+    .frac > .den {
+      padding: 1px 4px 0;
+      text-align: center;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      font-family: var(--font-math);
+    }
+
+    .sqrt > .rad { font-size: 1.1em; margin-right: 1px; }
+    .sqrt > .radicand { border-top: 1.1px solid currentColor; padding: 1px 2px 0; }
+
+    .lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin-right: 3px;
+      font-family: var(--font-math);
+    }
+
+    .lim > .lim-sub { font-size: 0.68em; }
+
+    /* =========================================================================
+       TABLES
+       ========================================================================= */
+    .table-wrap { overflow-x: auto; margin: 6px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93em;
+    }
+
+    th {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 9px;
+      border-bottom: 2px solid var(--steel);
+    }
+
+    th:first-child { text-align: left; }
+
+    td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    td:first-child { text-align: left; }
+
+    tbody tr:nth-child(even) td { background: var(--surface-zebra); }
+
+    .col1-pos { background: var(--green-bg) !important; color: var(--green); font-weight: 700; }
+    .col1-neg { background: var(--red-bg) !important; color: var(--red); font-weight: 700; }
+    .col1-zero { background: var(--amber-bg) !important; color: var(--amber-text); font-weight: 700; }
+    .cell-active { outline: 2.5px solid #d97706; background: var(--amber-bg) !important; font-weight: 700; }
+
+    /* =========================================================================
+       QUIZ STYLES
+       ========================================================================= */
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+
+    .quiz-q p.q-title {
+      margin: 0 0 8px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    @media (max-width: 680px) {
+      .quiz-opts { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .quiz-exp {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      display: none;
+      background: var(--surface);
+      border-left: 3px solid var(--steel);
+    }
+
+    .quiz-exp.show { display: block; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.9em; }
+
+    mark.hl {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       PRINT / EXPORT PDF
+       ========================================================================= */
+    @page { size: A4 portrait; margin: 12mm; }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; font-size: 10pt !important; }
+      .toolbar, .controls-bar, .sub-tabs, #quiz-section { display: none !important; }
+      .chapter { display: block !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .chapter-header { background: #16325b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card, .svg-panel { break-inside: avoid !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Arrow Markers -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#2563a6"/>
+      </marker>
+      <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#b4232c"/>
+      </marker>
+      <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#146c43"/>
+      </marker>
+      <marker id="arrDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="currentColor"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- =======================================================================
+       STICKY TOP NAVIGATION
+       ======================================================================= -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-row">
+        <span class="brand">CNAM AUT001 • Partie 4</span>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Rechercher : Routh, marge de phase, Nyquist, classe, intégrateur, dépassement, retard pur…">
+          <button id="clearSearch" type="button" title="Effacer">×</button>
+        </div>
+        <button id="themeBtn" type="button" class="btn">Thème : Clair</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+      <div class="toolbar-row">
+        <nav class="tabs" id="chapterTabs">
+          <button type="button" class="tab-btn active" data-target="all">Tout voir</button>
+          <button type="button" class="tab-btn" data-target="sec-routh">VIII-1/2 &amp; Ex. 11 — Routh</button>
+          <button type="button" class="tab-btn" data-target="sec-ex12-15">Ex. 12–15 — Fréquentiel</button>
+          <button type="button" class="tab-btn" data-target="sec-margins">VIII-3/4 — Critères &amp; Marges</button>
+          <button type="button" class="tab-btn" data-target="sec-perf">Ch. IX &amp; Ex. 16–17 Bis</button>
+          <button type="button" class="tab-btn" data-target="sec-ch10">Ch. X — Intro Régulateurs</button>
+          <button type="button" class="tab-btn" data-target="quiz-section">Auto-évaluation (8 QCM)</button>
+        </nav>
+        <span id="matchInfo">6 modules affichés</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>CNAM UE AUT001 — Fiche Interactive de Cours (Partie 4)</h1>
+      <p>Chapitre VIII (Stabilité : Routh, Critères géométriques &amp; Marges), Chapitre IX (Performances &amp; Classes), Chapitre X (Introduction aux régulateurs) et Exercices 11 à 17 Bis — Pages 79 à 113</p>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 1 : VIII-1, VIII-2 & EX 11 — STABILITÉ & CRITÈRE DE ROUTH
+         ===================================================================== -->
+    <section class="chapter" id="sec-routh" data-ch="sec-routh">
+      <div class="chapter-header">
+        <h2>Chapitre VIII (VIII-1 &amp; VIII-2) &amp; Exercice 11 — Stabilité et Critère algébrique de Routh</h2>
+        <span class="page-tag">Pages 79 à 85</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Définition + Live Routh Calculator -->
+        <div class="card">
+          <h3>VIII-1 &amp; VIII-2. Définition &amp; Calculateur interactif du Tableau de Routh (Pages 79–81)</h3>
+          <p>Un système est <strong>stable</strong> si, en l'absence d'entrée, l'effet d'une perturbation ne provoque pas la divergence de sa sortie. En boucle fermée (<span class="m"><var>F</var>(<var>p</var>) = <var>N</var>(<var>p</var>)/<var>D</var>(<var>p</var>)</span>), la <strong>C.N.S. de stabilité</strong> est que tous les pôles de la <strong>FTBF</strong> soient à <strong>parties réelles strictement négatives</strong> ⇔ <strong>aucun changement de signe dans la 1<sup>re</sup> colonne du tableau de Routh</strong>.</p>
+          <div class="formula-row">
+            <span class="formula-box"><span class="m"><var>D</var>(<var>p</var>) = <var>a</var><sub>4</sub><var>p</var>⁴ + <var>a</var><sub>3</sub><var>p</var>³ + <var>a</var><sub>2</sub><var>p</var>² + <var>a</var><sub>1</sub><var>p</var> + <var>a</var><sub>0</sub></span></span>
+            <span class="formula-box"><span class="m"><var>b</var><sub>1</sub> = <span class="frac"><span class="num"><var>a</var><sub>n−1</sub><var>a</var><sub>n−2</sub> − <var>a</var><sub>n−3</sub><var>a</var><sub>n</sub></span><span class="den"><var>a</var><sub>n−1</sub></span></span></span></span>
+            <span class="formula-box"><span class="m"><var>c</var><sub>1</sub> = <span class="frac"><span class="num"><var>b</var><sub>1</sub><var>a</var><sub>n−3</sub> − <var>b</var><sub>2</sub><var>a</var><sub>n−1</sub></span><span class="den"><var>b</var><sub>1</sub></span></span></span></span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+            <button type="button" class="btn btn-primary" onclick="presetRouth(1,3,-3,6,1)">Ex 1 du cours (p. 81) — Instable</button>
+            <button type="button" class="btn" onclick="presetRouth(1,3,3,6,1)">Ex 2 du cours (p. 81) — Stable</button>
+            <button type="button" class="btn" onclick="presetRouth(0,0,0.125,0.75,11)">Ex 16 (p. 108) — 2e ordre</button>
+            <button type="button" class="btn" onclick="presetRouth(1,3,4,3,3)">Aperçu Prob 6 (p. 151) — Cas zéro ε</button>
+          </div>
+
+          <div class="controls-bar">
+            <span class="m"><var>a</var><sub>4</sub>=<input id="rA4" class="num-input" type="number" step="0.5" value="1"></span>
+            <span class="m"><var>a</var><sub>3</sub>=<input id="rA3" class="num-input" type="number" step="0.5" value="3"></span>
+            <span class="m"><var>a</var><sub>2</sub>=<input id="rA2" class="num-input" type="number" step="0.5" value="-3"></span>
+            <span class="m"><var>a</var><sub>1</sub>=<input id="rA1" class="num-input" type="number" step="0.5" value="6"></span>
+            <span class="m"><var>a</var><sub>0</sub>=<input id="rA0" class="num-input" type="number" step="0.5" value="1"></span>
+          </div>
+
+          <div class="table-wrap" id="routhTableWrap" style="margin-top:8px;"></div>
+          <div id="routhVerdict"></div>
+        </div>
+
+        <!-- Ex 11 : Interactive (K, m) Stability Region Explorer -->
+        <div class="card">
+          <h3>Exercice 11 — Domaine de stabilité paramétrique (<var>K</var>, <var>m</var>) &amp; Piège de la FTBO (Pages 82–85)</h3>
+          <p>Système à retour unitaire de <strong>FTBO</strong> : <span class="m"><var>C</var>(<var>p</var>) = <var>p</var>⁴ + 6<var>p</var>³ + 11<var>p</var>² + (6 + <var>K</var>)<var>p</var> + <var>mK</var> − 1</span>.</p>
+          <div class="note-box">
+            <strong>⚠️ Piège d'examen signalé dans le cahier (Pages 82–83) :</strong> ne pas appliquer Routh sur <span class="m"><var>C</var>(<var>p</var>)</span> directement ! En retour unitaire, <span class="m"><var>FTBF</var> = <var>C</var>(<var>p</var>)/[1 + <var>C</var>(<var>p</var>)]</span>, donc le polynôme caractéristique est <strong><span class="m"><var>D</var>(<var>p</var>) = 1 + <var>C</var>(<var>p</var>) = <var>p</var>⁴ + 6<var>p</var>³ + 11<var>p</var>² + (6 + <var>K</var>)<var>p</var> + <var>mK</var></span></strong>.
+          </div>
+
+          <div class="svg-panel" style="margin-top:8px;">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Paramètre <span class="m"><var>K</var></span> :</strong>
+                <input id="e11K" type="range" min="-20" max="70" step="1" value="20">
+                <span class="val-pill" id="e11KVal">K = 20</span>
+              </label>
+              <label class="slider-group">
+                <strong>Paramètre <span class="m"><var>m</var></span> :</strong>
+                <input id="e11M" type="range" min="-4" max="5" step="0.1" value="1.0">
+                <span class="val-pill" id="e11MVal">m = 1.0</span>
+              </label>
+              <button type="button" class="btn" onclick="setEx11Pt(20, 1.0)">1er quad. (stable)</button>
+              <button type="button" class="btn" onclick="setEx11Pt(-3, -1.5)">3e quad. (stable)</button>
+              <button type="button" class="btn" onclick="setEx11Pt(65, 1.0)">K &gt; 60 (instable)</button>
+            </div>
+            <svg id="ex11Svg" viewBox="0 0 600 255" width="600" height="255" aria-label="Domaine de stabilité (K, m) Exercice 11"></svg>
+            <div class="metrics-grid" id="ex11Checks"></div>
+          </div>
+          <p class="muted" style="margin-top:6px;"><strong>Conditions de Routh sur <span class="m"><var>D</var>(<var>p</var>)</span> :</strong> (1) <span class="m"><var>K</var> &lt; 60</span> ; (2) <span class="m">(60−<var>K</var>)(6+<var>K</var>) − 36<var>mK</var> &gt; 0</span> (frontière <span class="m"><var>m</var> = <span class="frac"><span class="num">(60−<var>K</var>)(<var>K</var>+6)</span><span class="den">36<var>K</var></span></span></span>) ; (3) <span class="m"><var>mK</var> &gt; 0</span> (<var>m</var> et <var>K</var> de même signe).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 : EXERCICES 12 à 15 — TRACÉS FRÉQUENTIELS (Pages 86 à 97)
+         ===================================================================== -->
+    <section class="chapter" id="sec-ex12-15" data-ch="sec-ex12-15">
+      <div class="chapter-header">
+        <h2>Exercices 12 à 15 — Circuits RC, Intersections Nyquist &amp; Tracés Bode / Black</h2>
+        <span class="page-tag">Pages 86 à 97</span>
+      </div>
+      <div class="chapter-content">
+
+        <div class="card">
+          <h3>Galerie interactive des Exercices 12, 13, 14 et 15</h3>
+          <div class="sub-tabs" id="ex1215Tabs">
+            <button type="button" class="sub-tab active" onclick="selectEx1215('ex12', this)">Ex 12 — Circuits RC (p. 86–88)</button>
+            <button type="button" class="sub-tab" onclick="selectEx1215('ex13', this)">Ex 13 — Intersections Nyquist (p. 90–93)</button>
+            <button type="button" class="sub-tab" onclick="selectEx1215('ex14', this)">Ex 14 — Ordre 4 complet (p. 94–95)</button>
+            <button type="button" class="sub-tab" onclick="selectEx1215('ex15', this)">Ex 15 a &amp; b — Bode/Nyquist/Black (p. 94–97)</button>
+          </div>
+          <div id="ex1215Container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 : VIII-3 & VIII-4 — CRITÈRES GÉOMÉTRIQUES & MARGES (Pages 98–102)
+         ===================================================================== -->
+    <section class="chapter" id="sec-margins" data-ch="sec-margins">
+      <div class="chapter-header">
+        <h2>Chapitre VIII (VIII-3 &amp; VIII-4) — Critères géométriques &amp; Marges de stabilité</h2>
+        <span class="page-tag">Pages 98 à 102</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Synchronized 3-Plane Stability Margins Simulator -->
+        <div class="card">
+          <h3>Laboratoire synchronisé : Nyquist, Bode et Black en temps réel</h3>
+          <p>Pour un système à retour unitaire de boucle ouverte <span class="m">FTBO(<var>p</var>) = <span class="frac"><span class="num"><var>K</var></span><span class="den"><var>p</var>(1 + 0,5<var>p</var>)(1 + 0,2<var>p</var>)</span></span></span>, faites varier le gain <span class="m"><var>K</var></span> pour observer simultanément les <strong>critères géométriques</strong> et les <strong>marges de stabilité</strong> dans les 3 plans :</p>
+          <div class="formula-row">
+            <span class="formula-box"><span class="m"><strong>Marge de phase :</strong> <var>M</var><sub><var>α</var></sub> = <var>π</var> + arg[FTBO(<var>ω</var><sub>0dB</sub>)]</span></span>
+            <span class="formula-box"><span class="m"><strong>Marge de gain :</strong> <var>M</var><sub>g</sub> = <span class="frac"><span class="num">1</span><span class="den">|FTBO(<var>ω</var><sub>ox</sub>)|</span></span> &nbsp;⇔&nbsp; <var>M</var><sub>g,dB</sub> = −|FTBO(<var>ω</var><sub>ox</sub>)|<sub>dB</sub></span></span>
+          </div>
+
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Gain en boucle ouverte <span class="m"><var>K</var></span> :</strong>
+                <input id="stabK" type="range" min="0.4" max="12.0" step="0.1" value="1.7">
+                <span class="val-pill" id="stabKVal">K = 1.7</span>
+              </label>
+              <button type="button" class="btn btn-primary" onclick="setStabK(1.7)">Bon degré (M_α≈45°, M_g≈12dB)</button>
+              <button type="button" class="btn" onclick="setStabK(7.0)">Juste instable (K = 7)</button>
+              <button type="button" class="btn" onclick="setStabK(10.5)">Instable (K = 10,5)</button>
+            </div>
+            <div class="grid-3" style="width:100%;">
+              <div style="text-align:center;">
+                <strong style="font-size:12px; color:var(--navy);">a) Nyquist (laisser −1 à GAUCHE)</strong>
+                <svg id="labNyqSvg" viewBox="0 0 230 190" width="230" height="190"></svg>
+              </div>
+              <div style="text-align:center;">
+                <strong style="font-size:12px; color:var(--navy);">b) Bode (gain &lt; 0 dB à ω_ox)</strong>
+                <svg id="labBodeSvg" viewBox="0 0 230 190" width="230" height="190"></svg>
+              </div>
+              <div style="text-align:center;">
+                <strong style="font-size:12px; color:var(--navy);">c) Black (laisser −180° à DROITE)</strong>
+                <svg id="labBlackSvg" viewBox="0 0 230 190" width="230" height="190"></svg>
+              </div>
+            </div>
+            <div class="metrics-grid" id="labMetrics"></div>
+          </div>
+
+          <!-- Remarques Pages 101-102 + Dominant poles sector -->
+          <div class="grid-2" style="margin-top:8px;">
+            <div class="ok-box">
+              <strong>Repères de réglage du cours (Pages 101–102) :</strong>
+              <ul style="margin:4px 0;">
+                <li>Système stable ⇒ <strong><span class="m"><var>M</var><sub><var>α</var></sub> &gt; 0</span> et <span class="m"><var>M</var><sub>g</sub> &gt; 0</span></strong>.</li>
+                <li>Bon degré de stabilité : <strong><span class="m"><var>M</var><sub><var>α</var></sub> = 45°</span></strong> et <strong><span class="m"><var>M</var><sub>g</sub> = 12 dB</span></strong> (dépassement ≈ 15 %).</li>
+                <li>2<sup>e</sup> ordre : choix convenable <strong><span class="m"><var>ξ</var> = 0,7</span> (<span class="m"><var>α</var> = 45°</span> ⇒ <span class="m"><var>D</var>% = 4,67</span>)</strong> ; éviter de descendre sous <span class="m"><var>ξ</var> = 0,5</span> (<span class="m"><var>α</var> = 30°</span>).</li>
+                <li>Comparatif p. 101 : <span class="m"><var>ξ</var>=0,9</span> (<span class="m"><var>α</var>=64°</span> ⇒ <span class="m"><var>D</var>%=0,15</span>) · <span class="m"><var>ξ</var>=0,3</span> (<span class="m"><var>α</var>=17°</span> ⇒ <span class="m"><var>D</var>%=37</span>).</li>
+              </ul>
+            </div>
+            <div class="svg-panel">
+              <strong style="font-size:12px; color:var(--navy);">Domaine des pôles dominants dans le plan complexe (Page 102)</strong>
+              <svg viewBox="0 0 260 145" width="260" height="145" aria-label="Domaine des pôles dominants">
+                <line x1="25" y1="74" x2="245" y2="74" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+                <line x1="185" y1="138" x2="185" y2="10" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+                <text x="238" y="66" text-anchor="end" font-size="10" fill="currentColor">Re</text>
+                <text x="192" y="18" font-size="10" fill="currentColor">Im (X)</text>
+                <!-- Sector 30° to 45° from imaginary axis -->
+                <path d="M185,74 L147,9 A75,75 0 0,0 132,21 Z" fill="#2563a6" opacity="0.28"/>
+                <path d="M185,74 L147,139 A75,75 0 0,1 132,127 Z" fill="#2563a6" opacity="0.28"/>
+                <line x1="185" y1="74" x2="147" y2="9" stroke="#b4232c" stroke-width="1.5"/>
+                <line x1="185" y1="74" x2="132" y2="21" stroke="#146c43" stroke-width="1.6"/>
+                <line x1="185" y1="74" x2="147" y2="139" stroke="#b4232c" stroke-width="1.5"/>
+                <line x1="185" y1="74" x2="132" y2="127" stroke="#146c43" stroke-width="1.6"/>
+                <text x="141" y="16" text-anchor="end" font-size="9.5" font-weight="700" fill="#b4232c">30° (ξ=0,5)</text>
+                <text x="126" y="36" text-anchor="end" font-size="9.5" font-weight="700" fill="#146c43">45° (ξ=0,7)</text>
+                <text x="26" y="66" font-size="9" fill="#526173">Zone stable (Re &lt; 0)</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 : CHAPITRE IX & EXERCICES 16, 17, 17 BIS (Pages 102–111)
+         ===================================================================== -->
+    <section class="chapter" id="sec-perf" data-ch="sec-perf">
+      <div class="chapter-header">
+        <h2>Chapitre IX &amp; Exercices 16, 17 et 17 Bis — Performances, Précision &amp; Retard pur</h2>
+        <span class="page-tag">Pages 102 à 111</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Interactive System Class & Error Coefficients Explorer -->
+        <div class="card">
+          <h3>IX-1 à IX-3. Testeur interactif des classes d'erreur et du rejet de perturbations (Pages 102–107)</h3>
+          <div class="formula-row">
+            <span class="formula-box"><span class="m"><span class="frac"><span class="num"><var>ε</var>(<var>p</var>)</span><span class="den"><var>E</var>(<var>p</var>)</span></span> = <span class="frac"><span class="num">1</span><span class="den">1 + <var>B</var>(<var>p</var>)·<var>G</var>(<var>p</var>)</span></span></span></span>
+            <span class="formula-box"><span class="m"><var>ε</var><sub>s</sub> = <span class="lim"><span>lim</span><span class="lim-sub"><var>p</var>→0</span></span> [<var>p</var> · <var>ε</var>(<var>p</var>)]</span></span>
+            <span class="formula-box"><span class="m"><var>K</var><sub>p</sub> = lim <var>BG</var> · <var>K</var><sub>v</sub> = lim <var>pBG</var> · <var>K</var><sub>a</sub> = lim <var>p</var>²<var>BG</var></span></span>
+          </div>
+
+          <div class="controls-bar" style="margin-top:8px;">
+            <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+              <strong>Classe <span class="m"><var>α</var></span> :</strong>
+              <button type="button" class="sub-tab active" id="clsBtn0" onclick="setSysClass(0)">Classe 0</button>
+              <button type="button" class="sub-tab" id="clsBtn1" onclick="setSysClass(1)">Classe 1 (1/p)</button>
+              <button type="button" class="sub-tab" id="clsBtn2" onclick="setSysClass(2)">Classe 2 (1/p²)</button>
+              <button type="button" class="sub-tab" id="clsBtn3" onclick="setSysClass(3)">Classe ≥ 3</button>
+            </div>
+            <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+              <strong>Entrée :</strong>
+              <button type="button" class="sub-tab active" id="inpBtn0" onclick="setSysInp(0)">Échelon (a/p)</button>
+              <button type="button" class="sub-tab" id="inpBtn1" onclick="setSysInp(1)">Rampe (a/p²)</button>
+              <button type="button" class="sub-tab" id="inpBtn2" onclick="setSysInp(2)">Accélération (a/p³)</button>
+            </div>
+            <label class="slider-group" style="flex:1 1 150px;">
+              <strong>Gain <span class="m"><var>A</var></span> :</strong>
+              <input id="clsGain" type="range" min="1" max="50" step="1" value="10">
+              <span class="val-pill" id="clsGainVal">A = 10</span>
+            </label>
+          </div>
+
+          <div class="table-wrap" style="margin-top:8px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Signal d'entrée (<span class="m"><var>a</var> = 1</span>)</th>
+                  <th>Classe 0 (<span class="m"><var>α</var>=0</span>)</th>
+                  <th>Classe 1 (<span class="m"><var>α</var>=1</span>)</th>
+                  <th>Classe 2 (<span class="m"><var>α</var>=2</span>)</th>
+                  <th>Classe ≥ 3 (<span class="m"><var>α</var>≥3</span>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Échelon de position</strong> <span class="m"><var>u</var>(<var>t</var>) = <var>a</var></span></td>
+                  <td id="cell-0-0" class="m"><var>ε</var><sub>p</sub> = <span class="frac"><span class="num"><var>a</var></span><span class="den">1 + <var>K</var><sub>p</sub></span></span></td>
+                  <td id="cell-1-0" style="color:var(--green); font-weight:700;">0</td>
+                  <td id="cell-2-0" style="color:var(--green); font-weight:700;">0</td>
+                  <td id="cell-3-0" style="color:var(--green); font-weight:700;">0</td>
+                </tr>
+                <tr>
+                  <td><strong>Échelon de vitesse</strong> <span class="m"><var>u</var>(<var>t</var>) = <var>a</var>·<var>t</var></span></td>
+                  <td id="cell-0-1" style="color:var(--red); font-weight:700;">∞ (diverge)</td>
+                  <td id="cell-1-1" class="m"><var>ε</var><sub>v</sub> = <span class="frac"><span class="num"><var>a</var></span><span class="den"><var>K</var><sub>v</sub></span></span></td>
+                  <td id="cell-2-1" style="color:var(--green); font-weight:700;">0</td>
+                  <td id="cell-3-1" style="color:var(--green); font-weight:700;">0</td>
+                </tr>
+                <tr>
+                  <td><strong>Échelon d'accélération</strong> <span class="m"><var>u</var>(<var>t</var>) = ½<var>a</var>·<var>t</var>²</span></td>
+                  <td id="cell-0-2" style="color:var(--red); font-weight:700;">∞ (diverge)</td>
+                  <td id="cell-1-2" style="color:var(--red); font-weight:700;">∞ (diverge)</td>
+                  <td id="cell-2-2" class="m"><var>ε</var><sub>a</sub> = <span class="frac"><span class="num"><var>a</var></span><span class="den"><var>K</var><sub>a</sub></span></span></td>
+                  <td id="cell-3-2" style="color:var(--green); font-weight:700;">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="info-callout" id="clsVerdict"></div>
+          <div class="ok-box" style="margin-top:8px;">
+            <strong>IX-3. Perturbations (Pages 106–107) :</strong> les intégrateurs placés en <strong>amont</strong> de la perturbation (dans <span class="m"><var>G</var><sub>1</sub>(<var>p</var>)</span> avant le sommateur de <span class="m"><var>P</var></span>) éliminent son effet en régime permanent : <strong>1 intégration (classe 1)</strong> rejette une perturbation constante ; <strong>2 intégrations (classe 2)</strong> rejettent une perturbation en rampe.
+          </div>
+        </div>
+
+        <!-- Ex 16 & Ex 17 Interactive Sizing -->
+        <div class="grid-2">
+          <!-- Ex 16 -->
+          <div class="card">
+            <h3>Exercice 16 — Erreur de position &amp; Routh (Pages 107–108)</h3>
+            <p>Système à retour unitaire de FTBO : <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">10</span><span class="den">(1 + ½<var>p</var>)(1 + ¼<var>p</var>)</span></span></span>.</p>
+            <ul>
+              <li><strong>1) Erreur de position</strong> (<span class="m"><var>E</var>(<var>p</var>) = 1/<var>p</var></span>) :
+                <span class="m"><var>K</var><sub>p</sub> = 10 ⇒ <var>ε</var><sub>pos</sub> = <span class="frac"><span class="num">1</span><span class="den">1 + 10</span></span> = <span class="frac"><span class="num">1</span><span class="den">11</span></span> ≈ <strong>0,09</strong></span>.
+              </li>
+              <li><strong>2) Stabilité en B.F. :</strong>
+                <span class="m"><var>F</var>(<var>p</var>) = <span class="frac"><span class="num">10</span><span class="den">⅛<var>p</var>² + ¾<var>p</var> + 11</span></span></span>.
+                1<sup>re</sup> colonne de Routh : <span class="m">(⅛ ; ¾ ; 11)</span> tous positifs ⇒ <strong>Stable en B.F. ✓</strong>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Ex 17 Interactive Overshoot -> Gain Calculator -->
+          <div class="card">
+            <h3>Exercice 17 — Réglage de <var>K</var> par dépassement <var>D</var>% (Pages 108–110)</h3>
+            <p>Retour unitaire, <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num"><var>K</var></span><span class="den">(1+<var>p</var>)(1+2<var>p</var>)</span></span> ⇒ <var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>K</var>/2</span><span class="den"><var>p</var>² + (3/2)<var>p</var> + (<var>K</var>+1)/2</span></span></span>.</p>
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Dépassement souhaité <span class="m"><var>D</var>%</span> :</strong>
+                <input id="e17D" type="range" min="2" max="50" step="1" value="20">
+                <span class="val-pill" id="e17DVal">20 %</span>
+              </label>
+              <button type="button" class="btn btn-primary" onclick="document.getElementById('e17D').value=20; updateEx17();">Énoncé (20 %)</button>
+            </div>
+            <div class="metrics-grid" id="e17Metrics" style="margin-top:8px;"></div>
+            <p class="muted" style="margin-top:6px;">Formules : <span class="m"><var>ξ</var> = <span class="sqrt"><span class="rad">√</span><span class="radicand"><span class="frac"><span class="num">ln²(<var>D</var>)</span><span class="den"><var>π</var>²+ln²(<var>D</var>)</span></span></span></span></span> · <span class="m"><var>ω</var><sub>n</sub> = <span class="frac"><span class="num">3</span><span class="den">4<var>ξ</var></span></span></span> · <span class="m"><var>K</var> = 2<var>ω</var><sub>n</sub>² − 1</span> · <span class="m"><var>ε</var><sub>p</sub> = <span class="frac"><span class="num">1</span><span class="den">1+<var>K</var></span></span></span>.</p>
+          </div>
+        </div>
+
+        <!-- Ex 17 Bis : Interactive Pure Delay Bode & Margins Analyzer -->
+        <div class="card">
+          <h3>Exercice 17 Bis — Système avec retard pur <var>e</var><sup>−5<var>p</var></sup> : Bode &amp; Marges (Pages 110–111)</h3>
+          <p>FTBO à retour unitaire : <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">0,733 · <var>e</var><sup>−5<var>p</var></sup></span><span class="den">1 + 21,4<var>p</var></span></span></span>. Le retard pur ne modifie pas le gain (<span class="m">|<var>e</var><sup>−<var>jωτ</var><sub>d</sub></sup>| = 1</span>) mais ajoute un déphasage linéaire <span class="m">−<var>ωτ</var><sub>d</sub></span> (en rad) qui fait chuter rapidement la phase !</p>
+
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Gain <span class="m"><var>K</var><sub>0</sub></span> :</strong>
+                <input id="d17K" type="range" min="0.3" max="8.0" step="0.05" value="0.733">
+                <span class="val-pill" id="d17KVal">0.733</span>
+              </label>
+              <label class="slider-group">
+                <strong>Retard pur <span class="m"><var>τ</var><sub>d</sub></span> :</strong>
+                <input id="d17Td" type="range" min="0" max="15" step="0.5" value="5">
+                <span class="val-pill" id="d17TdVal">5.0 s</span>
+              </label>
+              <button type="button" class="btn btn-primary" onclick="resetEx17Bis()">Valeurs du cours (0,733 ; 5 s)</button>
+            </div>
+            <svg id="ex17BisSvg" viewBox="0 0 640 315" width="640" height="315" aria-label="Bode avec retard pur Ex 17 Bis"></svg>
+            <div class="metrics-grid" id="ex17BisMetrics"></div>
+          </div>
+
+          <h4>Tableau de valeurs complet du cours (Page 111)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ω (rad/s)</th><th>0,001</th><th>0,005</th><th>0,01</th><th>0,02</th><th>0,0467 (ω_b)</th><th>0,1</th><th>0,2</th><th>0,35 (≈−π)</th><th>0,7</th><th>1</th><th>10</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>|H| (dB)</strong></td><td>−2,7</td><td>−2,75</td><td>−2,89</td><td>−3,43</td><td><strong>−5,7</strong></td><td>−10</td><td>−15,3</td><td><strong>−20,3</strong></td><td>−26,23</td><td>−29,3</td><td>−49,3</td>
+                </tr>
+                <tr>
+                  <td><strong>arg (°)</strong></td><td>−1,5°</td><td>−7,54°</td><td>−15°</td><td>−29°</td><td><strong>−58°</strong></td><td>−93°</td><td>−134°</td><td><strong>−162°</strong></td><td>−286°</td><td>−373°</td><td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 : CHAPITRE X — INTRODUCTION AUX RÉGULATEURS (Pages 112–113)
+         ===================================================================== -->
+    <section class="chapter" id="sec-ch10" data-ch="sec-ch10">
+      <div class="chapter-header">
+        <h2>Chapitre X (Introduction) — Étude des régulateurs analogiques</h2>
+        <span class="page-tag">Pages 112 à 113</span>
+      </div>
+      <div class="chapter-content">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Pourquoi des correcteurs &amp; Objectifs (Page 112)</h3>
+            <h4>Chaque système a sa propre personnalité :</h4>
+            <ul>
+              <li>il est <strong>mal amorti</strong> et oscille trop longtemps sous l'effet d'une perturbation ;</li>
+              <li>il est au contraire <strong>trop lent</strong>, sa propre inertie est très importante ;</li>
+              <li>il a tendance à <strong>dériver</strong>, sa sortie diverge alors que son entrée est constante.</li>
+            </ul>
+            <h4>L'objectif d'un correcteur :</h4>
+            <ol>
+              <li>Améliorer en priorité la <strong>stabilité</strong>, puis s'occuper de la bonne <strong>rapidité</strong> de contre-réaction.</li>
+              <li>Obliger le système à suivre au plus près la consigne (<span class="m"><var>ε</var><sub>s</sub> → 0</span>) et à gommer l'effet des perturbations (<strong>Régulation</strong>).</li>
+            </ol>
+            <div class="note-box">
+              <strong>Remarque (Rq) :</strong> pour l'étude de ces correcteurs, il faudra toujours se ramener au schéma bloc équivalent avec <strong>retour unitaire</strong>.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>X-1. Principes &amp; Architecture à retour unitaire (Page 113)</h3>
+            <p>Le régulateur <span class="m"><var>H</var>(<var>p</var>)</span> introduit dans la chaîne directe d'action assure au processus <span class="m"><var>F</var>(<var>p</var>)</span> des performances satisfaisantes :</p>
+            <div class="svg-panel">
+              <svg viewBox="0 0 460 115" width="460" height="115" aria-label="Architecture régulateur retour unitaire">
+                <line x1="6" y1="38" x2="54" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+                <text x="24" y="30" font-size="11" fill="currentColor">e(t)</text>
+                <text x="46" y="30" font-size="11" fill="#146c43">+</text>
+                <circle cx="66" cy="38" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+                <line x1="76" y1="38" x2="122" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+                <text x="99" y="30" text-anchor="middle" font-size="11" font-style="italic" fill="currentColor">ε(t)</text>
+                <rect x="124" y="16" width="112" height="44" rx="6" fill="#fff8e6" stroke="#d97706" stroke-width="1.8"/>
+                <text x="180" y="35" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3f00">H(p)</text>
+                <text x="180" y="50" text-anchor="middle" font-size="9.5" fill="#7c3f00">(Régulateur)</text>
+                <line x1="236" y1="38" x2="274" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+                <rect x="276" y="16" width="106" height="44" rx="6" fill="#e6eef7" stroke="#16325b" stroke-width="1.8"/>
+                <text x="329" y="35" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16325b">F(p)</text>
+                <text x="329" y="50" text-anchor="middle" font-size="9.5" fill="#526173">(Système)</text>
+                <line x1="382" y1="38" x2="448" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+                <text x="426" y="30" font-size="11" font-weight="700" fill="currentColor">S(p)</text>
+                <circle cx="408" cy="38" r="3" fill="#16325b"/>
+                <polyline points="408,38 408,92 66,92 66,50" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+                <text x="74" y="64" font-size="12" fill="#b4232c">−</text>
+                <text x="237" y="106" text-anchor="middle" font-size="10" fill="#526173">Retour unitaire négatif</text>
+              </svg>
+            </div>
+            <p style="margin-top:8px;">Les régulateurs les plus courants sont à actions : <strong>Proportionnelle (P)</strong>, <strong>Intégrale (I)</strong> et <strong>Dérivée (D)</strong>.</p>
+            <p class="muted"><em>Combinaisons possibles (annotations cahier &amp; tableau blanc) :</em> <strong>PI</strong> (mis en évidence), PD, ID, PID — détaillés dans la <strong>Partie 5</strong> (Pages 114–152).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6 : AUTO-ÉVALUATION RAPIDE (8 QCM — PAGES 79 à 113)
+         ===================================================================== -->
+    <section class="chapter" id="quiz-section" data-ch="quiz-section">
+      <div class="chapter-header">
+        <h2>Auto-évaluation rapide — Partie 4 (8 QCM, Pages 79 à 113)</h2>
+        <span class="page-tag" id="quizScoreTag">Score : 0 / 8</span>
+      </div>
+      <div class="chapter-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <p class="muted" style="margin:0;">Vérifiez votre maîtrise de la stabilité (Routh, critères géométriques, marges) et des performances (classes, erreurs, retard pur).</p>
+          <button type="button" class="btn" onclick="resetQuiz()">Réinitialiser le quiz</button>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <footer>
+      CNAM — UE AUT001 : Fiche Interactive Partie 4 (Chapitres VIII à X et Exercices 11 à 17 Bis, Pages 79 à 113) • 100 % autonome (HTML/CSS/SVG natif, prêt pour impression PDF).
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. NAVIGATION, THEME & LIVE SEARCH WITH HIGHLIGHTING
+       ========================================================================= */
+    const tabs = document.querySelectorAll('#chapterTabs .tab-btn');
+    const chapters = document.querySelectorAll('.chapter');
+    const matchInfo = document.getElementById('matchInfo');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const themeBtn = document.getElementById('themeBtn');
+    let activeTab = 'all';
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.target;
+        applyFilter();
+      });
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.dataset.theme === 'dark';
+      html.dataset.theme = isDark ? 'light' : 'dark';
+      themeBtn.textContent = isDark ? 'Thème : Clair' : 'Thème : Sombre';
+    });
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.hl').forEach(m => {
+        const p = m.parentNode;
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        p.normalize();
+      });
+    }
+
+    function highlightIn(root, q) {
+      if (!q) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => {
+          if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const t = n.parentNode && n.parentNode.tagName;
+          if (['SCRIPT', 'STYLE', 'MARK', 'SVG', 'TEXT', 'INPUT', 'BUTTON'].includes(t)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp('(' + esc + ')', 'gi');
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n => {
+        if (re.test(n.nodeValue)) {
+          const span = document.createElement('span');
+          span.innerHTML = n.nodeValue.replace(re, '<mark class="hl">$1</mark>');
+          n.parentNode.replaceChild(span, n);
+          while (span.firstChild) span.parentNode.insertBefore(span.firstChild, span);
+          span.remove();
+        }
+      });
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearch.style.display = q ? 'inline-block' : 'none';
+      clearHighlights();
+      let shown = 0;
+      chapters.forEach(ch => {
+        const tabOk = activeTab === 'all' || ch.dataset.ch === activeTab;
+        const textOk = !q || ch.textContent.toLowerCase().includes(q);
+        if (tabOk && textOk) {
+          ch.classList.remove('hidden');
+          if (q) highlightIn(ch, searchInput.value.trim());
+          shown++;
+        } else {
+          ch.classList.add('hidden');
+        }
+      });
+      matchInfo.textContent = shown + (shown > 1 ? ' modules affichés' : ' module affiché');
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    clearSearch.addEventListener('click', () => { searchInput.value = ''; applyFilter(); searchInput.focus(); });
+
+    /* =========================================================================
+       2. LIVE ROUTH ARRAY CALCULATOR (Pages 79–81, 108, 151)
+       ========================================================================= */
+    window.presetRouth = function(a4, a3, a2, a1, a0) {
+      document.getElementById('rA4').value = a4;
+      document.getElementById('rA3').value = a3;
+      document.getElementById('rA2').value = a2;
+      document.getElementById('rA1').value = a1;
+      document.getElementById('rA0').value = a0;
+      computeRouth();
+    };
+
+    function fmtNum(v) {
+      if (Math.abs(v) < 1e-9) return '0';
+      if (Math.abs(v - Math.round(v)) < 1e-6) return Math.round(v).toString();
+      return v.toFixed(3).replace(/\.?0+$/, '');
+    }
+
+    function computeRouth() {
+      const raw = [
+        parseFloat(document.getElementById('rA4').value) || 0,
+        parseFloat(document.getElementById('rA3').value) || 0,
+        parseFloat(document.getElementById('rA2').value) || 0,
+        parseFloat(document.getElementById('rA1').value) || 0,
+        parseFloat(document.getElementById('rA0').value) || 0
+      ];
+      // Trim leading zeros to find true degree n
+      let start = 0;
+      while (start < raw.length - 1 && Math.abs(raw[start]) < 1e-12) start++;
+      const coeffs = raw.slice(start);
+      const deg = coeffs.length - 1;
+
+      if (deg < 1) {
+        document.getElementById('routhTableWrap').innerHTML = '<p class="muted">Entrez un polynôme de degré au moins 1.</p>';
+        document.getElementById('routhVerdict').innerHTML = '';
+        return;
+      }
+
+      const cols = Math.ceil((deg + 1) / 2);
+      const rows = [];
+      const r0 = [], r1 = [];
+      for (let i = 0; i < cols; i++) {
+        r0.push(coeffs[2 * i] !== undefined ? coeffs[2 * i] : 0);
+        r1.push(coeffs[2 * i + 1] !== undefined ? coeffs[2 * i + 1] : 0);
+      }
+      rows.push({ pow: deg, vals: r0, eps: false });
+      rows.push({ pow: deg - 1, vals: r1, eps: false });
+
+      let hadZero = false;
+      for (let r = 2; r <= deg; r++) {
+        const prev1 = rows[r - 1].vals;
+        const prev2 = rows[r - 2].vals;
+        let pivot = prev1[0];
+        let usedEps = false;
+        if (Math.abs(pivot) < 1e-9) {
+          pivot = 1e-4; // epsilon -> 0+
+          usedEps = true;
+          hadZero = true;
+          rows[r - 1].eps = true;
+        }
+        const cur = [];
+        for (let c = 0; c < cols; c++) {
+          const b = prev2[c + 1] !== undefined ? prev2[c + 1] : 0;
+          const d = prev1[c + 1] !== undefined ? prev1[c + 1] : 0;
+          cur.push((pivot * b - prev2[0] * d) / pivot);
+        }
+        rows.push({ pow: deg - r, vals: cur, eps: false, fromEps: usedEps });
+      }
+
+      // Count sign changes in column 1
+      let signChanges = 0;
+      let prevSign = Math.sign(rows[0].vals[0]);
+      for (let i = 1; i < rows.length; i++) {
+        const v = rows[i].eps ? 1e-4 : rows[i].vals[0];
+        const s = Math.sign(v);
+        if (s !== 0 && prevSign !== 0 && s !== prevSign) signChanges++;
+        if (s !== 0) prevSign = s;
+      }
+
+      let tbl = `<table><thead><tr><th>Puissance</th><th>Colonne 1 (Signes)</th>`;
+      for (let c = 1; c < cols; c++) tbl += `<th>Colonne ${c + 1}</th>`;
+      tbl += `</tr></thead><tbody>`;
+
+      rows.forEach(row => {
+        const v0 = row.vals[0];
+        const cls = row.eps ? 'col1-zero' : (v0 > 1e-9 ? 'col1-pos' : (v0 < -1e-9 ? 'col1-neg' : 'col1-zero'));
+        const lbl0 = row.eps ? '0 → ε (0⁺)' : fmtNum(v0);
+        tbl += `<tr><td><strong><span class="m"><var>p</var><sup>${row.pow}</sup></span></strong></td><td class="${cls} m">${lbl0}</td>`;
+        for (let c = 1; c < cols; c++) {
+          tbl += `<td class="m">${fmtNum(row.vals[c])}</td>`;
+        }
+        tbl += `</tr>`;
+      });
+      tbl += `</tbody></table>`;
+      document.getElementById('routhTableWrap').innerHTML = tbl;
+
+      const vd = document.getElementById('routhVerdict');
+      if (signChanges > 0) {
+        vd.innerHTML = `<div class="err-box"><strong>✗ Système INSTABLE :</strong> ${signChanges} changement(s) de signe dans la 1<sup>re</sup> colonne (soit ${signChanges} pôle(s) à partie réelle strictement positive).</div>`;
+      } else if (hadZero) {
+        vd.innerHTML = `<div class="note-box"><strong>⚠ Système MARGINALEMENT STABLE (cas particulier zéro → ε → 0⁺) :</strong> aucun changement de signe après substitution, présence de pôles sur l'axe imaginaire (ex. Prob. 6, p. 151).</div>`;
+      } else {
+        vd.innerHTML = `<div class="ok-box"><strong>✓ Système STABLE :</strong> tous les éléments de la 1<sup>re</sup> colonne sont de même signe (aucun changement de signe).</div>`;
+      }
+    }
+
+    ['rA4', 'rA3', 'rA2', 'rA1', 'rA0'].forEach(id => document.getElementById(id).addEventListener('input', computeRouth));
+    computeRouth();
+
+    /* =========================================================================
+       3. EX 11 : INTERACTIVE (K, m) STABILITY REGION EXPLORER (Pages 82–85)
+       ========================================================================= */
+    window.setEx11Pt = function(k, m) {
+      document.getElementById('e11K').value = k;
+      document.getElementById('e11M').value = m;
+      drawEx11();
+    };
+
+    function drawEx11() {
+      const K = parseFloat(document.getElementById('e11K').value);
+      const m = parseFloat(document.getElementById('e11M').value);
+      document.getElementById('e11KVal').textContent = 'K = ' + K;
+      document.getElementById('e11MVal').textContent = 'm = ' + m.toFixed(1);
+
+      // Plane: K in [-25, 75] -> x in [45, 575] ; m in [-4.5, 5.5] -> y in [235, 18]
+      const xOf = k => 45 + ((k + 25) / 100) * 530;
+      const yOf = mv => 235 - ((mv + 4.5) / 10) * 217;
+      const x0 = xOf(0), y0 = yOf(0);
+
+      let html = `
+        <line x1="35" y1="${y0.toFixed(1)}" x2="585" y2="${y0.toFixed(1)}" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+        <line x1="${x0.toFixed(1)}" y1="242" x2="${x0.toFixed(1)}" y2="12" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+        <text x="582" y="${(y0 - 6).toFixed(1)}" text-anchor="end" font-size="11" font-style="italic" fill="currentColor">K</text>
+        <text x="${(x0 + 8).toFixed(1)}" y="20" font-size="11" font-style="italic" fill="currentColor">m</text>
+      `;
+
+      // Shaded stable region Q1: 0 < K < 60, 0 < m < (60-K)(K+6)/(36K)
+      let polyQ1 = `M ${xOf(0).toFixed(1)} ${yOf(0).toFixed(1)} L ${xOf(0).toFixed(1)} ${yOf(5.3).toFixed(1)}`;
+      for (let k = 2.0; k <= 60; k += 1) {
+        const mv = Math.min(5.3, ((60 - k) * (k + 6)) / (36 * k));
+        polyQ1 += ` L ${xOf(k).toFixed(1)} ${yOf(mv).toFixed(1)}`;
+      }
+      polyQ1 += ` L ${xOf(60).toFixed(1)} ${yOf(0).toFixed(1)} Z`;
+
+      // Shaded stable region Q3: -6 < K < 0, (60-K)(K+6)/(36K) < m < 0
+      let polyQ3 = `M ${xOf(-6).toFixed(1)} ${yOf(0).toFixed(1)}`;
+      for (let k = -6; k <= -1.2; k += 0.3) {
+        const mv = Math.max(-4.3, ((60 - k) * (k + 6)) / (36 * k));
+        polyQ3 += ` L ${xOf(k).toFixed(1)} ${yOf(mv).toFixed(1)}`;
+      }
+      polyQ3 += ` L ${xOf(0).toFixed(1)} ${yOf(-4.3).toFixed(1)} L ${xOf(0).toFixed(1)} ${yOf(0).toFixed(1)} Z`;
+
+      html += `<path d="${polyQ1}" fill="#146c43" opacity="0.20"/>
+               <path d="${polyQ3}" fill="#146c43" opacity="0.20"/>`;
+
+      // Boundary curves
+      let cPos = '', cNeg = '';
+      for (let k = 2.0; k <= 72; k += 1) {
+        const mv = ((60 - k) * (k + 6)) / (36 * k);
+        if (mv <= 5.4 && mv >= -4.4) cPos += (cPos ? 'L ' : 'M ') + xOf(k).toFixed(1) + ' ' + yOf(mv).toFixed(1) + ' ';
+      }
+      for (let k = -24; k <= -1.2; k += 0.4) {
+        const mv = ((60 - k) * (k + 6)) / (36 * k);
+        if (mv <= 5.4 && mv >= -4.4) cNeg += (cNeg ? 'L ' : 'M ') + xOf(k).toFixed(1) + ' ' + yOf(mv).toFixed(1) + ' ';
+      }
+      html += `<path d="${cPos}" fill="none" stroke="#b4232c" stroke-width="2.2"/>
+               <path d="${cNeg}" fill="none" stroke="#b4232c" stroke-width="2.2"/>
+               <circle cx="${xOf(60).toFixed(1)}" cy="${y0.toFixed(1)}" r="3.2" fill="#b4232c"/>
+               <text x="${xOf(60).toFixed(1)}" y="${(y0 + 15).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#b4232c">K = 60</text>
+               <circle cx="${xOf(-6).toFixed(1)}" cy="${y0.toFixed(1)}" r="3.2" fill="#b4232c"/>
+               <text x="${xOf(-6).toFixed(1)}" y="${(y0 - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#b4232c">−6</text>
+               <text x="${xOf(36).toFixed(1)}" y="${yOf(0.42).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#146c43">Zone stable (Q1)</text>
+               <text x="${xOf(-17).toFixed(1)}" y="${yOf(-2.4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#146c43">Q3 (−6&lt;K&lt;0)</text>
+               <line x1="${xOf(-10).toFixed(1)}" y1="${yOf(-2.5).toFixed(1)}" x2="${xOf(-2.5).toFixed(1)}" y2="${yOf(-2.5).toFixed(1)}" stroke="#146c43" stroke-width="1.3" marker-end="url(#arrGreen)"/>`;
+
+      // Check 3 Routh conditions
+      const cond1 = (60 - K) / 6;
+      const cond2Num = (60 - K) * (6 + K) - 36 * m * K;
+      const cond2 = (60 - K) !== 0 ? cond2Num / (60 - K) : -1;
+      const cond3 = m * K;
+      const ok1 = cond1 > 0, ok2 = cond2 > 0, ok3 = cond3 > 0;
+      const stable = ok1 && ok2 && ok3;
+
+      const px = xOf(K), py = yOf(m);
+      const flipLeft = px > 480 || (K < 0 && px > 125 && px < 190);
+      const lx = flipLeft ? px - 9 : px + 9;
+      const ly = Math.max(18, py - 8);
+      const anchor = flipLeft ? 'end' : 'start';
+      html += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="${stable ? '#146c43' : '#b4232c'}" stroke="#fff" stroke-width="1.6"/>
+               <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="${stable ? '#146c43' : '#b4232c'}" style="paint-order:stroke; stroke:var(--surface-alt); stroke-width:3px;">(${K}, ${m.toFixed(1)})</text>`;
+
+      document.getElementById('ex11Svg').innerHTML = html;
+      document.getElementById('ex11Checks').innerHTML = `
+        <div class="metric-tile" style="border-color:${ok1 ? 'var(--green)' : 'var(--red)'};"><span class="mlbl">Cond. 1 : (60−K)/6 &gt; 0</span><span class="mval" style="color:${ok1 ? 'var(--green)' : 'var(--red)'};">${cond1.toFixed(2)} ${ok1 ? '✓' : '✗'}</span></div>
+        <div class="metric-tile" style="border-color:${ok2 ? 'var(--green)' : 'var(--red)'};"><span class="mlbl">Cond. 2 : [(60−K)(6+K)−36mK]/(60−K)</span><span class="mval" style="color:${ok2 ? 'var(--green)' : 'var(--red)'};">${cond2.toFixed(2)} ${ok2 ? '✓' : '✗'}</span></div>
+        <div class="metric-tile" style="border-color:${ok3 ? 'var(--green)' : 'var(--red)'};"><span class="mlbl">Cond. 3 : mK &gt; 0</span><span class="mval" style="color:${ok3 ? 'var(--green)' : 'var(--red)'};">${cond3.toFixed(1)} ${ok3 ? '✓' : '✗'}</span></div>
+        <div class="metric-tile" style="background:${stable ? 'var(--green-bg)' : 'var(--red-bg)'};"><span class="mlbl">Verdict BF</span><span class="mval" style="color:${stable ? 'var(--green)' : 'var(--red)'};">${stable ? 'STABLE ✓' : 'INSTABLE ✗'}</span></div>
+      `;
+    }
+
+    ['e11K', 'e11M'].forEach(id => document.getElementById(id).addEventListener('input', drawEx11));
+    drawEx11();
+
+    /* =========================================================================
+       4. EXERCICES 12 à 15 GALLERY (Pages 86–97)
+       ========================================================================= */
+    const ex1215Content = {
+      ex12: `<div class="grid-2">
+        <div class="info-callout">
+          <strong>Pont diviseur de tension :</strong> <span class="m"><var>S</var>(<var>p</var>) = <span class="frac"><span class="num"><var>Z</var><sub>2</sub></span><span class="den"><var>Z</var><sub>1</sub> + <var>Z</var><sub>2</sub></span></span> <var>E</var>(<var>p</var>)</span><br>
+          <strong>a) Circuit RC passe-haut</strong> (<span class="m"><var>Z</var><sub>1</sub> = 1/(<var>Cp</var>), <var>Z</var><sub>2</sub> = <var>R</var></span>) :<br>
+          <span class="m"><strong><var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>τp</var></span><span class="den">1 + <var>τp</var></span></span></strong></span> (<span class="m"><var>τ</var> = <var>RC</var>, <var>ω</var><sub>b</sub> = 1/<var>τ</var></span>).<br>
+          • Bode : pente +1 jusqu'à <span class="m"><var>ω</var><sub>b</sub></span> puis 0 dB (réel à −3 dB en <span class="m"><var>ω</var><sub>b</sub></span>) ; phase +90° → +45° → 0°.<br>
+          • Nichols : de (+90°, −∞ dB) passe par (+45°, −3 dB) vers (0°, 0 dB).<br><br>
+          <strong>b) Circuit (C ∥ R₀) + R₁</strong> (<span class="m"><var>τ</var> = <var>R</var><sub>0</sub><var>C</var>, <var>K</var> = <span class="frac"><span class="num"><var>R</var><sub>1</sub></span><span class="den"><var>R</var><sub>1</sub>+<var>R</var><sub>0</sub></span></span> &lt; 1</span>) :<br>
+          <span class="m"><strong><var>F</var>(<var>p</var>) = <var>K</var> · <span class="frac"><span class="num">1 + <var>τp</var></span><span class="den">1 + <var>Kτp</var></span></span></strong></span> (réseau à avance de phase).
+        </div>
+        <div class="svg-panel">
+          <strong style="font-size:12px; color:var(--navy);">Ex 12 a) — Bode &amp; Nichols de τp / (1 + τp)</strong>
+          <svg viewBox="0 0 360 155" width="360" height="155">
+            <!-- Bode module -->
+            <line x1="25" y1="36" x2="170" y2="36" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="35" y1="125" x2="35" y2="12" stroke="currentColor" stroke-width="1.1"/>
+            <polyline points="42,115 105,36 165,36" fill="none" stroke="#64748b" stroke-dasharray="4,2" stroke-width="1.5"/>
+            <path d="M42,115 Q92,55 105,48 T165,37" fill="none" stroke="#16325b" stroke-width="2.2"/>
+            <circle cx="105" cy="48" r="3" fill="#b4232c"/>
+            <text x="105" y="28" text-anchor="middle" font-size="9.5" fill="currentColor">ω_b</text>
+            <text x="105" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#16325b">Bode (Gain)</text>
+            <!-- Nichols -->
+            <line x1="205" y1="36" x2="345" y2="36" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="220" y1="130" x2="220" y2="12" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="320" y1="36" x2="320" y2="126" stroke="#64748b" stroke-dasharray="3,2"/>
+            <text x="320" y="28" text-anchor="middle" font-size="9.5" fill="currentColor">+90°</text>
+            <path d="M316,126 Q308,65 270,48 T220,36" fill="none" stroke="#2563a6" stroke-width="2.3"/>
+            <circle cx="270" cy="48" r="3" fill="#b4232c"/>
+            <text x="264" y="68" text-anchor="end" font-size="9" fill="#b4232c">(45°, −3dB)</text>
+            <text x="275" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#2563a6">Nichols</text>
+          </svg>
+        </div>
+      </div>`,
+      ex13: `<div class="grid-2">
+        <div class="info-callout">
+          <strong>a) <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">10</span><span class="den">(<var>p</var>+1)(<var>p</var>+5)(<var>p</var>+2)</span></span></span> :</strong><br>
+          • <span class="m"><var>ω</var>=0 : |<var>H</var>|=1, <var>α</var>=0°</span> · <span class="m"><var>ω</var>→∞ : |<var>H</var>|=0, <var>α</var>=−270°</span>.<br>
+          • Intersection axe réel négatif (<span class="m"><var>α</var> = −180°</span>) via <span class="m">tg(<var>a</var>+<var>b</var>+<var>c</var>) = 0</span> :<br>
+          <strong><span class="m"><var>ω</var><sub>1</sub> = √17 rad/s</span></strong> et <strong><span class="m">|<var>H</var>(<var>jω</var><sub>1</sub>)| = 0,08</span></strong>.<br><br>
+          <strong>b) <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">10</span><span class="den"><var>p</var>²(1+0,1<var>p</var>)(1+0,01<var>p</var>)</span></span></span> :</strong><br>
+          • <span class="m"><var>ω</var>=0 : |<var>H</var>|=∞, <var>α</var>=−180°</span> · <span class="m"><var>ω</var>→∞ : |<var>H</var>|=0, <var>α</var>=−360°</span>.<br>
+          • Intersection axe imaginaire positif (<span class="m"><var>α</var> = −270°</span>) : <span class="m">1 − (0,1<var>ω</var><sub>1</sub>)(0,01<var>ω</var><sub>1</sub>) = 0</span> ⇒ <strong><span class="m"><var>ω</var><sub>1</sub> = 10√10 rad/s</span></strong> et <strong><span class="m">|<var>H</var>| = 0,003</span></strong>.
+        </div>
+        <div class="svg-panel">
+          <strong style="font-size:12px; color:var(--navy);">Lieux de Nyquist — Ex 13 a) et b)</strong>
+          <svg viewBox="0 0 360 155" width="360" height="155">
+            <!-- 13a -->
+            <line x1="15" y1="62" x2="165" y2="62" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="78" y1="138" x2="78" y2="12" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M150,62 C145,118 82,126 60,92 C48,74 52,62 56,62 C62,48 74,48 78,62" fill="none" stroke="#16325b" stroke-width="2.2"/>
+            <circle cx="56" cy="62" r="3" fill="#b4232c"/>
+            <text x="52" y="54" text-anchor="end" font-size="8.5" fill="#b4232c">−0,08</text>
+            <text x="150" y="54" text-anchor="middle" font-size="8.5" fill="currentColor">1</text>
+            <text x="90" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#16325b">Ex 13 a)</text>
+            <!-- 13b -->
+            <line x1="195" y1="105" x2="345" y2="105" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="278" y1="135" x2="278" y2="12" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M202,42 C238,44 265,52 278,64 C305,78 308,98 278,105" fill="none" stroke="#2563a6" stroke-width="2.2"/>
+            <circle cx="278" cy="64" r="3" fill="#b4232c"/>
+            <text x="284" y="60" font-size="8.5" fill="#b4232c">+0,003</text>
+            <text x="275" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#2563a6">Ex 13 b)</text>
+          </svg>
+        </div>
+      </div>`,
+      ex14: `<div class="info-callout">
+        <strong>Ex 14 (Pages 94–95) :</strong> <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">10</span><span class="den"><var>p</var>(1+<var>p</var>)(1+10<var>p</var>)(1+100<var>p</var>)</span></span></span>. Pulsations caractéristiques : <span class="m"><var>ω</var><sub>1</sub> = 0,01 ; <var>ω</var><sub>2</sub> = 0,1 ; <var>ω</var><sub>3</sub> = 1 ; <var>ω</var><sub>4</sub> = 10</span>.<br>
+        • <strong>Bode :</strong> pentes successives <strong>−1</strong> (coupe 0 dB en <span class="m"><var>ω</var><sub>4</sub>=10</span>), puis <strong>−2</strong> (dès 0,01), <strong>−3</strong> (dès 0,1) et <strong>−4</strong> (dès 1) ; phase de <span class="m">−<var>π</var>/2</span> vers <span class="m">−2<var>π</var></span>.<br>
+        • <strong>Black :</strong> de <span class="m">(−90°, +∞ dB)</span> décroît vers <span class="m">(−360°, −∞ dB)</span>.<br>
+        • <strong>Nyquist :</strong> part de <span class="m">−<var>j</var>∞</span>, spirale à travers les 3<sup>e</sup>, 2<sup>e</sup> et 1<sup>er</sup> quadrants et arrive à l'origine tangentiellement à l'axe réel positif.
+      </div>`,
+      ex15: `<div class="grid-2">
+        <div class="info-callout">
+          <strong>Ex 15 a) <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">10</span><span class="den"><var>p</var>(1+0,5<var>p</var>)</span></span></span></strong> (<span class="m"><var>ω</var><sub>1</sub> = 2 ; <var>ω</var><sub>2</sub> = 10</span>) :<br>
+          • <strong>Bode :</strong> pente <strong>−1</strong> pour <span class="m"><var>ω</var> &lt; 2</span> (prolongement coupant 0 dB en 10), puis cassure en <span class="m"><var>ω</var><sub>1</sub> = 2</span> donnant pente <strong>−2</strong> ; phase de <span class="m">−90°</span> à <span class="m">−180°</span>.<br>
+          • <strong>Nyquist :</strong> part de <span class="m">−<var>j</var>∞</span> dans le 3<sup>e</sup> quadrant, rejoint 0 tangentiellement à l'axe réel négatif.<br>
+          • <strong>Black :</strong> entre les asymptotes verticales <span class="m">−90°</span> (<span class="m">+∞</span> dB) et <span class="m">−180°</span> (<span class="m">−∞</span> dB).
+        </div>
+        <div class="info-callout">
+          <strong>Ex 15 b) <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">0,1<var>p</var></span><span class="den">1+0,5<var>p</var></span></span></span></strong> (<span class="m"><var>ω</var><sub>1</sub> = 2 ; <var>ω</var><sub>2</sub> = 10</span>) :<br>
+          • <strong>Bode :</strong> pente <strong>+1</strong> pour <span class="m"><var>ω</var> &lt; 2</span> puis asymptote horizontale (<strong>pente 0</strong> à <span class="m">20 log<sub>10</sub>(0,2) = −14 dB</span>) pour <span class="m"><var>ω</var> &gt; 2</span> ; phase <span class="m">+90°</span> puis <span class="m">0°</span>.<br>
+          • <strong>Nyquist :</strong> demi-cercle dans le 1<sup>er</sup> quadrant de <span class="m">(0, 0)</span> à <span class="m">(0,2 ; 0)</span>.<br>
+          • <strong>Black :</strong> part de <span class="m">(+90°, −∞ dB)</span> et monte vers <span class="m">(0°, −14 dB)</span>.
+        </div>
+      </div>`
+    };
+
+    window.selectEx1215 = function(k, btn) {
+      if (btn) {
+        document.querySelectorAll('#ex1215Tabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('ex1215Container').innerHTML = ex1215Content[k];
+    };
+    selectEx1215('ex12');
+
+    /* =========================================================================
+       5. VIII-3 & VIII-4 : SYNCHRONIZED 3-PLANE STABILITY MARGINS LAB
+       Plant: FTBO(p) = K / [p (1 + 0.5p)(1 + 0.2p)]
+       Phase = -90° - atan(0.5w) - atan(0.2w) = -180° when 0.5w * 0.2w = 1 => w_ox = sqrt(10) ≈ 3.1623
+       At w_ox: |FTBO| = K / [sqrt(10) * sqrt(1+2.5) * sqrt(1+0.4)] = K / [sqrt(10)*sqrt(4.9)] = K / 7.0!
+       So critical gain K_crit = 7.0 exactly!
+       ========================================================================= */
+    window.setStabK = function(val) {
+      document.getElementById('stabK').value = val;
+      drawStabLab();
+    };
+
+    function evalLabPlant(K, w) {
+      const m = K / (w * Math.sqrt(1 + 0.25 * w * w) * Math.sqrt(1 + 0.04 * w * w));
+      const ph = -90 - (Math.atan(0.5 * w) + Math.atan(0.2 * w)) * 180 / Math.PI;
+      const rad = ph * Math.PI / 180;
+      return { mag: m, db: 20 * Math.log10(m), deg: ph, re: m * Math.cos(rad), im: m * Math.sin(rad) };
+    }
+
+    function drawStabLab() {
+      const K = parseFloat(document.getElementById('stabK').value);
+      document.getElementById('stabKVal').textContent = 'K = ' + K.toFixed(1);
+
+      // Exact w_ox = sqrt(10), |FTBO(w_ox)| = K / 7
+      const wOx = Math.sqrt(10);
+      const mgLin = 7.0 / K;
+      const mgDb = 20 * Math.log10(mgLin);
+
+      // Find w_0dB by binary search (|FTBO(w)| = 1)
+      let lo = 0.05, hi = 30;
+      for (let it = 0; it < 35; it++) {
+        const mid = (lo + hi) / 2;
+        if (evalLabPlant(K, mid).mag > 1) lo = mid; else hi = mid;
+      }
+      const w0 = (lo + hi) / 2;
+      const atW0 = evalLabPlant(K, w0);
+      const maDeg = 180 + atW0.deg;
+
+      const isJust = Math.abs(K - 7.0) < 0.15;
+      const isStable = K < 6.85;
+      const col = isStable ? '#146c43' : (isJust ? '#d97706' : '#b4232c');
+
+      // --- 1. NYQUIST PANEL ---
+      const nx0 = 155, ny0 = 52, nsc = 56;
+      let dNyq = '', stN = false;
+      for (let i = 0; i <= 140; i++) {
+        const w = Math.pow(10, -0.3 + (i / 140) * 1.6);
+        const pt = evalLabPlant(K, w);
+        const x = nx0 + pt.re * nsc, y = ny0 - pt.im * nsc;
+        if (x >= 8 && x <= 222 && y >= 8 && y <= 182) {
+          dNyq += (stN ? 'L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+          stN = true;
+        }
+      }
+      document.getElementById('labNyqSvg').innerHTML = `
+        <line x1="10" y1="${ny0}" x2="220" y2="${ny0}" stroke="currentColor" stroke-width="1"/>
+        <line x1="${nx0}" y1="182" x2="${nx0}" y2="10" stroke="currentColor" stroke-width="1"/>
+        <circle cx="${nx0}" cy="${ny0}" r="${nsc}" fill="none" stroke="#94a3b8" stroke-dasharray="3,2"/>
+        <path d="${dNyq}" fill="none" stroke="${col}" stroke-width="2.4"/>
+        <circle cx="${nx0 - nsc}" cy="${ny0}" r="4" fill="#b4232c"/>
+        <text x="${nx0 - nsc - 6}" y="${ny0 - 8}" text-anchor="end" font-size="9.5" font-weight="700" fill="#b4232c">(−1,0)</text>
+        <circle cx="${(nx0 + atW0.re * nsc).toFixed(1)}" cy="${(ny0 - atW0.im * nsc).toFixed(1)}" r="3.5" fill="#2563a6"/>
+      `;
+
+      // --- 2. BODE PANEL (stacked gain & phase) ---
+      const bx = 36, bw = 182;
+      const xB = lw => bx + ((lw + 0.5) / 2.0) * bw; // log10 w in [-0.5, 1.5]
+      const yG = db => 46 - (Math.max(-35, Math.min(35, db)) / 35) * 34;
+      const yP = deg => 142 - ((deg + 180) / 100) * 36;
+      let dBG = '', dBP = '';
+      for (let i = 0; i <= 100; i++) {
+        const lw = -0.5 + (i / 100) * 2.0;
+        const pt = evalLabPlant(K, Math.pow(10, lw));
+        const x = xB(lw).toFixed(1);
+        dBG += (i === 0 ? 'M ' : 'L ') + x + ' ' + yG(pt.db).toFixed(1) + ' ';
+        dBP += (i === 0 ? 'M ' : 'L ') + x + ' ' + yP(pt.deg).toFixed(1) + ' ';
+      }
+      const xW0 = xB(Math.log10(w0)), xWox = xB(Math.log10(wOx));
+      document.getElementById('labBodeSvg').innerHTML = `
+        <line x1="${bx}" y1="46" x2="220" y2="46" stroke="currentColor" stroke-width="1"/>
+        <line x1="${bx}" y1="84" x2="${bx}" y2="10" stroke="currentColor" stroke-width="1"/>
+        <text x="33" y="49" text-anchor="end" font-size="8" fill="#64748b">0dB</text>
+        <path d="${dBG}" fill="none" stroke="${col}" stroke-width="2.2"/>
+        <line x1="${bx}" y1="142" x2="220" y2="142" stroke="#b4232c" stroke-dasharray="3,2"/>
+        <line x1="${bx}" y1="180" x2="${bx}" y2="102" stroke="currentColor" stroke-width="1"/>
+        <text x="33" y="145" text-anchor="end" font-size="8" fill="#b4232c">−180°</text>
+        <path d="${dBP}" fill="none" stroke="#2563a6" stroke-width="2.2"/>
+        <line x1="${xW0.toFixed(1)}" y1="46" x2="${xW0.toFixed(1)}" y2="${yP(atW0.deg).toFixed(1)}" stroke="#146c43" stroke-dasharray="2,2"/>
+        <line x1="${xWox.toFixed(1)}" y1="${yG(-mgDb).toFixed(1)}" x2="${xWox.toFixed(1)}" y2="142" stroke="#d97706" stroke-dasharray="2,2"/>
+        <circle cx="${xW0.toFixed(1)}" cy="${yP(atW0.deg).toFixed(1)}" r="3.2" fill="#146c43"/>
+        <circle cx="${xWox.toFixed(1)}" cy="${yG(-mgDb).toFixed(1)}" r="3.2" fill="#d97706"/>
+      `;
+
+      // --- 3. BLACK PANEL ---
+      const xK = deg => 20 + ((deg + 250) / 180) * 195; // -250° to -70°
+      const yK = db => 95 - (Math.max(-28, Math.min(28, db)) / 28) * 78;
+      let dBlk = '', stB = false;
+      for (let i = 0; i <= 120; i++) {
+        const w = Math.pow(10, -0.5 + (i / 120) * 2.0);
+        const pt = evalLabPlant(K, w);
+        if (pt.db >= -28 && pt.db <= 28 && pt.deg >= -250 && pt.deg <= -70) {
+          dBlk += (stB ? 'L ' : 'M ') + xK(pt.deg).toFixed(1) + ' ' + yK(pt.db).toFixed(1) + ' ';
+          stB = true;
+        }
+      }
+      const xC = xK(-180), yC = yK(0);
+      document.getElementById('labBlackSvg').innerHTML = `
+        <line x1="15" y1="${yC}" x2="220" y2="${yC}" stroke="currentColor" stroke-width="1"/>
+        <line x1="${xC.toFixed(1)}" y1="180" x2="${xC.toFixed(1)}" y2="18" stroke="#94a3b8" stroke-dasharray="3,2"/>
+        <text x="${xC.toFixed(1)}" y="12" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b4232c">−180°</text>
+        <text x="15" y="${yC - 5}" font-size="8" fill="#64748b">0 dB</text>
+        <path d="${dBlk}" fill="none" stroke="${col}" stroke-width="2.4"/>
+        <circle cx="${xC.toFixed(1)}" cy="${yC}" r="4" fill="#b4232c"/>
+        <line x1="${xC.toFixed(1)}" y1="${yC}" x2="${xK(atW0.deg).toFixed(1)}" y2="${yC}" stroke="#146c43" stroke-width="2.2"/>
+        <line x1="${xC.toFixed(1)}" y1="${yC}" x2="${xC.toFixed(1)}" y2="${yK(-mgDb).toFixed(1)}" stroke="#d97706" stroke-width="2.2"/>
+      `;
+
+      const status = isStable ? 'STABLE en BF ✓' : (isJust ? 'JUSTE INSTABLE ⚠' : 'INSTABLE en BF ✗');
+      document.getElementById('labMetrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">Pulsation ω_0dB</span><span class="mval">${w0.toFixed(2)} rad/s</span></div>
+        <div class="metric-tile"><span class="mlbl">Marge de phase M_α</span><span class="mval" style="color:${maDeg > 0 ? 'var(--green)' : 'var(--red)'};">${maDeg >= 0 ? '+' : ''}${maDeg.toFixed(1)}°</span></div>
+        <div class="metric-tile"><span class="mlbl">Marge de gain M_g</span><span class="mval" style="color:${mgDb > 0 ? 'var(--green)' : 'var(--red)'};">${mgDb >= 0 ? '+' : ''}${mgDb.toFixed(1)} dB (${mgLin.toFixed(2)})</span></div>
+        <div class="metric-tile" style="background:${isStable ? 'var(--green-bg)' : (isJust ? 'var(--amber-bg)' : 'var(--red-bg)')};"><span class="mlbl">Verdict Boucle Fermée</span><span class="mval" style="color:${col};">${status}</span></div>
+      `;
+    }
+
+    document.getElementById('stabK').addEventListener('input', drawStabLab);
+    drawStabLab();
+
+    /* =========================================================================
+       6. CHAPITRE IX : SYSTEM CLASS & ERROR COEFFICIENT TESTER
+       ========================================================================= */
+    let curCls = 0, curInp = 0;
+    window.setSysClass = function(c) {
+      curCls = c;
+      [0, 1, 2, 3].forEach(i => document.getElementById('clsBtn' + i).classList.toggle('active', i === c));
+      updateClassTable();
+    };
+    window.setSysInp = function(inp) {
+      curInp = inp;
+      [0, 1, 2].forEach(i => document.getElementById('inpBtn' + i).classList.toggle('active', i === inp));
+      updateClassTable();
+    };
+
+    function updateClassTable() {
+      const A = parseFloat(document.getElementById('clsGain').value);
+      document.getElementById('clsGainVal').textContent = 'A = ' + A;
+      for (let c = 0; c <= 3; c++) {
+        for (let r = 0; r <= 2; r++) {
+          document.getElementById(`cell-${c}-${r}`).classList.toggle('cell-active', c === curCls && r === curInp);
+        }
+      }
+      const inpNames = ['un échelon unitaire (a = 1)', 'une rampe unitaire (a = 1)', 'une accélération (a = 1)'];
+      let msg = `<strong>Classe ${curCls === 3 ? '≥ 3' : curCls} avec gain statique <span class="m"><var>A</var> = ${A}</span> soumis à ${inpNames[curInp]} :</strong> `;
+      if (curCls > curInp) {
+        msg += `<span style="color:var(--green); font-weight:700;">Erreur permanente NULLE (ε = 0)</span> grâce à la présence de ${curCls === 3 ? '≥ 3' : curCls} intégrateur(s) pur(s) en boucle ouverte.`;
+      } else if (curCls === curInp) {
+        const val = curCls === 0 ? (1 / (1 + A)) : (1 / A);
+        const fml = curCls === 0 ? `1 / (1 + ${A})` : `1 / ${A}`;
+        msg += `<strong>Erreur permanente FINIE :</strong> <span class="m"><var>ε</var> = ${fml} = <strong>${val.toFixed(4)}</strong></span> (diminue lorsque <span class="m"><var>A</var></span> augmente).`;
+      } else {
+        msg += `<span style="color:var(--red); font-weight:700;">Erreur DIVERGENTE (ε → ∞)</span> : la classe du système est insuffisante pour suivre ce type d'entrée.`;
+      }
+      document.getElementById('clsVerdict').innerHTML = msg;
+    }
+    document.getElementById('clsGain').addEventListener('input', updateClassTable);
+    updateClassTable();
+
+    /* =========================================================================
+       7. EX 17 : INTERACTIVE OVERSHOOT -> GAIN SIZING CALCULATOR
+       ========================================================================= */
+    function updateEx17() {
+      const dPct = parseFloat(document.getElementById('e17D').value);
+      document.getElementById('e17DVal').textContent = dPct + ' %';
+      const D = dPct / 100;
+      const lnD = Math.log(D);
+      const xi = Math.sqrt((lnD * lnD) / (Math.PI * Math.PI + lnD * lnD));
+      const wn = 3 / (4 * xi);
+      const K = 2 * wn * wn - 1;
+      const ep = 1 / (1 + K);
+      document.getElementById('e17Metrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">Amortissement ξ</span><span class="mval">${xi.toFixed(2)}</span></div>
+        <div class="metric-tile"><span class="mlbl">Pulsation ω_n</span><span class="mval">${wn.toFixed(2)} rad/s</span></div>
+        <div class="metric-tile" style="border-color:var(--steel);"><span class="mlbl">Gain requis K</span><span class="mval" style="color:var(--steel);">${K.toFixed(2)}</span></div>
+        <div class="metric-tile"><span class="mlbl">Erreur position ε_p</span><span class="mval">${ep.toFixed(2)}</span></div>
+      `;
+    }
+    document.getElementById('e17D').addEventListener('input', updateEx17);
+    updateEx17();
+
+    /* =========================================================================
+       8. EX 17 BIS : INTERACTIVE PURE DELAY BODE ANALYZER (Pages 110–111)
+       H(p) = K0 * exp(-Td * p) / (1 + 21.4 p)
+       ========================================================================= */
+    window.resetEx17Bis = function() {
+      document.getElementById('d17K').value = 0.733;
+      document.getElementById('d17Td').value = 5;
+      drawEx17Bis();
+    };
+
+    function drawEx17Bis() {
+      const K0 = parseFloat(document.getElementById('d17K').value);
+      const Td = parseFloat(document.getElementById('d17Td').value);
+      document.getElementById('d17KVal').textContent = K0.toFixed(3);
+      document.getElementById('d17TdVal').textContent = Td.toFixed(1) + ' s';
+
+      // log10(w) in [-3, 1] (0.001 to 10 rad/s)
+      const ox = 64, wP = 540;
+      const gTop = 18, gH = 115, gZero = 44; // +15 dB at top, -55 dB at bottom
+      const pTop = 172, pH = 115, pZero = 182; // 0° at top, -360° at bottom
+
+      const xOf = lw => ox + ((lw + 3) / 4) * wP;
+      const yDb = db => gZero - (Math.max(-55, Math.min(18, db)) / 73) * gH;
+      const yDeg = deg => pZero - (Math.max(-360, Math.min(0, deg)) / 360) * (pH - 12);
+
+      let html = '';
+      [-3, -2, -1, 0, 1].forEach(lw => {
+        const x = xOf(lw);
+        const lbl = lw < 0 ? Math.pow(10, lw).toFixed(-lw) : Math.pow(10, lw).toString();
+        html += `<line x1="${x}" y1="${gTop}" x2="${x}" y2="${gTop + gH}" stroke="#cbd5e1" stroke-dasharray="2,3" opacity="0.6"/>
+                 <line x1="${x}" y1="${pTop}" x2="${x}" y2="${pTop + pH}" stroke="#cbd5e1" stroke-dasharray="2,3" opacity="0.6"/>
+                 <text x="${x}" y="${pTop + pH + 16}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+      });
+
+      html += `<line x1="${ox}" y1="${gZero}" x2="${ox + wP + 10}" y2="${gZero}" stroke="currentColor" stroke-width="1.2"/>
+               <line x1="${ox}" y1="${gTop + gH}" x2="${ox}" y2="${gTop - 6}" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+               <text x="${ox - 6}" y="${gZero + 4}" text-anchor="end" font-size="9.5" fill="#64748b">0 dB</text>
+               <text x="${ox - 6}" y="${yDb(-20).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">−20</text>
+               <text x="${ox - 6}" y="${yDb(-40).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">−40</text>
+               <text x="${ox + wP}" y="${gTop + 4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#16325b">Gain |H(jω)| (dB)</text>`;
+
+      html += `<line x1="${ox}" y1="${pZero}" x2="${ox + wP + 10}" y2="${pZero}" stroke="currentColor" stroke-width="1.2"/>
+               <line x1="${ox}" y1="${pTop + pH}" x2="${ox}" y2="${pTop - 6}" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+               <line x1="${ox}" y1="${yDeg(-180).toFixed(1)}" x2="${ox + wP}" y2="${yDeg(-180).toFixed(1)}" stroke="#b4232c" stroke-dasharray="4,3"/>
+               <text x="${ox - 6}" y="${yDeg(-90).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">−90°</text>
+               <text x="${ox - 6}" y="${yDeg(-180).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#b4232c">−180°</text>
+               <text x="${ox - 6}" y="${yDeg(-360).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">−360°</text>
+               <text x="${ox + 10}" y="${pTop + pH - 8}" font-size="10.5" font-weight="700" fill="#16325b">Phase arg(H) (°)</text>`;
+
+      let dG = '', dP = '';
+      for (let i = 0; i <= 200; i++) {
+        const lw = -3 + (i / 200) * 4;
+        const w = Math.pow(10, lw);
+        const db = 20 * Math.log10(K0 / Math.sqrt(1 + (21.4 * w) * (21.4 * w)));
+        const deg = -(Math.atan(21.4 * w) + Td * w) * 180 / Math.PI;
+        const x = xOf(lw).toFixed(1);
+        dG += (i === 0 ? 'M ' : 'L ') + x + ' ' + yDb(db).toFixed(1) + ' ';
+        dP += (i === 0 ? 'M ' : 'L ') + x + ' ' + yDeg(deg).toFixed(1) + ' ';
+      }
+      html += `<path d="${dG}" fill="none" stroke="#16325b" stroke-width="2.5"/>
+               <path d="${dP}" fill="none" stroke="#2563a6" stroke-width="2.5"/>`;
+
+      // Find w_ox where phase = -180° (if Td > 0)
+      let wOx = null, mgDb = Infinity, maStr = 'Suffisante (|H| < 0 dB)';
+      if (Td > 0.05) {
+        let lo = 0.001, hi = 20;
+        for (let k = 0; k < 40; k++) {
+          const mid = (lo + hi) / 2;
+          const ph = -(Math.atan(21.4 * mid) + Td * mid) * 180 / Math.PI;
+          if (ph > -180) lo = mid; else hi = mid;
+        }
+        wOx = (lo + hi) / 2;
+        const gAtOx = 20 * Math.log10(K0 / Math.sqrt(1 + (21.4 * wOx) * (21.4 * wOx)));
+        mgDb = -gAtOx;
+        const xOx = xOf(Math.log10(wOx));
+        const mgAnchor = xOx > 500 ? 'end' : 'start';
+        const mgX = xOx > 500 ? xOx - 6 : xOx + 6;
+        html += `<line x1="${xOx.toFixed(1)}" y1="${yDb(gAtOx).toFixed(1)}" x2="${xOx.toFixed(1)}" y2="${yDeg(-180).toFixed(1)}" stroke="#d97706" stroke-dasharray="3,2"/>
+                 <line x1="${xOx.toFixed(1)}" y1="${gZero}" x2="${xOx.toFixed(1)}" y2="${yDb(gAtOx).toFixed(1)}" stroke="#d97706" stroke-width="2.4"/>
+                 <circle cx="${xOx.toFixed(1)}" cy="${yDeg(-180).toFixed(1)}" r="3.6" fill="#b4232c"/>
+                 <text x="${mgX.toFixed(1)}" y="${((gZero + yDb(gAtOx)) / 2 + 4).toFixed(1)}" text-anchor="${mgAnchor}" font-size="10" font-weight="700" fill="#d97706" style="paint-order:stroke; stroke:var(--surface-alt); stroke-width:3px;">M_G=${mgDb.toFixed(1)} dB</text>`;
+      }
+
+      if (K0 > 1.0) {
+        const w0 = Math.sqrt(K0 * K0 - 1) / 21.4;
+        const ph0 = -(Math.atan(21.4 * w0) + Td * w0) * 180 / Math.PI;
+        const ma = 180 + ph0;
+        maStr = (ma >= 0 ? '+' : '') + ma.toFixed(1) + '°';
+      }
+
+      document.getElementById('ex17BisSvg').innerHTML = html;
+      const stable = mgDb > 0;
+      document.getElementById('ex17BisMetrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">Pulsation ω_ox (arg = −180°)</span><span class="mval">${wOx ? wOx.toFixed(3) + ' rad/s' : '∞ (Td = 0)'}</span></div>
+        <div class="metric-tile"><span class="mlbl">Marge de gain M_G</span><span class="mval" style="color:${stable ? 'var(--green)' : 'var(--red)'};">${isFinite(mgDb) ? (mgDb >= 0 ? '+' : '') + mgDb.toFixed(1) + ' dB' : '+∞ dB'}</span></div>
+        <div class="metric-tile"><span class="mlbl">Marge de phase M_φ</span><span class="mval">${maStr}</span></div>
+        <div class="metric-tile" style="background:${stable ? 'var(--green-bg)' : 'var(--red-bg)'};"><span class="mlbl">Conclusion</span><span class="mval" style="color:${stable ? 'var(--green)' : 'var(--red)'};">${stable ? (K0 < 1 ? 'Stable mais lent ✓' : 'Stable ✓') : 'INSTABLE ✗'}</span></div>
+      `;
+    }
+
+    ['d17K', 'd17Td'].forEach(id => document.getElementById(id).addEventListener('input', drawEx17Bis));
+    drawEx17Bis();
+
+    /* =========================================================================
+       9. AUTO-ÉVALUATION RAPIDE (8 QCM — PAGES 79 à 113)
+       ========================================================================= */
+    const quizQuestions = [
+      {
+        q: '1. Quelle est la condition nécessaire et suffisante (C.N.S.) de stabilité d\'un système en boucle fermée selon le critère de Routh ?',
+        opts: [
+          'Tous les coefficients du polynôme sont nuls',
+          'Aucun changement de signe dans la 1re colonne du tableau de Routh',
+          'Exactement un changement de signe dans la 1re colonne',
+          'La 1re ligne du tableau est décroissante'
+        ],
+        ans: 1,
+        exp: 'Chapitre VIII-2 (Pages 79–80) : stabilité ⇔ tous les pôles de la FTBF ont une partie réelle strictement négative ⇔ aucun changement de signe dans la 1re colonne de Routh.'
+      },
+      {
+        q: '2. Dans l\'Exercice 11 (retour unitaire, FTBO = C(p)), quel polynôme doit-on utiliser pour construire le tableau de Routh ?',
+        opts: [
+          'D(p) = C(p)',
+          'D(p) = 1 − C(p)',
+          'D(p) = 1 + C(p)',
+          'D(p) = p · C(p)'
+        ],
+        ans: 2,
+        exp: 'Exercice 11 (Page 83) : FTBF = C(p) / [1 + C(p)], donc le polynôme caractéristique en boucle fermée est D(p) = 1 + C(p).'
+      },
+      {
+        q: '3. Selon les critères géométriques (FTBO à retour unitaire parcourue dans le sens des ω croissants), un système est stable en B.F. si :',
+        opts: [
+          'En Nyquist, on laisse (−1 ; 0) à GAUCHE ; en Black, on laisse (−180° ; 0 dB) à DROITE',
+          'En Nyquist, on laisse (−1 ; 0) à DROITE ; en Black, on laisse (−180° ; 0 dB) à GAUCHE',
+          'En Bode, le gain est supérieur à 0 dB lorsque la phase vaut −180°',
+          'La courbe passe exactement par le point critique (−1 ; 0)'
+        ],
+        ans: 0,
+        exp: 'Chapitre VIII-3 (Pages 98–99) : stable si (−1 ; 0) est à gauche en Nyquist, (−180° ; 0 dB) est à droite en Black, et |FTBO(ω_ox)|_dB < 0 dB en Bode.'
+      },
+      {
+        q: '4. Quelles sont les valeurs recommandées dans le cours pour assurer un bon degré de stabilité ?',
+        opts: [
+          'M_α = 15° et M_g = 3 dB',
+          'M_α = 45° et M_g = 12 dB',
+          'M_α = 90° et M_g = 0 dB',
+          'M_α = −45° et M_g = −12 dB'
+        ],
+        ans: 1,
+        exp: 'Chapitre VIII-4 (Page 101) : pour un bon degré de stabilité, on vise M_α = 45° et M_g = 12 dB (et ξ ≈ 0,7 pour un 2e ordre).'
+      },
+      {
+        q: '5. Un système bouclé de Classe 1 (un intégrateur pur 1/p en boucle ouverte) soumis à un échelon de position puis à une rampe de vitesse présente respectivement :',
+        opts: [
+          'Une erreur finie en position et une erreur divergente en vitesse',
+          'Une erreur nulle en position et une erreur finie ε_v = a / K_v en vitesse',
+          'Une erreur nulle en position et une erreur nulle en vitesse',
+          'Une erreur divergente sur les deux entrées'
+        ],
+        ans: 1,
+        exp: 'Chapitre IX-1 (Pages 104–105) : en classe 1, l\'erreur de position est nulle (0), l\'erreur de vitesse vaut a / K_v, et l\'erreur d\'accélération diverge.'
+      },
+      {
+        q: '6. Où doit-on placer un intégrateur pur pour éliminer en régime permanent l\'effet d\'une perturbation constante P ?',
+        opts: [
+          'En aval de la perturbation (après le sommateur de P)',
+          'Dans la chaîne de retour uniquement',
+          'En amont de la perturbation (avant le sommateur de P)',
+          'Un intégrateur ne peut pas rejeter une perturbation constante'
+        ],
+        ans: 2,
+        exp: 'Chapitre IX-3 (Pages 106–107) : les intégrateurs placés en amont de la perturbation annulent son effet (1 intégration pour une perturbation constante, 2 pour une rampe).'
+      },
+      {
+        q: '7. Dans l\'Exercice 17 Bis, quel est l\'effet du retard pur e^(−5p) sur le diagramme de Bode ?',
+        opts: [
+          'Il augmente le gain aux hautes fréquences sans changer la phase',
+          'Il laisse le module inchangé (|e^(−j5ω)| = 1) mais ajoute un déphasage négatif −5ω qui dégrade la stabilité',
+          'Il apporte une avance de phase de +90°',
+          'Il réduit l\'erreur statique à zéro'
+        ],
+        ans: 1,
+        exp: 'Exercice 17 Bis (Pages 110–111) : un retard pur ne modifie pas le module mais fait chuter la phase de −5ω rad, faisant franchir −180°.'
+      },
+      {
+        q: '8. Selon le Chapitre X (Page 112), quel est l\'ordre de priorité d\'un système correcteur et quelle structure de schéma bloc utilise-t-on ?',
+        opts: [
+          'D\'abord la rapidité, puis la stabilité, en boucle ouverte',
+          'D\'abord la stabilité, puis la rapidité et la précision, en se ramenant toujours à un retour unitaire',
+          'Uniquement annuler l\'erreur statique sans vérifier la stabilité',
+          'Supprimer la chaîne de retour pour éviter les oscillations'
+        ],
+        ans: 1,
+        exp: 'Chapitre X (Page 112) : améliorer en priorité la stabilité puis la rapidité et la précision/régulation, en se ramenant toujours au schéma bloc équivalent à retour unitaire.'
+      }
+    ];
+
+    let quizScore = 0;
+    function renderQuiz() {
+      quizScore = 0;
+      document.getElementById('quizScoreTag').textContent = 'Score : 0 / ' + quizQuestions.length;
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      quizQuestions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-q';
+        div.innerHTML = `<p class="q-title">${item.q}</p>
+          <div class="quiz-opts" id="qopts-${idx}">
+            ${item.opts.map((o, i) => `<button type="button" class="quiz-opt" onclick="answerQuiz(${idx}, ${i}, this)">${o}</button>`).join('')}
+          </div>
+          <div class="quiz-exp" id="qexp-${idx}">${item.exp}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    window.answerQuiz = function(qIdx, optIdx, btn) {
+      const opts = document.querySelectorAll('#qopts-' + qIdx + ' .quiz-opt');
+      opts.forEach(b => b.disabled = true);
+      const correct = quizQuestions[qIdx].ans;
+      if (optIdx === correct) {
+        btn.classList.add('correct');
+        quizScore++;
+      } else {
+        btn.classList.add('wrong');
+        opts[correct].classList.add('correct');
+      }
+      document.getElementById('qexp-' + qIdx).classList.add('show');
+      document.getElementById('quizScoreTag').textContent = 'Score : ' + quizScore + ' / ' + quizQuestions.length;
+    };
+
+    window.resetQuiz = renderQuiz;
+    renderQuiz();
+  </script>
+</body>
+</html>

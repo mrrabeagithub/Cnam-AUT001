@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNAM UE AUT001 — Fiche Interactive : Partie 5 (Chapitre X suite, Exercices 18 à 21 et Examen 2025–2026, Pages 114 à 152)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEMES (Light / Dark + Print-ready A4)
+       ========================================================================= */
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f5f8fc;
+      --surface-zebra: #f8fafd;
+      --navy: #16325b;
+      --navy-soft: #e6eef7;
+      --steel: #2563a6;
+      --steel-light: #cfe0f5;
+      --text: #1e293b;
+      --muted: #526173;
+      --border: #cfdbe8;
+      --amber-bg: #fff8e6;
+      --amber-border: #d97706;
+      --amber-text: #7c3f00;
+      --green: #146c43;
+      --green-bg: #e7f6ee;
+      --red: #b4232c;
+      --red-bg: #fdecec;
+      --highlight: #fff3a1;
+      --shadow: 0 3px 14px rgba(22, 50, 91, 0.08);
+      --radius: 10px;
+      --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-math: "Cambria Math", "STIX Two Math", "Liberation Serif", Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0d1522;
+      --surface: #152134;
+      --surface-alt: #1b2a42;
+      --surface-zebra: #19263c;
+      --navy: #93c5fd;
+      --navy-soft: #1f3352;
+      --steel: #60a5fa;
+      --steel-light: #2a4369;
+      --text: #e6edf5;
+      --muted: #9eb0c6;
+      --border: #2c3f5d;
+      --amber-bg: #332611;
+      --amber-border: #f59e0b;
+      --amber-text: #fde68a;
+      --green: #6ee7b7;
+      --green-bg: #123326;
+      --red: #fca5a5;
+      --red-bg: #3a181d;
+      --highlight: #665c00;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.52;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* =========================================================================
+       STICKY NAVIGATION TOOLBAR
+       ========================================================================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      stroke: var(--muted);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 7px 30px 7px 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--steel);
+      background: var(--surface);
+    }
+
+    #clearSearch {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .btn-primary {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    .btn-primary:hover {
+      background: #2563a6;
+      border-color: #2563a6;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--steel); }
+
+    .tab-btn.active {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    #matchInfo {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       LAYOUT & CHAPTER CARDS
+       ========================================================================= */
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid #16325b;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55em;
+      color: var(--navy);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      background: linear-gradient(90deg, #16325b 0%, #2563a6 100%);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chapter-header h2 {
+      margin: 0;
+      font-size: 1.12em;
+      font-weight: 700;
+    }
+
+    .page-tag {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .chapter-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--steel);
+      border-radius: 8px;
+      padding: 14px 16px;
+      break-inside: avoid;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02em;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .card h4 {
+      margin: 10px 0 5px;
+      font-size: 0.95em;
+      color: var(--steel);
+    }
+
+    .card p { margin: 5px 0; }
+    .card ul, .card ol { margin: 5px 0; padding-left: 20px; }
+    .card li { margin-bottom: 4px; }
+
+    .note-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .ok-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green);
+      border-left: 4px solid var(--green);
+      color: var(--green);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .err-box {
+      background: var(--red-bg);
+      border: 1px solid var(--red);
+      border-left: 4px solid var(--red);
+      color: var(--red);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .formula-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      background: var(--navy-soft);
+      border: 1px solid var(--steel-light);
+      border-radius: 7px;
+      padding: 6px 12px;
+    }
+
+    .svg-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .svg-panel svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 12px;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 180px;
+      font-size: 12.5px;
+    }
+
+    .slider-group input[type="range"] {
+      flex: 1;
+      accent-color: var(--steel);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      display: inline-block;
+      min-width: 54px;
+      text-align: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sub-tab {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sub-tab.active {
+      background: var(--steel);
+      color: #ffffff;
+      border-color: var(--steel);
+    }
+
+    .info-callout {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--steel-light);
+      border-left: 4px solid var(--steel);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.94em;
+    }
+
+    .metrics-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .metric-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .metric-tile .mlbl {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .metric-tile .mval {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      font-family: var(--font-math);
+    }
+
+    .action-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--steel);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .action-card.act-i { border-top-color: #d97706; }
+    .action-card.act-d { border-top-color: #146c43; }
+
+    .badge-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--navy-soft);
+      color: var(--navy);
+      align-self: flex-start;
+    }
+
+    /* =========================================================================
+       NATIVE HTML + CSS MATH TYPOGRAPHY (ZERO LaTeX / ZERO CDN)
+       ========================================================================= */
+    .m {
+      font-family: var(--font-math);
+      font-size: 1.07em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .m-wrap {
+      font-family: var(--font-math);
+      font-size: 1.05em;
+      line-height: 1.5;
+    }
+
+    .m var, .m-wrap var { font-style: italic; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-family: var(--font-math);
+      font-size: 0.92em;
+      line-height: 1.12;
+    }
+
+    .frac > .num {
+      padding: 0 4px 1px;
+      border-bottom: 1.15px solid currentColor;
+      text-align: center;
+    }
+
+    .frac > .den {
+      padding: 1px 4px 0;
+      text-align: center;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      font-family: var(--font-math);
+    }
+
+    .sqrt > .rad { font-size: 1.1em; margin-right: 1px; }
+    .sqrt > .radicand { border-top: 1.1px solid currentColor; padding: 1px 2px 0; }
+
+    .lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin-right: 3px;
+      font-family: var(--font-math);
+    }
+
+    .lim > .lim-sub { font-size: 0.68em; }
+
+    /* =========================================================================
+       TABLES & EXAM REVEALERS
+       ========================================================================= */
+    .table-wrap { overflow-x: auto; margin: 6px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93em;
+    }
+
+    th {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 9px;
+      border-bottom: 2px solid var(--steel);
+    }
+
+    th:first-child { text-align: left; }
+
+    td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    td:first-child { text-align: left; }
+
+    tbody tr:nth-child(even) td { background: var(--surface-zebra); }
+
+    .exam-prob {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .exam-prob-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exam-sol {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--steel-light);
+      border-left: 4px solid var(--green);
+    }
+
+    .exam-sol.open { display: block; }
+
+    /* =========================================================================
+       QUIZ STYLES
+       ========================================================================= */
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+
+    .quiz-q p.q-title {
+      margin: 0 0 8px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    @media (max-width: 680px) {
+      .quiz-opts { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .quiz-exp {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      display: none;
+      background: var(--surface);
+      border-left: 3px solid var(--steel);
+    }
+
+    .quiz-exp.show { display: block; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.9em; }
+
+    mark.hl {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       PRINT / EXPORT PDF
+       ========================================================================= */
+    @page { size: A4 portrait; margin: 12mm; }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; font-size: 10pt !important; }
+      .toolbar, .controls-bar, .sub-tabs, #quiz-section { display: none !important; }
+      .chapter { display: block !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .chapter-header { background: #16325b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .exam-sol { display: block !important; }
+      .card, .svg-panel, .exam-prob { break-inside: avoid !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Arrow Markers -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#2563a6"/>
+      </marker>
+      <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#b4232c"/>
+      </marker>
+      <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#146c43"/>
+      </marker>
+      <marker id="arrDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="currentColor"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- =======================================================================
+       STICKY TOP NAVIGATION
+       ======================================================================= -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-row">
+        <span class="brand">CNAM AUT001 • Partie 5</span>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Rechercher : ZDAN, optimum symétrique, KHUO, PID, AOP, Ex 20, Ex 21, Examen…">
+          <button id="clearSearch" type="button" title="Effacer">×</button>
+        </div>
+        <button id="themeBtn" type="button" class="btn">Thème : Clair</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+      <div class="toolbar-row">
+        <nav class="tabs" id="chapterTabs">
+          <button type="button" class="tab-btn active" data-target="all">Tout voir</button>
+          <button type="button" class="tab-btn" data-target="sec-pid-pi">X-1 &amp; X-2 — Actions &amp; PI</button>
+          <button type="button" class="tab-btn" data-target="sec-pd-pid">X-3 &amp; X-4 — PD (KHUO) &amp; PID</button>
+          <button type="button" class="tab-btn" data-target="sec-aop">X-5 — Réalisation AOP</button>
+          <button type="button" class="tab-btn" data-target="sec-ex18-21">Ex. 18–21 — Synthèse</button>
+          <button type="button" class="tab-btn" data-target="sec-exam">Examen Final 2025–2026</button>
+          <button type="button" class="tab-btn" data-target="quiz-section">Auto-évaluation (8 QCM)</button>
+        </nav>
+        <span id="matchInfo">6 modules affichés</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>CNAM UE AUT001 — Fiche Interactive de Cours (Partie 5)</h1>
+      <p>Chapitre X suite (Actions P/I/D, Correcteurs PI/PD/PID, Réalisation électronique AOP), Exercices 18 à 21 et Examen Final 2025–2026 — Pages 114 à 152</p>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 1 : X-1 (suite) & X-2 — ACTIONS P/I/D & CORRECTEURS PI (p. 114–121)
+         ===================================================================== -->
+    <section class="chapter" id="sec-pid-pi" data-ch="sec-pid-pi">
+      <div class="chapter-header">
+        <h2>Chapitre X (X-1 suite &amp; X-2) — Les 3 actions de base &amp; Correcteurs P.I.</h2>
+        <span class="page-tag">Pages 114 à 121</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- X-1 (suite) : P, I, D cards -->
+        <div class="card">
+          <h3>X-1 (suite). Comparatif des trois actions élémentaires P, I et D (Page 114)</h3>
+          <div class="grid-3">
+            <div class="action-card">
+              <span class="badge-chip">PRÉSENT • Amplification</span>
+              <h4 style="margin:2px 0;">a) Action Proportionnelle (P)</h4>
+              <div class="formula-box" style="width:100%;"><span class="m"><var>H</var>(<var>p</var>) = <var>K</var></span></div>
+              <ul style="font-size:13px; margin:2px 0;">
+                <li><strong style="color:var(--green);">(+) Statique :</strong> diminue l'erreur statique <span class="m"><var>ε</var><sub>s</sub></span> lorsque <span class="m"><var>K</var></span> augmente.</li>
+                <li><strong style="color:var(--green);">(+) Dynamique :</strong> augmente la rapidité tant que le système reste stable (pas trop oscillant).</li>
+                <li>Prend en compte l'instant <strong>présent</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="action-card act-i">
+              <span class="badge-chip" style="background:var(--amber-bg); color:var(--amber-text);">PASSÉ • Basses Fréquences (Faible inertie)</span>
+              <h4 style="margin:2px 0; color:#b45309;">b) Action Intégrale (I)</h4>
+              <div class="formula-box" style="width:100%;"><span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den"><var>T</var><sub>i</sub>·<var>p</var></span></span></span></div>
+              <ul style="font-size:13px; margin:2px 0;">
+                <li><strong style="color:var(--green);">(+) Statique :</strong> <strong>annule</strong> l'erreur statique (<span class="m"><var>ε</var><sub>s</sub> = 0</span>) et rejette une perturbation constante.</li>
+                <li><strong style="color:var(--red);">(−) Dynamique :</strong> diminue la rapidité et augmente l'instabilité (déphasage de <span class="m">−90°</span>).</li>
+                <li>Prend en compte l'évolution <strong>passée</strong> (<span class="m">∫<sub>0</sub><sup><var>t</var><sub>0</sub></sup></span>).</li>
+              </ul>
+            </div>
+
+            <div class="action-card act-d">
+              <span class="badge-chip" style="background:var(--green-bg); color:var(--green);">FUTUR • Hautes Fréquences (Forte inertie)</span>
+              <h4 style="margin:2px 0; color:var(--green);">c) Action Dérivée (D)</h4>
+              <div class="formula-box" style="width:100%;"><span class="m"><var>H</var>(<var>p</var>) = <var>T</var><sub>d</sub>·<var>p</var></span></div>
+              <ul style="font-size:13px; margin:2px 0;">
+                <li><strong style="color:var(--red);">(−) Statique :</strong> aucun effet sur l'erreur permanente.</li>
+                <li><strong style="color:var(--green);">(+) Dynamique :</strong> augmente la rapidité et évite les dépassements (avance de phase, mais amplifie le bruit).</li>
+                <li>Anticipe le <strong>futur</strong> via la pente <span class="m">d<var>ε</var>/d<var>t</var></span>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- X-2 : Live PI Tuning Workbench (ZDAN vs Optimum Symétrique) -->
+        <div class="card">
+          <h3>X-2. Banc de réglage interactif d'un correcteur P.I. : ZDAN vs Optimum symétrique (Pages 115–121)</h3>
+          <p>Pour compenser le déphasage déstabilisant (<span class="m">−90°</span>) de l'action intégrale, on associe P et I :
+            <span class="m"><strong><var>H</var>(<var>p</var>) = <var>K</var><sub>i</sub> · <span class="frac"><span class="num">1 + <var>T</var><sub>i</sub><var>p</var></span><span class="den"><var>T</var><sub>i</sub><var>p</var></span></span></strong></span> sur un processus <span class="m"><var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>A</var></span><span class="den">(1+<var>T</var><sub>1</sub><var>p</var>)(1+<var>T</var><sub>2</sub><var>p</var>)</span></span></span> (<span class="m"><var>T</var><sub>1</sub> &gt; <var>T</var><sub>2</sub></span>).
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+            <button type="button" class="btn btn-primary" onclick="presetPi(35, 0.1, 0.005, 45)">Exemple du cours (p. 116 &amp; 120)</button>
+            <button type="button" class="btn" onclick="presetPi(15, 0.1, 0.01, 45)">Exercice 18 (p. 132)</button>
+            <button type="button" class="btn" onclick="presetPi(1, 0.1, 0.025, 45)">Examen Prob. 7 (p. 152)</button>
+          </div>
+
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Gain <span class="m"><var>A</var></span> :</strong>
+                <input id="piA" type="range" min="1" max="50" step="1" value="35">
+                <span class="val-pill" id="piAVal">A = 35</span>
+              </label>
+              <label class="slider-group">
+                <strong>Pôle lent <span class="m"><var>T</var><sub>1</sub></span> :</strong>
+                <input id="piT1" type="range" min="0.05" max="0.5" step="0.01" value="0.10">
+                <span class="val-pill" id="piT1Val">0.10 s</span>
+              </label>
+              <label class="slider-group">
+                <strong>Pôle rapide <span class="m"><var>T</var><sub>2</sub></span> :</strong>
+                <input id="piT2" type="range" min="0.002" max="0.04" step="0.001" value="0.005">
+                <span class="val-pill" id="piT2Val">0.005 s</span>
+              </label>
+              <label class="slider-group">
+                <strong>Marge <span class="m"><var>M</var><sub><var>φ</var></sub></span> :</strong>
+                <input id="piMphi" type="range" min="30" max="60" step="1" value="45">
+                <span class="val-pill" id="piMphiVal">45°</span>
+              </label>
+            </div>
+            <svg id="piBodeSvg" viewBox="0 0 640 315" width="640" height="315" aria-label="Comparaison Bode ZDAN vs Optimum Symétrique"></svg>
+            <div class="grid-2" style="width:100%;">
+              <div class="info-callout" id="piZdanBox" style="border-left-color:#16325b;"></div>
+              <div class="info-callout" id="piSymBox" style="border-left-color:#146c43;"></div>
+            </div>
+          </div>
+
+          <div class="ok-box" style="margin-top:8px;">
+            <strong>Comparaison ZDAN vs Optimum symétrique (Pages 120–121) :</strong>
+            l'<strong>optimum symétrique</strong> (valide pour <span class="m"><var>T</var><sub>1</sub> &gt; 10<var>T</var><sub>2</sub></span>) place <span class="m"><var>ω</var><sub>0dB</sub> = 1/√(<var>T</var><sub>i</sub><var>T</var><sub>2</sub>)</span> sur une pente <span class="m">−1</span> avec une <strong>tangente de phase horizontale</strong> ⇒ <strong>plus robuste et plus stable</strong> face aux variations de gain. En contrepartie, il est <strong>moins rapide et moins précis</strong> que la méthode de <strong>ZDAN</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 : X-3 & X-4 — CORRECTEURS PD (KHUO) & PID (Pages 121 à 125)
+         ===================================================================== -->
+    <section class="chapter" id="sec-pd-pid" data-ch="sec-pd-pid">
+      <div class="chapter-header">
+        <h2>Chapitre X (X-3 &amp; X-4) — Correcteur P.D. (Méthode de KHUO) &amp; Correcteurs PID</h2>
+        <span class="page-tag">Pages 121 à 125</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- X-3 : Interactive Lead Compensator (KHUO) -->
+        <div class="card">
+          <h3>X-3. Correcteur à avance de phase (P.D.) &amp; Méthode de KHUO — Simulateur Bode (Pages 121–124)</h3>
+          <div class="formula-row">
+            <span class="formula-box"><span class="m"><var>H</var>(<var>p</var>) = <var>K</var><sub>d</sub> · <span class="frac"><span class="num">1 + <var>aT</var><sub>d</sub><var>p</var></span><span class="den">1 + <var>T</var><sub>d</sub><var>p</var></span></span> &nbsp;(<var>a</var> &gt; 1)</span></span>
+            <span class="formula-box"><span class="m">sin <var>φ</var><sub>m</sub> = <span class="frac"><span class="num"><var>a</var> − 1</span><span class="den"><var>a</var> + 1</span></span></span></span>
+            <span class="formula-box"><span class="m"><var>ω</var><sub>n</sub> = <span class="frac"><span class="num">1</span><span class="den"><var>T</var><sub>d</sub><span class="sqrt"><span class="rad">√</span><span class="radicand"><var>a</var></span></span></span></span></span></span>
+          </div>
+
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Facteur <span class="m"><var>a</var></span> (&gt; 1) :</strong>
+                <input id="pdA" type="range" min="1.5" max="15" step="0.5" value="10">
+                <span class="val-pill" id="pdAVal">a = 10.0</span>
+              </label>
+              <label class="slider-group">
+                <strong>Constante <span class="m"><var>T</var><sub>d</sub></span> :</strong>
+                <input id="pdTd" type="range" min="0.02" max="0.5" step="0.01" value="0.05">
+                <span class="val-pill" id="pdTdVal">0.05 s</span>
+              </label>
+              <label class="slider-group">
+                <strong>Gain <span class="m"><var>K</var><sub>d</sub></span> :</strong>
+                <input id="pdKd" type="range" min="0.5" max="4.0" step="0.1" value="1.0">
+                <span class="val-pill" id="pdKdVal">1.0</span>
+              </label>
+              <button type="button" class="btn btn-primary" onclick="presetPd(10, 0.05, 1)">Preset Ex 20 (a=10, T=0,05)</button>
+            </div>
+            <svg id="pdBodeSvg" viewBox="0 0 640 300" width="640" height="300" aria-label="Diagramme de Bode d'un correcteur à avance de phase"></svg>
+            <div class="metrics-grid" id="pdMetrics"></div>
+          </div>
+
+          <h4>Étapes de la méthode de KHUO (Pages 122–124)</h4>
+          <ol>
+            <li>Sur <span class="m"><var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>A</var></span><span class="den"><var>p</var>(1+<var>Tp</var>)</span></span></span>, choisir <span class="m"><var>K</var><sub>d</sub></span> pour doubler la rapidité : <span class="m"><var>ω</var><sub>0</sub>[FTBO<sub>c</sub>] = 2·<var>ω</var><sub>0</sub>[<var>F</var>]</span> ; relever la marge de phase mesurée <span class="m"><var>M</var><sub><var>φm</var></sub></span>.</li>
+            <li>Calculer l'avance de phase requise (en radians) : <strong><span class="m"><var>φ</var><sub>m</sub> = <var>K</var>·(<var>M</var><sub><var>φd</var></sub> − <var>M</var><sub><var>φm</var></sub>)</span></strong>, avec <span class="m"><var>K</var> ∈ [1,1 ; 1,6]</span> (<var>K</var> élevé si la phase plonge vite), puis en déduire <strong><span class="m"><var>a</var> = (1 + sin <var>φ</var><sub>m</sub>)/(1 − sin <var>φ</var><sub>m</sub>)</span></strong>.</li>
+            <li>Trouver sur le Bode la pulsation <span class="m"><var>ω</var><sub>m</sub></span> telle que <strong><span class="m">|<var>F</var>(<var>ω</var><sub>m</sub>)|<sub>dB</sub> = −10 log<sub>10</sub>(<var>a</var>)</span></strong>, puis calculer <strong><span class="m"><var>T</var><sub>d</sub> = 1/(<var>ω</var><sub>m</sub>√<var>a</var>)</span></strong>.</li>
+          </ol>
+        </div>
+
+        <!-- X-4 : Structures PID -->
+        <div class="card">
+          <h3>X-4. Structures des correcteurs PID &amp; Synthèse PID série (Page 125)</h3>
+          <p>L'action dérivée amplifiant le bruit, on limite son action en l'associant à une action intégrale. Trois architectures existent :</p>
+          <div class="grid-3" style="margin:8px 0;">
+            <div class="svg-panel">
+              <strong style="font-size:12px; color:var(--navy);">PID Série</strong>
+              <svg viewBox="0 0 210 56" width="210" height="56">
+                <line x1="4" y1="28" x2="26" y2="28" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+                <rect x="28" y="14" width="36" height="28" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+                <text x="46" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">P</text>
+                <line x1="64" y1="28" x2="84" y2="28" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+                <rect x="86" y="14" width="36" height="28" rx="4" fill="#fff8e6" stroke="#d97706" stroke-width="1.5"/>
+                <text x="104" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3f00">I</text>
+                <line x1="122" y1="28" x2="142" y2="28" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+                <rect x="144" y="14" width="36" height="28" rx="4" fill="#e7f6ee" stroke="#146c43" stroke-width="1.5"/>
+                <text x="162" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#146c43">D</text>
+                <line x1="180" y1="28" x2="204" y2="28" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+              </svg>
+            </div>
+            <div class="svg-panel">
+              <strong style="font-size:12px; color:var(--navy);">PID Parallèle</strong>
+              <svg viewBox="0 0 210 92" width="210" height="92">
+                <line x1="4" y1="46" x2="36" y2="46" stroke="#2563a6" stroke-width="1.6"/>
+                <circle cx="36" cy="46" r="2.5" fill="#16325b"/>
+                <polyline points="36,46 36,16 74,16" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <line x1="36" y1="46" x2="74" y2="46" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <polyline points="36,46 36,76 74,76" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <rect x="76" y="4" width="44" height="24" rx="4" fill="#e7f6ee" stroke="#146c43" stroke-width="1.4"/>
+                <text x="98" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146c43">D</text>
+                <rect x="76" y="34" width="44" height="24" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.4"/>
+                <text x="98" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16325b">P</text>
+                <rect x="76" y="64" width="44" height="24" rx="4" fill="#fff8e6" stroke="#d97706" stroke-width="1.4"/>
+                <text x="98" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3f00">I</text>
+                <polyline points="120,16 158,16 158,34" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <line x1="120" y1="46" x2="146" y2="46" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <polyline points="120,76 158,76 158,58" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <circle cx="158" cy="46" r="10" fill="#fff" stroke="#16325b" stroke-width="1.5"/>
+                <text x="158" y="50" text-anchor="middle" font-size="11" fill="#146c43">+</text>
+                <line x1="168" y1="46" x2="204" y2="46" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+              </svg>
+            </div>
+            <div class="svg-panel">
+              <strong style="font-size:12px; color:var(--navy);">PID Mixte</strong>
+              <svg viewBox="0 0 210 82" width="210" height="82">
+                <line x1="4" y1="41" x2="28" y2="41" stroke="#2563a6" stroke-width="1.6"/>
+                <circle cx="28" cy="41" r="2.5" fill="#16325b"/>
+                <polyline points="28,41 28,20 56,20" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <polyline points="28,41 28,62 56,62" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <rect x="58" y="8" width="38" height="24" rx="4" fill="#e7f6ee" stroke="#146c43" stroke-width="1.4"/>
+                <text x="77" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146c43">D</text>
+                <rect x="58" y="50" width="38" height="24" rx="4" fill="#fff8e6" stroke="#d97706" stroke-width="1.4"/>
+                <text x="77" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3f00">I</text>
+                <polyline points="96,20 124,20 124,30" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <polyline points="96,62 124,62 124,52" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+                <circle cx="124" cy="41" r="9" fill="#fff" stroke="#16325b" stroke-width="1.5"/>
+                <text x="124" y="45" text-anchor="middle" font-size="11" fill="#146c43">+</text>
+                <line x1="133" y1="41" x2="150" y2="41" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+                <rect x="152" y="27" width="34" height="28" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+                <text x="169" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">P</text>
+                <line x1="186" y1="41" x2="206" y2="41" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="formula-row">
+            <span class="formula-box"><span class="m"><strong>PID série :</strong> <var>H</var>(<var>p</var>) = <var>K</var> · <span class="frac"><span class="num">1 + <var>T</var><sub>i</sub><var>p</var></span><span class="den"><var>T</var><sub>i</sub><var>p</var></span></span> · <span class="frac"><span class="num">1 + <var>aT</var><sub>d</sub><var>p</var></span><span class="den">1 + <var>T</var><sub>d</sub><var>p</var></span></span> &nbsp;(<var>a</var> &gt; 1)</span></span>
+          </div>
+          <p class="muted"><strong>Procédure PID série :</strong> (1) Régler <span class="m"><var>K</var></span> seul pour <span class="m"><var>M</var><sub><var>φ</var></sub></span> → relever <span class="m"><var>ω</var><sub>0F</sub></span> ; (2) Fixer <span class="m"><var>ω</var><sub>0</sub> = 2<var>ω</var><sub>0F</sub></span> ; (3) Compenser les 2 pôles dominants de <span class="m"><var>F</var>(<var>p</var>)</span> avec <span class="m"><var>T</var><sub>i</sub></span> et <span class="m"><var>aT</var><sub>d</sub></span> (ZDAN) ; (4) <span class="m">arg[FTBO<sub>c</sub>(<var>ω</var><sub>0</sub>)] = −180° + <var>M</var><sub><var>φ</var></sub> ⇒ <var>T</var><sub>d</sub>, <var>a</var></span> ; (5) <span class="m">|FTBO<sub>c</sub>(<var>ω</var><sub>0</sub>)| = 1 ⇒</span> réajuster <span class="m"><var>K</var></span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 : X-5 — RÉALISATION ÉLECTRONIQUE À AOP (Pages 126 à 131)
+         ===================================================================== -->
+    <section class="chapter" id="sec-aop" data-ch="sec-aop">
+      <div class="chapter-header">
+        <h2>Chapitre X (X-5) — Réalisation électronique des correcteurs à AOP</h2>
+        <span class="page-tag">Pages 126 à 131</span>
+      </div>
+      <div class="chapter-content">
+        <div class="card">
+          <h3>Calculateur &amp; Explorateur des 4 montages à amplificateurs opérationnels</h3>
+          <p>En montage inverseur idéal (<span class="m"><var>V</var><sup>+</sup> = <var>V</var><sup>−</sup> = 0</span>, courants d'entrée nuls) avec potentiomètre de sortie (<span class="m"><var>S′</var> = <var>x</var>·<var>S</var></span>), la loi des nœuds en <span class="m"><var>V</var><sup>−</sup></span> donne toujours <strong><span class="m"><span class="frac"><span class="num"><var>S</var></span><span class="den"><var>E</var></span></span> = −<span class="frac"><span class="num">1</span><span class="den"><var>x</var></span></span> · <span class="frac"><span class="num"><var>Z</var><sub>2</sub></span><span class="den"><var>Z</var><sub>1</sub></span></span></span></strong>.</p>
+
+          <div class="sub-tabs" id="aopTabs">
+            <button type="button" class="sub-tab active" onclick="selectAop('pi', this)">a) Régulateur PI (p. 126–127)</button>
+            <button type="button" class="sub-tab" onclick="selectAop('pd', this)">b) Régulateur PD (p. 127–128)</button>
+            <button type="button" class="sub-tab" onclick="selectAop('pids', this)">c) PID série (p. 128–129)</button>
+            <button type="button" class="sub-tab" onclick="selectAop('pidp', this)">d) PID parallèle — 4 AOP (p. 130–131)</button>
+          </div>
+
+          <div class="svg-panel">
+            <div id="aopSvgBox" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>R₁ (ou R) :</strong>
+                <input id="aopR1" type="range" min="1" max="50" step="1" value="10">
+                <span class="val-pill" id="aopR1Val">10 kΩ</span>
+              </label>
+              <label class="slider-group">
+                <strong>R₂ (ou R₃) :</strong>
+                <input id="aopR2" type="range" min="1" max="100" step="1" value="20">
+                <span class="val-pill" id="aopR2Val">20 kΩ</span>
+              </label>
+              <label class="slider-group">
+                <strong>C₁ / C₂ :</strong>
+                <input id="aopC2" type="range" min="0.5" max="20" step="0.5" value="5">
+                <span class="val-pill" id="aopC2Val">5.0 µF</span>
+              </label>
+              <label class="slider-group">
+                <strong>Curseur <span class="m"><var>x</var></span> :</strong>
+                <input id="aopX" type="range" min="0.1" max="1.0" step="0.05" value="0.5">
+                <span class="val-pill" id="aopXVal">x = 0.50</span>
+              </label>
+            </div>
+            <div class="metrics-grid" id="aopMetrics"></div>
+            <div class="info-callout" id="aopFormulaBox"></div>
+          </div>
+          <p class="muted" style="margin-top:6px;"><em>Note (Page 129) :</em> le signe « − » peut être compensé par un changeur de signe. Schéma d'application en bas de la p. 129 (asservissement de vitesse ex. 100 km/h) : Consigne (+) − Capteur (−) → <span class="m"><var>ε</var></span> → Régulateur → Actionneur → Alimentation → Machine → Capteur.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 : EXERCICES 18 à 21 (Pages 132 à 144)
+         ===================================================================== -->
+    <section class="chapter" id="sec-ex18-21" data-ch="sec-ex18-21">
+      <div class="chapter-header">
+        <h2>Exercices de synthèse 18 à 21 — Réglage PI, P, Avance de phase &amp; Régulation thermique</h2>
+        <span class="page-tag">Pages 132 à 144</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Ex 18, 19, 20 Switcher -->
+        <div class="card">
+          <h3>Exercices 18, 19 et 20 — Fiches résolues pas à pas (Pages 132–139)</h3>
+          <div class="sub-tabs" id="ex1820Tabs">
+            <button type="button" class="sub-tab active" onclick="selectEx1820('ex18', this)">Ex 18 — Synthèse PI (ZDAN)</button>
+            <button type="button" class="sub-tab" onclick="selectEx1820('ex19', this)">Ex 19 — Correcteur P</button>
+            <button type="button" class="sub-tab" onclick="selectEx1820('ex20', this)">Ex 20 — Avance de phase (ε_T &amp; D%)</button>
+          </div>
+          <div id="ex1820Box"></div>
+        </div>
+
+        <!-- Ex 21 : Interactive Thermal Regulation & Disturbance Simulator -->
+        <div class="card">
+          <h3>Exercice 21 (Examen) — Régulation de température en présence de perturbation (Pages 139–144)</h3>
+          <p>Processus thermique : <span class="m">10<var>u̇</var><sub>1</sub> + <var>u</var><sub>1</sub> = <var>u</var></span> et <span class="m">4<var>ẏ</var> + <var>y</var> = <var>u</var><sub>1</sub> + <var>v</var></span> (soit <span class="m">40<var>ÿ</var> + 14<var>ẏ</var> + <var>y</var> = <var>u</var></span> sans perturbation). Entrées : consigne <span class="m"><var>u</var>(<var>t</var>) = 2·Γ(<var>t</var>)</span> (ou <span class="m"><var>y</var><sub>c</sub> = 2·Γ(<var>t</var>)</span>) et créneau de perturbation <span class="m"><var>v</var>(<var>t</var>) = Γ(<var>t</var>−20) − Γ(<var>t</var>−40)</span>.</p>
+
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <strong>Mode de visualisation :</strong>
+                <button type="button" class="sub-tab active" id="e21BtnBoth" onclick="setEx21Mode('both')">Comparer BO vs BF (PD)</button>
+                <button type="button" class="sub-tab" id="e21BtnBo" onclick="setEx21Mode('bo')">Boucle Ouverte seule (Parties 1–2)</button>
+                <button type="button" class="sub-tab" id="e21BtnBf" onclick="setEx21Mode('bf')">Boucle Fermée PD seule (Partie 3)</button>
+              </div>
+              <label class="slider-group" style="flex:1 1 170px;">
+                <strong>Amplitude perturbation <span class="m"><var>v</var><sub>0</sub></span> :</strong>
+                <input id="e21V0" type="range" min="0" max="2" step="0.25" value="1">
+                <span class="val-pill" id="e21V0Val">v₀ = 1.00</span>
+              </label>
+            </div>
+            <svg id="ex21Svg" viewBox="0 0 640 240" width="640" height="240" aria-label="Simulation Exercice 21 BO vs BF"></svg>
+            <div class="metrics-grid" id="ex21Metrics"></div>
+          </div>
+
+          <div class="grid-2" style="margin-top:8px;">
+            <div class="info-callout">
+              <strong>3.2) Identification harmonique de <span class="m"><var>R</var>(<var>p</var>) = <var>K</var>(1 + <var>τp</var>)</span> (Page 142) :</strong><br>
+              • À <span class="m"><var>ω</var> = 0,1 rad/s</span> : <span class="m">Arg(<var>R</var>) = 45° = arctg(<var>τω</var>) ⇒ <strong><var>τ</var> = 10 s</strong></span>.<br>
+              • À <span class="m"><var>ω</var> = 0,01 rad/s</span> : <span class="m">|<var>R</var>| = 10 ⇒ <strong><var>K</var> = 10</strong></span>.<br>
+              ⇒ <strong><span class="m"><var>R</var>(<var>p</var>) = 10(1 + 10<var>p</var>)</span></strong> (compense exactement le pôle <span class="m">1 + 10<var>p</var></span> !).<br>
+              <span class="muted">⚠️ Piège cahier p. 142 : le gain en dB est <span class="m">20 log<sub>10</sub>|R|</span> (20 dB à 40 dB), et non <span class="m">20 ln|R|</span>.</span>
+            </div>
+            <div class="ok-box" style="margin-top:0;">
+              <strong>3.6) Conclusions essentielles de l'Ex 21 (Page 144) :</strong>
+              <ul style="margin:4px 0;">
+                <li>Temps de stabilisation réduit de <strong>35 s</strong> (BO) à <strong>1,09 s</strong> (BF avec PD) : dynamique fortement améliorée !</li>
+                <li>Effet de la perturbation atténué d'un <strong>facteur 11</strong> (<span class="m"><var>Y</var>/<var>V</var> = (1/11)/(1 + 4/11·<var>p</var>)</span>).</li>
+                <li>Mais l'erreur statique reste non nulle (<span class="m"><var>ε</var><sub>s</sub> = 1/11 ≈ <strong>9 %</strong></span>) : pour l'annuler, il faut un <strong>PID</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 : EXAMEN FINAL — SESSION 2025-2026 (Pages 145 à 152)
+         ===================================================================== -->
+    <section class="chapter" id="sec-exam" data-ch="sec-exam">
+      <div class="chapter-header">
+        <h2>Examen Final — Modélisation Systèmes Continus (2<sup>e</sup> Session 2025–2026)</h2>
+        <span class="page-tag">Pages 145 à 152 (20 pts)</span>
+      </div>
+      <div class="chapter-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <p class="muted" style="margin:0;"><em>Université Libanaise — Institut des Sciences Appliquées et Économiques | AUT 001 | Durée : 3h | Documents interdits.</em> Cliquez sur chaque problème pour révéler la correction détaillée :</p>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-primary" onclick="toggleAllExam(true)">Afficher tous les corrigés</button>
+            <button type="button" class="btn" onclick="toggleAllExam(false)">Masquer tous les corrigés</button>
+          </div>
+        </div>
+        <div id="examContainer"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6 : AUTO-ÉVALUATION RAPIDE (8 QCM — PAGES 114 à 152)
+         ===================================================================== -->
+    <section class="chapter" id="quiz-section" data-ch="quiz-section">
+      <div class="chapter-header">
+        <h2>Auto-évaluation rapide — Partie 5 (8 QCM, Pages 114 à 152)</h2>
+        <span class="page-tag" id="quizScoreTag">Score : 0 / 8</span>
+      </div>
+      <div class="chapter-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <p class="muted" style="margin:0;">Testez votre maîtrise complète du Chapitre X (PI, PD, PID, AOP), des Exercices 18–21 et des pièges de l'Examen Final.</p>
+          <button type="button" class="btn" onclick="resetQuiz()">Réinitialiser le quiz</button>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <footer>
+      CNAM — UE AUT001 : Fiche Interactive Partie 5 (Chapitre X suite, Exercices 18 à 21 et Examen 2025–2026, Pages 114 à 152) • Fin du cours complet (Pages 1 à 152).
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. NAVIGATION, THEME & LIVE SEARCH WITH HIGHLIGHTING
+       ========================================================================= */
+    const tabs = document.querySelectorAll('#chapterTabs .tab-btn');
+    const chapters = document.querySelectorAll('.chapter');
+    const matchInfo = document.getElementById('matchInfo');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const themeBtn = document.getElementById('themeBtn');
+    let activeTab = 'all';
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.target;
+        applyFilter();
+      });
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.dataset.theme === 'dark';
+      html.dataset.theme = isDark ? 'light' : 'dark';
+      themeBtn.textContent = isDark ? 'Thème : Clair' : 'Thème : Sombre';
+    });
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.hl').forEach(m => {
+        const p = m.parentNode;
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        p.normalize();
+      });
+    }
+
+    function highlightIn(root, q) {
+      if (!q) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => {
+          if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const t = n.parentNode && n.parentNode.tagName;
+          if (['SCRIPT', 'STYLE', 'MARK', 'SVG', 'TEXT', 'INPUT', 'BUTTON'].includes(t)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp('(' + esc + ')', 'gi');
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n => {
+        if (re.test(n.nodeValue)) {
+          const span = document.createElement('span');
+          span.innerHTML = n.nodeValue.replace(re, '<mark class="hl">$1</mark>');
+          n.parentNode.replaceChild(span, n);
+          while (span.firstChild) span.parentNode.insertBefore(span.firstChild, span);
+          span.remove();
+        }
+      });
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearch.style.display = q ? 'inline-block' : 'none';
+      clearHighlights();
+      let shown = 0;
+      chapters.forEach(ch => {
+        const tabOk = activeTab === 'all' || ch.dataset.ch === activeTab;
+        const textOk = !q || ch.textContent.toLowerCase().includes(q);
+        if (tabOk && textOk) {
+          ch.classList.remove('hidden');
+          if (q) highlightIn(ch, searchInput.value.trim());
+          shown++;
+        } else {
+          ch.classList.add('hidden');
+        }
+      });
+      matchInfo.textContent = shown + (shown > 1 ? ' modules affichés' : ' module affiché');
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    clearSearch.addEventListener('click', () => { searchInput.value = ''; applyFilter(); searchInput.focus(); });
+
+    /* =========================================================================
+       2. X-2 : LIVE PI TUNING WORKBENCH (ZDAN vs OPTIMUM SYMÉTRIQUE)
+       Plant: F(p) = A / [(1 + T1 p)(1 + T2 p)]
+       ========================================================================= */
+    window.presetPi = function(A, T1, T2, Mphi) {
+      document.getElementById('piA').value = A;
+      document.getElementById('piT1').value = T1;
+      document.getElementById('piT2').value = T2;
+      document.getElementById('piMphi').value = Mphi;
+      drawPiWorkbench();
+    };
+
+    function drawPiWorkbench() {
+      const A = parseFloat(document.getElementById('piA').value);
+      const T1 = parseFloat(document.getElementById('piT1').value);
+      let T2 = parseFloat(document.getElementById('piT2').value);
+      if (T2 >= T1 * 0.8) T2 = T1 * 0.5;
+      const Mphi = parseFloat(document.getElementById('piMphi').value);
+
+      document.getElementById('piAVal').textContent = 'A = ' + A;
+      document.getElementById('piT1Val').textContent = T1.toFixed(2) + ' s';
+      document.getElementById('piT2Val').textContent = T2.toFixed(3) + ' s';
+      document.getElementById('piMphiVal').textContent = Mphi + '°';
+
+      const mRad = Mphi * Math.PI / 180;
+
+      // 1) ZDAN: Ti = T1 -> FTBOc = (Ki * A) / [Ti * p * (1 + T2 p)]
+      // Phase = -90° - atan(T2*w0) = -180° + Mphi => atan(T2*w0) = 90° - Mphi
+      const TiZ = T1;
+      const w0Z = Math.tan((90 - Mphi) * Math.PI / 180) / T2;
+      const KiZ = (TiZ * w0Z * Math.sqrt(1 + (T2 * w0Z) * (T2 * w0Z))) / A;
+
+      // 2) Optimum Symétrique: a = (1 + sin Mphi)/(1 - sin Mphi), Ti = a * T2, w0 = 1/sqrt(Ti*T2), Ki = T1/(T2 * A * sqrt(a))
+      const aSym = (1 + Math.sin(mRad)) / (1 - Math.sin(mRad));
+      const TiS = aSym * T2;
+      const w0S = 1 / Math.sqrt(TiS * T2);
+      const KiS = T1 / (T2 * A * Math.sqrt(aSym));
+      const symValid = T1 >= 10 * T2;
+
+      // Bode plot range: log10(w) in [0, 3] (1 to 1000 rad/s)
+      const ox = 64, wP = 540;
+      const gTop = 22, gH = 112, gZero = 78; // +40 to -40 dB
+      const pTop = 176, pH = 112, pTopDeg = -60, pBotDeg = -200;
+
+      const xOf = lw => ox + (lw / 3) * wP;
+      const yDb = db => gZero - (Math.max(-42, Math.min(42, db)) / 42) * (gH / 2 - 2);
+      const yDeg = deg => pTop + ((pTopDeg - Math.max(pBotDeg, Math.min(pTopDeg, deg))) / (pTopDeg - pBotDeg)) * pH;
+
+      let html = '';
+      [0, 1, 2, 3].forEach(lw => {
+        const x = xOf(lw);
+        html += `<line x1="${x}" y1="${gTop}" x2="${x}" y2="${gTop + gH}" stroke="#cbd5e1" stroke-dasharray="2,3" opacity="0.6"/>
+                 <line x1="${x}" y1="${pTop}" x2="${x}" y2="${pTop + pH}" stroke="#cbd5e1" stroke-dasharray="2,3" opacity="0.6"/>
+                 <text x="${x}" y="${pTop + pH + 16}" text-anchor="middle" font-size="10" fill="#64748b">${Math.pow(10, lw)}</text>`;
+      });
+
+      html += `
+        <line x1="${ox}" y1="${gZero}" x2="${ox + wP + 10}" y2="${gZero}" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="${ox}" y1="${gTop + gH}" x2="${ox}" y2="${gTop - 8}" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+        <text x="${ox - 6}" y="${gZero + 4}" text-anchor="end" font-size="9.5" fill="#64748b">0 dB</text>
+        <text x="${ox - 6}" y="${yDb(30).toFixed(1)}" text-anchor="end" font-size="9" fill="#64748b">+30</text>
+        <text x="${ox - 6}" y="${yDb(-30).toFixed(1)}" text-anchor="end" font-size="9" fill="#64748b">−30</text>
+        <text x="${ox + 8}" y="${gTop - 6}" font-size="10.5" font-weight="700" fill="#16325b">Gain FTBO_c (dB) — Bleu: ZDAN · Vert: Opt. Sym.</text>
+
+        <line x1="${ox}" y1="${yDeg(-180).toFixed(1)}" x2="${ox + wP + 10}" y2="${yDeg(-180).toFixed(1)}" stroke="#b4232c" stroke-dasharray="4,3"/>
+        <line x1="${ox}" y1="${pTop + pH}" x2="${ox}" y2="${pTop - 8}" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+        <text x="${ox - 6}" y="${yDeg(-90).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">−90°</text>
+        <text x="${ox - 6}" y="${yDeg(-135).toFixed(1)}" text-anchor="end" font-size="9" fill="#64748b">−135°</text>
+        <text x="${ox - 6}" y="${yDeg(-180).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#b4232c">−180°</text>
+        <text x="${ox + 8}" y="${pTop - 6}" font-size="10.5" font-weight="700" fill="#16325b">Phase FTBO_c (°)</text>
+        <text x="${ox + wP + 10}" y="${pTop + pH + 16}" text-anchor="end" font-size="10" font-style="italic" fill="currentColor">ω (rad/s)</text>
+      `;
+
+      let dZG = '', dZP = '', dSG = '', dSP = '';
+      for (let i = 0; i <= 180; i++) {
+        const lw = (i / 180) * 3;
+        const w = Math.pow(10, lw);
+        const x = xOf(lw).toFixed(1);
+        const cmd = i === 0 ? 'M' : 'L';
+        // ZDAN exact: KiZ * A / [TiZ * w * sqrt(1 + (T2*w)^2)]
+        const mZ = (KiZ * A) / (TiZ * w * Math.sqrt(1 + (T2 * w) * (T2 * w)));
+        const pZ = -90 - Math.atan(T2 * w) * 180 / Math.PI;
+        dZG += `${cmd} ${x} ${yDb(20 * Math.log10(mZ)).toFixed(1)} `;
+        dZP += `${cmd} ${x} ${yDeg(pZ).toFixed(1)} `;
+
+        // Optimum Symétrique exact on true plant: KiS * A * sqrt(1 + (TiS*w)^2) / [TiS * w * sqrt(1+(T1*w)^2) * sqrt(1+(T2*w)^2)]
+        const mS = (KiS * A * Math.sqrt(1 + (TiS * w) * (TiS * w))) / (TiS * w * Math.sqrt(1 + (T1 * w) * (T1 * w)) * Math.sqrt(1 + (T2 * w) * (T2 * w)));
+        const pS = -90 + (Math.atan(TiS * w) - Math.atan(T1 * w) - Math.atan(T2 * w)) * 180 / Math.PI;
+        dSG += `${cmd} ${x} ${yDb(20 * Math.log10(mS)).toFixed(1)} `;
+        dSP += `${cmd} ${x} ${yDeg(pS).toFixed(1)} `;
+      }
+
+      html += `<path d="${dZG}" fill="none" stroke="#16325b" stroke-width="2.5"/>
+               <path d="${dZP}" fill="none" stroke="#16325b" stroke-width="2.5"/>
+               <path d="${dSG}" fill="none" stroke="#146c43" stroke-width="2.4" stroke-dasharray="6,3"/>
+               <path d="${dSP}" fill="none" stroke="#146c43" stroke-width="2.4" stroke-dasharray="6,3"/>`;
+
+      // Mark w0Z and w0S if inside [1, 1000]
+      if (w0Z >= 1 && w0Z <= 1000) {
+        const xz = xOf(Math.log10(w0Z));
+        const yp = yDeg(-180 + Mphi);
+        html += `<line x1="${xz.toFixed(1)}" y1="${gZero}" x2="${xz.toFixed(1)}" y2="${yp.toFixed(1)}" stroke="#16325b" stroke-dasharray="2,2"/>
+                 <circle cx="${xz.toFixed(1)}" cy="${gZero}" r="3.6" fill="#16325b"/>
+                 <circle cx="${xz.toFixed(1)}" cy="${yp.toFixed(1)}" r="3.6" fill="#16325b"/>`;
+      }
+      if (w0S >= 1 && w0S <= 1000) {
+        const xs = xOf(Math.log10(w0S));
+        const pAtS = -90 + (Math.atan(TiS * w0S) - Math.atan(T1 * w0S) - Math.atan(T2 * w0S)) * 180 / Math.PI;
+        html += `<line x1="${xs.toFixed(1)}" y1="${gZero}" x2="${xs.toFixed(1)}" y2="${yDeg(pAtS).toFixed(1)}" stroke="#146c43" stroke-dasharray="2,2"/>
+                 <circle cx="${xs.toFixed(1)}" cy="${gZero}" r="3.6" fill="#146c43"/>
+                 <circle cx="${xs.toFixed(1)}" cy="${yDeg(pAtS).toFixed(1)}" r="3.6" fill="#146c43"/>`;
+      }
+
+      document.getElementById('piBodeSvg').innerHTML = html;
+
+      document.getElementById('piZdanBox').innerHTML = `
+        <strong style="color:#16325b;">Méthode de ZDAN (courbe bleue continue) :</strong><br>
+        • <span class="m"><var>T</var><sub>i</sub> = <var>T</var><sub>1</sub> = <strong>${TiZ.toFixed(3)} s</strong></span> &nbsp;|&nbsp; <span class="m"><var>ω</var><sub>0</sub> = <strong>${w0Z.toFixed(1)} rad/s</strong></span><br>
+        • <span class="m"><var>K</var><sub>i</sub> = <strong>${KiZ.toFixed(2)}</strong></span> &nbsp;⇒&nbsp; <span class="m"><var>H</var>(<var>p</var>) = ${KiZ.toFixed(2)} · <span class="frac"><span class="num">1 + ${TiZ.toFixed(2)}<var>p</var></span><span class="den">${TiZ.toFixed(2)}<var>p</var></span></span></span>
+      `;
+      document.getElementById('piSymBox').innerHTML = `
+        <strong style="color:#146c43;">Optimum Symétrique (courbe verte pointillée) :</strong> ${symValid ? '✓ (T₁ ≥ 10·T₂)' : '<span style="color:var(--red);">⚠ T₁ &lt; 10·T₂ (approx. limite)</span>'}<br>
+        • <span class="m"><var>a</var> = <strong>${aSym.toFixed(2)}</strong></span> &nbsp;|&nbsp; <span class="m"><var>T</var><sub>i</sub> = <var>aT</var><sub>2</sub> = <strong>${TiS.toFixed(3)} s</strong></span> &nbsp;|&nbsp; <span class="m"><var>ω</var><sub>0dB</sub> = <strong>${w0S.toFixed(1)} rad/s</strong></span><br>
+        • <span class="m"><var>K</var><sub>i</sub> = <strong>${KiS.toFixed(2)}</strong></span> &nbsp;⇒&nbsp; <span class="m"><var>H</var>(<var>p</var>) = ${KiS.toFixed(2)} · <span class="frac"><span class="num">1 + ${TiS.toFixed(3)}<var>p</var></span><span class="den">${TiS.toFixed(3)}<var>p</var></span></span></span>
+      `;
+    }
+
+    ['piA', 'piT1', 'piT2', 'piMphi'].forEach(id => document.getElementById(id).addEventListener('input', drawPiWorkbench));
+    drawPiWorkbench();
+
+    /* =========================================================================
+       3. X-3 : INTERACTIVE LEAD COMPENSATOR (KHUO) BODE SIMULATOR
+       ========================================================================= */
+    window.presetPd = function(a, Td, Kd) {
+      document.getElementById('pdA').value = a;
+      document.getElementById('pdTd').value = Td;
+      document.getElementById('pdKd').value = Kd;
+      drawPdBode();
+    };
+
+    function drawPdBode() {
+      const a = parseFloat(document.getElementById('pdA').value);
+      const Td = parseFloat(document.getElementById('pdTd').value);
+      const Kd = parseFloat(document.getElementById('pdKd').value);
+      document.getElementById('pdAVal').textContent = 'a = ' + a.toFixed(1);
+      document.getElementById('pdTdVal').textContent = Td.toFixed(2) + ' s';
+      document.getElementById('pdKdVal').textContent = Kd.toFixed(1);
+
+      const wLow = 1 / (a * Td);
+      const wHigh = 1 / Td;
+      const wN = 1 / (Td * Math.sqrt(a));
+      const phiM = Math.asin((a - 1) / (a + 1)) * 180 / Math.PI;
+      const gLow = 20 * Math.log10(Kd);
+      const gMid = 20 * Math.log10(Kd * Math.sqrt(a));
+      const gHigh = 20 * Math.log10(Kd * a);
+
+      // log10(w) in [-1, 3] (0.1 to 1000 rad/s)
+      const ox = 64, wP = 540;
+      const gTop = 22, gH = 104, gZero = 108; // -10 to +38 dB
+      const pTop = 172, pH = 100, pBase = 264; // 0° to +90°
+
+      const xOf = lw => ox + ((lw + 1) / 4) * wP;
+      const yDb = db => gZero - (Math.max(-10, Math.min(38, db)) / 48) * gH;
+      const yDeg = deg => pBase - (deg / 90) * (pH - 12);
+
+      let html = '';
+      [-1, 0, 1, 2, 3].forEach(lw => {
+        const x = xOf(lw);
+        const lbl = lw < 0 ? '0.1' : Math.pow(10, lw).toString();
+        html += `<line x1="${x}" y1="${gTop}" x2="${x}" y2="${gTop + gH}" stroke="#cbd5e1" stroke-dasharray="2,3" opacity="0.6"/>
+                 <line x1="${x}" y1="${pTop}" x2="${x}" y2="${pBase}" stroke="#cbd5e1" stroke-dasharray="2,3" opacity="0.6"/>
+                 <text x="${x}" y="${pBase + 16}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+      });
+
+      html += `
+        <line x1="${ox}" y1="${gZero}" x2="${ox + wP + 10}" y2="${gZero}" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="${ox}" y1="${gTop + gH + 4}" x2="${ox}" y2="${gTop - 8}" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+        <text x="${ox - 6}" y="${gZero + 4}" text-anchor="end" font-size="9.5" fill="#64748b">0 dB</text>
+        <text x="${ox - 6}" y="${yDb(20).toFixed(1)}" text-anchor="end" font-size="9" fill="#64748b">+20</text>
+        <text x="${ox + 8}" y="${gTop - 6}" font-size="10.5" font-weight="700" fill="#16325b">Gain |H(jω)| (dB) — Correcteur à avance de phase</text>
+
+        <line x1="${ox}" y1="${pBase}" x2="${ox + wP + 10}" y2="${pBase}" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="${ox}" y1="${pBase + 6}" x2="${ox}" y2="${pTop - 8}" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+        <text x="${ox - 6}" y="${pBase + 4}" text-anchor="end" font-size="9.5" fill="#64748b">0°</text>
+        <text x="${ox - 6}" y="${yDeg(45).toFixed(1)}" text-anchor="end" font-size="9" fill="#64748b">+45°</text>
+        <text x="${ox - 6}" y="${yDeg(90).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">+90°</text>
+        <text x="${ox + 8}" y="${pTop - 6}" font-size="10.5" font-weight="700" fill="#16325b">Avance de phase φ(ω) (°)</text>
+      `;
+
+      // Asymptotic & exact curves
+      let dAG = '', dEG = '', dEP = '';
+      for (let i = 0; i <= 180; i++) {
+        const lw = -1 + (i / 180) * 4;
+        const w = Math.pow(10, lw);
+        const x = xOf(lw).toFixed(1);
+        const cmd = i === 0 ? 'M' : 'L';
+        const aG = w < wLow ? gLow : (w < wHigh ? gLow + 20 * Math.log10(w / wLow) : gHigh);
+        const eG = 20 * Math.log10(Kd * Math.sqrt(1 + (a * Td * w) * (a * Td * w)) / Math.sqrt(1 + (Td * w) * (Td * w)));
+        const eP = (Math.atan(a * Td * w) - Math.atan(Td * w)) * 180 / Math.PI;
+        dAG += `${cmd} ${x} ${yDb(aG).toFixed(1)} `;
+        dEG += `${cmd} ${x} ${yDb(eG).toFixed(1)} `;
+        dEP += `${cmd} ${x} ${yDeg(eP).toFixed(1)} `;
+      }
+
+      html += `<path d="${dAG}" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5,3"/>
+               <path d="${dEG}" fill="none" stroke="#16325b" stroke-width="2.5"/>
+               <path d="${dEP}" fill="none" stroke="#146c43" stroke-width="2.6"/>`;
+
+      // Mark wLow, wN, wHigh
+      const xN = xOf(Math.log10(wN));
+      const xL = xOf(Math.log10(wLow));
+      const xH = xOf(Math.log10(wHigh));
+      if (wN >= 0.1 && wN <= 1000) {
+        html += `<line x1="${xN.toFixed(1)}" y1="${gTop}" x2="${xN.toFixed(1)}" y2="${pBase}" stroke="#b4232c" stroke-dasharray="3,2"/>
+                 <circle cx="${xN.toFixed(1)}" cy="${yDb(gMid).toFixed(1)}" r="3.8" fill="#b4232c"/>
+                 <circle cx="${xN.toFixed(1)}" cy="${yDeg(phiM).toFixed(1)}" r="3.8" fill="#b4232c"/>
+                 <text x="${xN.toFixed(1)}" y="${(yDeg(phiM) - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#b4232c" style="paint-order:stroke; stroke:var(--surface-alt); stroke-width:3px;">+φ_m = +${phiM.toFixed(1)}°</text>
+                 <text x="${xN.toFixed(1)}" y="${gTop + gH + 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b4232c">ω_n=${wN.toFixed(1)}</text>`;
+      }
+      if (wLow >= 0.1 && wLow <= 1000) html += `<line x1="${xL.toFixed(1)}" y1="${gTop}" x2="${xL.toFixed(1)}" y2="${pBase}" stroke="#94a3b8" stroke-dasharray="2,3"/>`;
+      if (wHigh >= 0.1 && wHigh <= 1000) html += `<line x1="${xH.toFixed(1)}" y1="${gTop}" x2="${xH.toFixed(1)}" y2="${pBase}" stroke="#94a3b8" stroke-dasharray="2,3"/>`;
+
+      document.getElementById('pdBodeSvg').innerHTML = html;
+      document.getElementById('pdMetrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">Cassure basse 1/(a·T_d)</span><span class="mval">${wLow.toFixed(2)} rad/s</span></div>
+        <div class="metric-tile"><span class="mlbl">Pulsation centrale ω_n</span><span class="mval">${wN.toFixed(2)} rad/s</span></div>
+        <div class="metric-tile" style="border-color:var(--green);"><span class="mlbl">Avance max φ_m</span><span class="mval" style="color:var(--green);">+${phiM.toFixed(1)}°</span></div>
+        <div class="metric-tile"><span class="mlbl">Gain en ω_n : 20 log(K_d√a)</span><span class="mval">${gMid >= 0 ? '+' : ''}${gMid.toFixed(1)} dB</span></div>
+      `;
+    }
+
+    ['pdA', 'pdTd', 'pdKd'].forEach(id => document.getElementById(id).addEventListener('input', drawPdBode));
+    drawPdBode();
+
+    /* =========================================================================
+       4. X-5 : OP-AMP ELECTRONIC CONTROLLERS EXPLORER & CALCULATOR (p. 126–131)
+       ========================================================================= */
+    let curAop = 'pi';
+    window.selectAop = function(mode, btn) {
+      curAop = mode;
+      document.querySelectorAll('#aopTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateAop();
+    };
+
+    function getAopSvg(mode) {
+      if (mode === 'pidp') {
+        return `<svg viewBox="0 0 600 175" width="600" height="175" aria-label="PID parallèle à 4 AOP">
+          <text x="8" y="88" font-size="11.5" font-weight="700" fill="currentColor">E</text>
+          <line x1="22" y1="84" x2="54" y2="84" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="54" cy="84" r="3" fill="#16325b"/>
+          <polyline points="54,84 54,28 96,28" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="54" y1="84" x2="96" y2="84" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+          <polyline points="54,84 54,140 96,140" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- Branche 1: Integrateur -->
+          <rect x="98" y="8" width="210" height="38" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.6"/>
+          <text x="203" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3f00">① Intégrateur (R, C, pot. x₁)</text>
+          <text x="203" y="39" text-anchor="middle" font-size="9.5" fill="#7c3f00">S₁ / E = −1 / (x₁·R·C·p)</text>
+
+          <!-- Branche 2: Derivateur -->
+          <rect x="98" y="65" width="210" height="38" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.6"/>
+          <text x="203" y="81" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146c43">② Dérivateur (C₁+r, R₁, pot. x₂)</text>
+          <text x="203" y="96" text-anchor="middle" font-size="9.5" fill="#146c43">S₂ / E = −(1/x₂)·R₁C₁p / (1+rC₁p)</text>
+
+          <!-- Branche 3: Proportionnel -->
+          <rect x="98" y="122" width="210" height="38" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="203" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16325b">③ Proportionnel (R, R)</text>
+          <text x="203" y="153" text-anchor="middle" font-size="9.5" fill="#16325b">S₃ / E = −1</text>
+
+          <!-- Summing stage AOP 4 -->
+          <polyline points="308,28 358,28 358,74 388,74" fill="none" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="308" y1="84" x2="388" y2="84" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+          <polyline points="308,140 358,140 358,94 388,94" fill="none" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+          <text x="334" y="22" font-size="9.5" fill="#526173">S₁ → R₂</text>
+          <text x="334" y="78" font-size="9.5" fill="#526173">S₂ → R₂</text>
+          <text x="334" y="134" font-size="9.5" fill="#526173">S₃ → R₂</text>
+
+          <rect x="390" y="54" width="150" height="60" rx="6" fill="#e6eef7" stroke="#16325b" stroke-width="1.8"/>
+          <text x="465" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16325b">④ Sommateur AOP</text>
+          <text x="465" y="92" text-anchor="middle" font-size="9.5" fill="#526173">R₃ &amp; pot. x₃</text>
+          <text x="465" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16325b">−(R₃/x₃R₂)·(S₁+S₂+S₃)</text>
+          <line x1="540" y1="84" x2="586" y2="84" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="588" y="88" font-size="11.5" font-weight="700" fill="currentColor">S</text>
+        </svg>`;
+      }
+
+      const z1Lbl = mode === 'pi' ? 'R₁' : (mode === 'pd' ? 'R₁ ∥ C₁' : 'R₁ ∥ (C₁+r)');
+      const z2Lbl = mode === 'pd' ? 'R₂ ∥ C₂' : 'R₂ + C₂ (série)';
+      return `<svg viewBox="0 0 460 155" width="460" height="155" aria-label="Correcteur AOP inverseur">
+        <text x="10" y="82" font-size="12" font-weight="700" fill="currentColor">E</text>
+        <line x1="26" y1="78" x2="56" y2="78" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="56" y="62" width="84" height="32" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+        <text x="98" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16325b">${z1Lbl}</text>
+        <text x="98" y="108" text-anchor="middle" font-size="9.5" fill="#526173">Impédance Z₁</text>
+        <line x1="140" y1="78" x2="210" y2="78" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="172" cy="78" r="3" fill="#16325b"/>
+        <text x="172" y="94" text-anchor="middle" font-size="9.5" fill="#b4232c">② V⁻=0</text>
+
+        <!-- Feedback Z2 -->
+        <polyline points="172,78 172,26 218,26" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="218" y="10" width="108" height="32" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.6"/>
+        <text x="272" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3f00">${z2Lbl}</text>
+        <polyline points="326,26 382,26 382,102" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <text x="366" y="48" font-size="10" font-weight="700" fill="#16325b">S′=xS</text>
+
+        <!-- Op-Amp -->
+        <polygon points="210,56 210,120 276,88" fill="#ffffff" stroke="#16325b" stroke-width="2"/>
+        <text x="220" y="82" font-size="13" font-weight="700" fill="#b4232c">−</text>
+        <text x="220" y="106" font-size="12" font-weight="700" fill="#146c43">+</text>
+        <polyline points="210,102 192,102 192,130" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="181" y1="130" x2="203" y2="130" stroke="currentColor" stroke-width="1.8"/>
+        <line x1="185" y1="135" x2="199" y2="135" stroke="currentColor" stroke-width="1.3"/>
+
+        <!-- Output & Potentiometer -->
+        <line x1="276" y1="88" x2="404" y2="88" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="404" cy="88" r="3" fill="#16325b"/>
+        <text x="424" y="92" font-size="12" font-weight="700" fill="currentColor">S</text>
+        <rect x="396" y="88" width="16" height="44" fill="#f5f8fc" stroke="#16325b" stroke-width="1.3"/>
+        <line x1="382" y1="108" x2="396" y2="108" stroke="#16325b" stroke-width="1.6"/>
+        <polygon points="396,108 389,104 389,112" fill="#16325b"/>
+        <text x="418" y="104" font-size="9.5" fill="#526173">1−x</text>
+        <text x="418" y="128" font-size="9.5" fill="#526173">x</text>
+        <line x1="404" y1="132" x2="404" y2="142" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="393" y1="142" x2="415" y2="142" stroke="currentColor" stroke-width="1.8"/>
+      </svg>`;
+    }
+
+    function updateAop() {
+      const R1 = parseFloat(document.getElementById('aopR1').value); // kOhm
+      const R2 = parseFloat(document.getElementById('aopR2').value); // kOhm
+      const C2 = parseFloat(document.getElementById('aopC2').value); // uF
+      const x = parseFloat(document.getElementById('aopX').value);
+      const C1 = 2.0; // uF fixed reference for PD/PID
+      const r = 2.0;  // kOhm fixed series damping resistor for PID
+
+      document.getElementById('aopR1Val').textContent = R1 + ' kΩ';
+      document.getElementById('aopR2Val').textContent = R2 + ' kΩ';
+      document.getElementById('aopC2Val').textContent = C2.toFixed(1) + ' µF';
+      document.getElementById('aopXVal').textContent = 'x = ' + x.toFixed(2);
+
+      document.getElementById('aopSvgBox').innerHTML = getAopSvg(curAop);
+
+      const K = (1 / x) * (R2 / R1);
+      const Ti = (R2 * 1e3) * (C2 * 1e-6); // seconds
+
+      if (curAop === 'pi') {
+        document.getElementById('aopMetrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">Gain K = (1/x)·(R₂/R₁)</span><span class="mval">${K.toFixed(2)}</span></div>
+          <div class="metric-tile"><span class="mlbl">Temps intégral T_i = R₂C₂</span><span class="mval">${Ti.toFixed(3)} s</span></div>
+          <div class="metric-tile"><span class="mlbl">Cassure ω_i = 1/T_i</span><span class="mval">${(1 / Ti).toFixed(1)} rad/s</span></div>
+        `;
+        document.getElementById('aopFormulaBox').innerHTML = `<strong>Régulateur PI (Pages 126–127) :</strong> <span class="m-wrap"><span class="frac"><span class="num"><var>S</var></span><span class="den"><var>E</var></span></span> = −<span class="frac"><span class="num">1</span><span class="den"><var>x</var></span></span>·<span class="frac"><span class="num"><var>R</var><sub>2</sub></span><span class="den"><var>R</var><sub>1</sub></span></span>·<span class="frac"><span class="num">1 + <var>R</var><sub>2</sub><var>C</var><sub>2</sub><var>p</var></span><span class="den"><var>R</var><sub>2</sub><var>C</var><sub>2</sub><var>p</var></span></span> = −<var>K</var>·<span class="frac"><span class="num">1 + <var>T</var><sub>i</sub><var>p</var></span><span class="den"><var>T</var><sub>i</sub><var>p</var></span></span></span>.`;
+      } else if (curAop === 'pd') {
+        const T1 = (R1 * 1e3) * (C1 * 1e-6);
+        const T2 = (R2 * 1e3) * (C2 * 1e-6);
+        const typeTxt = T1 > T2 ? 'Avance de phase (T₁ > T₂)' : (T1 < T2 ? 'Retard de phase (T₁ < T₂)' : 'Gain pur (T₁ = T₂)');
+        document.getElementById('aopMetrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">Gain K = (1/x)·(R₂/R₁)</span><span class="mval">${K.toFixed(2)}</span></div>
+          <div class="metric-tile"><span class="mlbl">T₁ = R₁C₁ (C₁=2µF)</span><span class="mval">${T1.toFixed(3)} s</span></div>
+          <div class="metric-tile"><span class="mlbl">T₂ = R₂C₂</span><span class="mval">${T2.toFixed(3)} s</span></div>
+          <div class="metric-tile"><span class="mlbl">Nature du réseau</span><span class="mval">${typeTxt}</span></div>
+        `;
+        document.getElementById('aopFormulaBox').innerHTML = `<strong>Régulateur PD (Pages 127–128) :</strong> <span class="m-wrap"><span class="frac"><span class="num"><var>S</var></span><span class="den"><var>E</var></span></span> = −<span class="frac"><span class="num">1</span><span class="den"><var>x</var></span></span>·<span class="frac"><span class="num"><var>R</var><sub>2</sub></span><span class="den"><var>R</var><sub>1</sub></span></span>·<span class="frac"><span class="num">1 + <var>R</var><sub>1</sub><var>C</var><sub>1</sub><var>p</var></span><span class="den">1 + <var>R</var><sub>2</sub><var>C</var><sub>2</sub><var>p</var></span></span></span> — avance ou retard de phase selon que <span class="m"><var>T</var><sub>1</sub> &gt; <var>T</var><sub>2</sub></span> ou l'inverse.`;
+      } else if (curAop === 'pids') {
+        const T1 = ((R1 + r) * 1e3) * (C1 * 1e-6);
+        const T2 = (r * 1e3) * (C1 * 1e-6);
+        document.getElementById('aopMetrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">|K| = (1/x)·(R₂/R₁)</span><span class="mval">${K.toFixed(2)}</span></div>
+          <div class="metric-tile"><span class="mlbl">T_i = R₂C₂</span><span class="mval">${Ti.toFixed(3)} s</span></div>
+          <div class="metric-tile"><span class="mlbl">T₁ = (R₁+r)C₁</span><span class="mval">${T1.toFixed(3)} s</span></div>
+          <div class="metric-tile"><span class="mlbl">T₂ = rC₁ (r=2kΩ)</span><span class="mval">${T2.toFixed(4)} s</span></div>
+        `;
+        document.getElementById('aopFormulaBox').innerHTML = `<strong>PID série (Pages 128–129) :</strong> <span class="m-wrap"><span class="frac"><span class="num"><var>S</var></span><span class="den"><var>E</var></span></span> = −<span class="frac"><span class="num">1</span><span class="den"><var>x</var></span></span>·<span class="frac"><span class="num"><var>R</var><sub>2</sub></span><span class="den"><var>R</var><sub>1</sub></span></span>·<span class="frac"><span class="num">1 + <var>R</var><sub>2</sub><var>C</var><sub>2</sub><var>p</var></span><span class="den"><var>R</var><sub>2</sub><var>C</var><sub>2</sub><var>p</var></span></span>·<span class="frac"><span class="num">1 + (<var>R</var><sub>1</sub>+<var>r</var>)<var>C</var><sub>1</sub><var>p</var></span><span class="den">1 + <var>rC</var><sub>1</sub><var>p</var></span></span></span>.`;
+      } else {
+        // PID parallel: K = (1/x3)(R3/R2), Ti = x1*R*C, Td = R1*C1/x2
+        const TiP = x * (R1 * 1e3) * (C2 * 1e-6);
+        const TdP = ((R1 * 1e3) * (C1 * 1e-6)) / x;
+        document.getElementById('aopMetrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">Gain K = (1/x₃)(R₃/R₂)</span><span class="mval">${K.toFixed(2)}</span></div>
+          <div class="metric-tile"><span class="mlbl">T_i = x₁·R·C</span><span class="mval">${TiP.toFixed(3)} s</span></div>
+          <div class="metric-tile"><span class="mlbl">T_d = R₁·C₁ / x₂</span><span class="mval">${TdP.toFixed(3)} s</span></div>
+        `;
+        document.getElementById('aopFormulaBox').innerHTML = `<strong>PID parallèle à 4 AOP (Pages 130–131) :</strong> <span class="m-wrap"><span class="frac"><span class="num"><var>S</var></span><span class="den"><var>E</var></span></span> = <span class="frac"><span class="num">1</span><span class="den"><var>x</var><sub>3</sub></span></span><span class="frac"><span class="num"><var>R</var><sub>3</sub></span><span class="den"><var>R</var><sub>2</sub></span></span>[1 + <span class="frac"><span class="num">1</span><span class="den"><var>x</var><sub>1</sub><var>RCp</var></span></span> + <span class="frac"><span class="num">1</span><span class="den"><var>x</var><sub>2</sub></span></span><span class="frac"><span class="num"><var>R</var><sub>1</sub><var>C</var><sub>1</sub><var>p</var></span><span class="den">1 + <var>rC</var><sub>1</sub><var>p</var></span></span>]</span> — les trois réglages (<span class="m"><var>x</var><sub>1</sub>, <var>x</var><sub>2</sub>, <var>x</var><sub>3</sub></span>) sont <strong>indépendants</strong> !`;
+      }
+    }
+
+    ['aopR1', 'aopR2', 'aopC2', 'aopX'].forEach(id => document.getElementById(id).addEventListener('input', updateAop));
+    updateAop();
+
+    /* =========================================================================
+       5. EXERCICES 18, 19, 20 RESOLVED SWITCHER (Pages 132–139)
+       ========================================================================= */
+    const ex1820Data = {
+      ex18: `<div class="info-callout">
+        <strong>Exercice 18 — Correcteur PI par ZDAN (Pages 132–134) :</strong><br>
+        FTBO à retour unitaire : <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">15</span><span class="den">(1+0,1<var>p</var>)(1+0,01<var>p</var>)</span></span></span>. Cahier des charges : <span class="m"><var>ε</var><sub>s</sub> = 0</span> et <span class="m"><var>M</var><sub><var>φ</var></sub> = 45°</span>.<br>
+        1. On pose <span class="m"><var>C</var>(<var>p</var>) = <span class="frac"><span class="num">1 + <var>T</var><sub>1</sub><var>p</var></span><span class="den"><var>T</var><sub>2</sub><var>p</var></span></span></span> avec <strong><span class="m"><var>T</var><sub>1</sub> = 0,1</span></strong> (compensation du pôle dominant) ⇒ <span class="m">FTBO<sub>c</sub> = <span class="frac"><span class="num">15</span><span class="den"><var>T</var><sub>2</sub><var>p</var>(1+0,01<var>p</var>)</span></span></span>.<br>
+        2. <span class="m"><var>M</var><sub><var>φ</var></sub> = 45° ⇒ −90° − arctg(0,01<var>ω</var><sub>0</sub>) = −135° ⇒ 0,01<var>ω</var><sub>0</sub> = 1 ⇒ <strong><var>ω</var><sub>0</sub> = 100 rad/s</strong></span>.<br>
+        3. <span class="m">|FTBO<sub>c</sub>(<var>ω</var><sub>0</sub>)| = <span class="frac"><span class="num">15</span><span class="den"><var>T</var><sub>2</sub>·100√2</span></span> = 1 ⇒ <strong><var>T</var><sub>2</sub> = 0,106</strong></span> ⇒ <strong><span class="m"><var>C</var>(<var>p</var>) = <span class="frac"><span class="num">1 + 0,1<var>p</var></span><span class="den">0,106<var>p</var></span></span></span></strong>.<br>
+        4. Vérification : pour <span class="m"><var>E</var>(<var>p</var>) = 1/<var>p</var></span>, <span class="m"><var>ε</var><sub>s</sub> = lim<sub><var>p</var>→0</sub> <span class="frac"><span class="num"><var>T</var><sub>2</sub><var>p</var>(1+0,01<var>p</var>)</span><span class="den"><var>T</var><sub>2</sub><var>p</var>(1+0,01<var>p</var>) + 15</span></span> = 0</span> ✓.
+      </div>`,
+      ex19: `<div class="info-callout">
+        <strong>Exercice 19 — Correcteur Proportionnel P (Pages 132, 134–135) :</strong><br>
+        FTBO à retour unitaire : <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den"><var>p</var>(1+0,75<var>p</var>)</span></span></span>, correcteur <span class="m"><var>C</var>(<var>p</var>) = <var>K</var></span> pour <span class="m"><var>M</var><sub><var>φ</var></sub> = 45°</span>.<br>
+        1. <span class="m">FTBO<sub>c</sub> = <span class="frac"><span class="num"><var>K</var></span><span class="den"><var>p</var>(1+0,75<var>p</var>)</span></span></span>.<br>
+        2. <span class="m"><var>M</var><sub><var>φ</var></sub> = 45° = −90° − arctg(0,75<var>ω</var><sub>0</sub>) + 180° ⇒ 0,75<var>ω</var><sub>0</sub> = tg(45°) = 1 ⇒ <strong><var>ω</var><sub>0</sub> = 4/3 rad/s</strong></span>.<br>
+        3. <span class="m">|FTBO<sub>c</sub>(<var>ω</var><sub>0</sub>)| = <span class="frac"><span class="num"><var>K</var></span><span class="den">(4/3)√2</span></span> = 1 ⇒ <strong><var>K</var> = 1,89</strong></span> ⇒ <strong><span class="m"><var>C</var>(<var>p</var>) = 1,89</span></strong>.<br>
+        4. Erreur statique : <span class="m"><var>ε</var><sub>s</sub> = 0</span> car <span class="m"><var>H</var>(<var>p</var>)</span> contient déjà un intégrateur pur <span class="m">1/<var>p</var></span> ✓.
+      </div>`,
+      ex20: `<div class="info-callout">
+        <strong>Exercice 20 — Correcteur à avance de phase (Pages 135–139) :</strong><br>
+        <span class="m"><var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>K</var></span><span class="den"><var>p</var>(<var>p</var>+2)</span></span></span>, <span class="m"><var>C</var>(<var>p</var>) = <span class="frac"><span class="num">1 + <var>aTp</var></span><span class="den">1 + <var>Tp</var></span></span></span> (<span class="m"><var>a</var>&gt;1</span>). Spécifications : <span class="m"><var>ε</var><sub>T</sub> = 0,1</span> (sur rampe <span class="m"><var>t</var>Γ(<var>t</var>)</span>), <span class="m"><var>M</var><sub><var>φ</var></sub> = 45°</span>, <span class="m"><var>ξ</var> = √2/2</span>.<br>
+        • <strong>1.1) Sans correcteur (<var>C</var>=1) :</strong> <span class="m"><var>ε</var><sub>T</sub> = 2/<var>K</var> = 0,1 ⇒ <strong><var>K</var> = 20</strong></span> ; <span class="m">FTBF = 20/(<var>p</var>²+2<var>p</var>+20)</span> ⇒ <span class="m"><var>ω</var><sub>n</sub> = 2√5</span>, <span class="m"><var>ξ</var> = √5/10 ⇒ <strong><var>D</var> = 49 %</strong></span> (inacceptable).<br>
+        • <strong>1.2) Marge de phase initiale :</strong> <span class="m"><var>ω</var><sub>0</sub>⁴ + 4<var>ω</var><sub>0</sub>² − 400 = 0 ⇒ <var>ω</var><sub>0</sub> = 4,25 rad/s</span> ⇒ <span class="m"><var>M</var><sub><var>φ</var></sub> = 90° − arctg(2,125) = <strong>25° &lt; 45°</strong></span> (inacceptable).<br>
+        • <strong>1.3) Synthèse par ZDAN :</strong> <span class="m"><var>K</var> = 20</span> inchangé ; on compense <span class="m">(1+½<var>p</var>)</span> en posant <strong><span class="m"><var>aT</var> = 0,5</span></strong> ⇒ <span class="m">FTBF = <span class="frac"><span class="num">10/<var>T</var></span><span class="den"><var>p</var>² + (1/<var>T</var>)<var>p</var> + 10/<var>T</var></span></span></span>. Avec <span class="m"><var>ξ</var> = √2/2</span> : <strong><span class="m"><var>T</var> = 0,05</span></strong>, <strong><span class="m"><var>a</var> = 10</span></strong> ⇒ <strong><span class="m"><var>C</var>(<var>p</var>) = <span class="frac"><span class="num">1 + 0,5<var>p</var></span><span class="den">1 + 0,05<var>p</var></span></span></span></strong>.<br>
+        • <strong>1.4) Performances corrigées :</strong> <span class="m">FTBO<sub>c</sub> = <span class="frac"><span class="num">10</span><span class="den"><var>p</var>(1+0,05<var>p</var>)</span></span></span> ⇒ <span class="m"><var>ω</var><sub>0</sub> = 9,1 rad/s</span> et <strong><span class="m"><var>M</var><sub><var>φ</var></sub> = 65,5° &gt; 45°</span></strong> ✓ !
+      </div>`
+    };
+    window.selectEx1820 = function(k, btn) {
+      if (btn) {
+        document.querySelectorAll('#ex1820Tabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('ex1820Box').innerHTML = ex1820Data[k];
+    };
+    selectEx1820('ex18');
+
+    /* =========================================================================
+       6. EX 21 : THERMAL REGULATION SIMULATOR (BO vs BF WITH DISTURBANCE)
+       ========================================================================= */
+    let ex21Mode = 'both';
+    window.setEx21Mode = function(m) {
+      ex21Mode = m;
+      ['Both', 'Bo', 'Bf'].forEach(k => document.getElementById('e21Btn' + k).classList.toggle('active', k.toLowerCase() === m));
+      drawEx21();
+    };
+
+    function drawEx21() {
+      const v0 = parseFloat(document.getElementById('e21V0').value);
+      document.getElementById('e21V0Val').textContent = 'v₀ = ' + v0.toFixed(2);
+
+      // Time 0 to 65 s, y in [0, 3.6]
+      const ox = 54, oy = 205, w = 550, h = 175;
+      const tMax = 65, yMax = 3.5;
+      const xOf = t => ox + (t / tMax) * w;
+      const yOf = y => oy - (y / yMax) * h;
+
+      let html = `
+        <!-- Shaded disturbance window [20s, 40s] -->
+        <rect x="${xOf(20).toFixed(1)}" y="24" width="${(xOf(40) - xOf(20)).toFixed(1)}" height="${(oy - 24).toFixed(1)}" fill="#b4232c" opacity="0.09"/>
+        <text x="${xOf(30).toFixed(1)}" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b4232c">Perturbation v(t) = ${v0.toFixed(2)} (20 s → 40 s)</text>
+        <line x1="${ox}" y1="${oy}" x2="${ox + w + 12}" y2="${oy}" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox}" y2="18" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+        <text x="${ox + w + 12}" y="${oy + 16}" text-anchor="end" font-size="10.5" font-style="italic" fill="currentColor">t (s)</text>
+        <text x="${ox - 34}" y="22" font-size="10.5" font-style="italic" fill="currentColor">y(t)</text>
+      `;
+
+      // Grid ticks
+      [0, 10, 20, 30, 40, 50, 60].forEach(t => {
+        const x = xOf(t);
+        html += `<line x1="${x.toFixed(1)}" y1="${oy - 3}" x2="${x.toFixed(1)}" y2="${oy + 3}" stroke="#64748b"/>
+                 <text x="${x.toFixed(1)}" y="${oy + 15}" text-anchor="middle" font-size="9.5" fill="#64748b">${t}</text>`;
+      });
+      [1, 2, 3].forEach(yv => {
+        const y = yOf(yv);
+        html += `<line x1="${ox}" y1="${y.toFixed(1)}" x2="${ox + w}" y2="${y.toFixed(1)}" stroke="${yv === 2 ? '#526173' : '#cbd5e1'}" stroke-dasharray="${yv === 2 ? '5,3' : '2,3'}"/>
+                 <text x="${ox - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">${yv}</text>`;
+      });
+      html += `<text x="${ox + w - 4}" y="${(yOf(2) - 5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#526173">Consigne = 2</text>`;
+
+      // Compute curves
+      let dBo = `M ${ox} ${oy}`, dBf = `M ${ox} ${oy}`;
+      for (let i = 1; i <= 260; i++) {
+        const t = (i / 260) * tMax;
+        // Open loop: y1(t) = 2*(1 - (5/3)e^-0.1t + (2/3)e^-0.25t) ; y2(t) = v0*(1 - e^-0.25t)
+        let yBo = 2 * (1 - (5 / 3) * Math.exp(-0.1 * t) + (2 / 3) * Math.exp(-0.25 * t));
+        if (t > 20) yBo += v0 * (1 - Math.exp(-0.25 * (t - 20)));
+        if (t > 40) yBo -= v0 * (1 - Math.exp(-0.25 * (t - 40)));
+        dBo += ` L ${xOf(t).toFixed(1)} ${yOf(yBo).toFixed(1)}`;
+
+        // Closed loop PD (R(p) = 10(1+10p)): y1(t) = 2*(10/11)*(1 - e^(-11/4 * t)) ; y2(t) = (v0/11)*(1 - e^(-11/4 * t))
+        let yBf = (20 / 11) * (1 - Math.exp(-2.75 * t));
+        if (t > 20) yBf += (v0 / 11) * (1 - Math.exp(-2.75 * (t - 20)));
+        if (t > 40) yBf -= (v0 / 11) * (1 - Math.exp(-2.75 * (t - 40)));
+        dBf += ` L ${xOf(t).toFixed(1)} ${yOf(yBf).toFixed(1)}`;
+      }
+
+      if (ex21Mode === 'both' || ex21Mode === 'bo') {
+        html += `<path d="${dBo}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+                 <text x="${xOf(46).toFixed(1)}" y="${(yOf(2.25) - 6).toFixed(1)}" font-size="10" font-weight="700" fill="#d97706" style="paint-order:stroke; stroke:var(--surface-alt); stroke-width:3px;">Boucle Ouverte (t_s ≈ 35 s)</text>`;
+      }
+      if (ex21Mode === 'both' || ex21Mode === 'bf') {
+        html += `<path d="${dBf}" fill="none" stroke="#146c43" stroke-width="2.6"/>
+                 <text x="${xOf(10).toFixed(1)}" y="${(yOf(1.62) + 12).toFixed(1)}" font-size="10" font-weight="700" fill="#146c43" style="paint-order:stroke; stroke:var(--surface-alt); stroke-width:3px;">Boucle Fermée PD (t_s = 1,09 s)</text>`;
+      }
+
+      document.getElementById('ex21Svg').innerHTML = html;
+      document.getElementById('ex21Metrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">Temps de stab. BO (5%)</span><span class="mval">≈ 35 s</span></div>
+        <div class="metric-tile" style="border-color:var(--green);"><span class="mlbl">Temps de stab. BF (PD)</span><span class="mval" style="color:var(--green);">1,09 s (×32 plus rapide)</span></div>
+        <div class="metric-tile"><span class="mlbl">Écart max perturbation (BO vs BF)</span><span class="mval">+${v0.toFixed(2)} vs +${(v0 / 11).toFixed(2)} (÷11)</span></div>
+        <div class="metric-tile"><span class="mlbl">Erreur statique BF (PD)</span><span class="mval">9,1 % (PID requis → 0)</span></div>
+      `;
+    }
+
+    document.getElementById('e21V0').addEventListener('input', drawEx21);
+    drawEx21();
+
+    /* =========================================================================
+       7. EXAMEN FINAL 2025–2026 (7 PROBLEMS — INTERACTIVE REVEALER)
+       ========================================================================= */
+    const examProblems = [
+      {
+        title: 'Problème 1 (2 pts) — Transformées de Laplace directes',
+        stmt: 'Donner la transformée de Laplace de : <strong>a)</strong> <span class="m"><var>f</var><sub>1</sub>(<var>t</var>) = <var>e</var><sup>−2<var>t</var></sup>(1 − cos(3<var>t</var>))</span> &nbsp;;&nbsp; <strong>b)</strong> <span class="m"><var>f</var><sub>2</sub>(<var>t</var>) = <span class="frac"><span class="num">d</span><span class="den">d<var>t</var></span></span>(<var>e</var><sup>−<var>t</var></sup> sin(2<var>t</var>))</span>.',
+        sol: `<strong>a)</strong> <span class="m-wrap"><var>f</var><sub>1</sub>(<var>t</var>) = <var>e</var><sup>−2<var>t</var></sup> − <var>e</var><sup>−2<var>t</var></sup>cos(3<var>t</var>) ⇒ <strong><var>F</var><sub>1</sub>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den"><var>p</var>+2</span></span> − <span class="frac"><span class="num"><var>p</var>+2</span><span class="den">(<var>p</var>+2)²+9</span></span> = <span class="frac"><span class="num">1</span><span class="den"><var>p</var>+2</span></span> − <span class="frac"><span class="num"><var>p</var>+2</span><span class="den"><var>p</var>²+4<var>p</var>+13</span></span></strong></span>.<br>
+        <strong>b)</strong> <span class="m-wrap">ℒ(<var>e</var><sup>−<var>t</var></sup>sin(2<var>t</var>)) = <span class="frac"><span class="num">2</span><span class="den">(<var>p</var>+1)²+4</span></span></span> et <span class="m"><var>f</var>(0<sup>+</sup>) = 0</span> ⇒ <strong><span class="m"><var>F</var><sub>2</sub>(<var>p</var>) = <span class="frac"><span class="num">2<var>p</var></span><span class="den"><var>p</var>² + 2<var>p</var> + 5</span></span></span></strong>.`
+      },
+      {
+        title: 'Problème 2 (3 pts) — Transformées de Laplace inverses',
+        stmt: 'Retrouver la fonction temporelle originale de : <strong>a)</strong> <span class="m"><var>F</var><sub>1</sub>(<var>p</var>) = <span class="frac"><span class="num">2<var>p</var> − 1</span><span class="den"><var>p</var>² − 4</span></span></span> &nbsp;;&nbsp; <strong>b)</strong> <span class="m"><var>F</var><sub>2</sub>(<var>p</var>) = <span class="frac"><span class="num"><var>e</var><sup>−3<var>p</var></sup></span><span class="den"><var>p</var> + 2</span></span></span>.',
+        sol: `<strong>a)</strong> Décomposition en éléments simples : <span class="m"><var>F</var><sub>1</sub>(<var>p</var>) = <span class="frac"><span class="num">3/4</span><span class="den"><var>p</var>−2</span></span> + <span class="frac"><span class="num">5/4</span><span class="den"><var>p</var>+2</span></span> ⇒ <strong><var>f</var><sub>1</sub>(<var>t</var>) = ¾<var>e</var><sup>2<var>t</var></sup> + ⁵⁄₄<var>e</var><sup>−2<var>t</var></sup></strong></span> <span class="muted">(équivalent à 2 ch(2t) − ½ sh(2t), p. 145)</span>.<br>
+        <strong>b)</strong> <span class="m">1/(<var>p</var>+2) ⟶ <var>e</var><sup>−2<var>t</var></sup></span> et facteur <span class="m"><var>e</var><sup>−3<var>p</var></sup></span> (retard de 3) ⇒ <strong><span class="m"><var>f</var><sub>2</sub>(<var>t</var>) = <var>e</var><sup>−2(<var>t</var>−3)</sup> · Γ(<var>t</var> − 3)</span></strong> <span class="muted">(corrigé de δ(t−3) vers Γ(t−3) à la p. 148)</span>.`
+      },
+      {
+        title: 'Problème 3 (2 pts) — Équation différentielle par Laplace',
+        stmt: 'Résoudre <span class="m"><var>ÿ</var>(<var>t</var>) − 2<var>ẏ</var>(<var>t</var>) − 3<var>y</var>(<var>t</var>) = <var>e</var><sup>2<var>t</var></sup></span> (conditions initiales nulles).',
+        sol: `<span class="m-wrap">(<var>p</var>²−2<var>p</var>−3)<var>Y</var>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den"><var>p</var>−2</span></span> ⇒ <var>Y</var>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den">(<var>p</var>−2)(<var>p</var>+1)(<var>p</var>−3)</span></span> = <span class="frac"><span class="num">−1/3</span><span class="den"><var>p</var>−2</span></span> + <span class="frac"><span class="num">1/12</span><span class="den"><var>p</var>+1</span></span> + <span class="frac"><span class="num">1/4</span><span class="den"><var>p</var>−3</span></span></span><br>
+        ⇒ <strong><span class="m"><var>y</var>(<var>t</var>) = −⅓<var>e</var><sup>2<var>t</var></sup> + ¹⁄₁₂<var>e</var><sup>−<var>t</var></sup> + ¼<var>e</var><sup>3<var>t</var></sup></span></strong>.`
+      },
+      {
+        title: 'Problème 4 (5 pts) — Schéma bloc et théorème de superposition',
+        stmt: 'Schéma : <span class="m"><var>E</var><sub>1</sub> → [<var>K</var>(<var>p</var>)] → (+) comp. 1 (− retour unitaire <var>S</var>) → (+) comp. 2 (− <var>E</var><sub>2</sub>·<var>H</var>) → [<var>G</var>(<var>p</var>)] → <var>S</var>(<var>p</var>)</span>. Déterminer <span class="m"><var>S</var>/<var>E</var><sub>1</sub></span>, <span class="m"><var>S</var>/<var>E</var><sub>2</sub></span> puis <span class="m"><var>S</var>(<var>p</var>)</span>.',
+        sol: `<strong>a) <span class="m"><var>E</var><sub>2</sub> = 0</span> :</strong> <span class="m"><var>S</var> = <var>G</var>(<var>KE</var><sub>1</sub> − <var>S</var>) ⇒ <strong><span class="frac"><span class="num"><var>S</var>(<var>p</var>)</span><span class="den"><var>E</var><sub>1</sub>(<var>p</var>)</span></span> = <span class="frac"><span class="num"><var>K</var>·<var>G</var>(<var>p</var>)</span><span class="den">1 + <var>G</var>(<var>p</var>)</span></span></strong></span>.<br>
+        <strong>b) <span class="m"><var>E</var><sub>1</sub> = 0</span> :</strong> <span class="m"><var>S</var> = <var>G</var>(−<var>HE</var><sub>2</sub> − <var>S</var>) ⇒ <strong><span class="frac"><span class="num"><var>S</var>(<var>p</var>)</span><span class="den"><var>E</var><sub>2</sub>(<var>p</var>)</span></span> = <span class="frac"><span class="num">−<var>H</var>(<var>p</var>)·<var>G</var>(<var>p</var>)</span><span class="den">1 + <var>G</var>(<var>p</var>)</span></span></strong></span>.<br>
+        <strong>c) Superposition :</strong> <strong><span class="m"><var>S</var>(<var>p</var>) = <span class="frac"><span class="num"><var>G</var>(<var>p</var>)</span><span class="den">1 + <var>G</var>(<var>p</var>)</span></span> · [<var>K</var>·<var>E</var><sub>1</sub>(<var>p</var>) − <var>H</var>·<var>E</var><sub>2</sub>(<var>p</var>)]</span></strong>.`
+      },
+      {
+        title: 'Problème 5 (3 pts) — Diagrammes de Bode, Nyquist et Black',
+        stmt: 'Pour <span class="m"><var>G</var>(<var>p</var>) = <span class="frac"><span class="num">2</span><span class="den"><var>p</var>(<var>p</var>+1)</span></span></span>, tracer les diagrammes de : a) Bode, b) Nyquist, c) Black.',
+        sol: `• <strong>Bode :</strong> pente <strong>−1</strong> pour <span class="m"><var>ω</var> &lt; 1</span> (prolongement coupant 0 dB en <span class="m"><var>ω</var> = 2</span>), puis cassure en <span class="m"><var>ω</var> = 1</span> donnant pente <strong>−2</strong> ; phase <span class="m">−90°</span> puis <span class="m">−180°</span>.<br>
+        • <strong>Nyquist :</strong> asymptote verticale dans le 3<sup>e</sup> quadrant (<span class="m">Re &lt; 0, <var>X</var> → −∞</span>) pour <span class="m"><var>ω</var> → 0</span>, rejoignant 0 tangentiellement à l'axe réel négatif.<br>
+        • <strong>Black :</strong> asymptote verticale en <span class="m">−90° (+∞ dB)</span>, traverse 0 dB entre <span class="m">−90°</span> et <span class="m">−180°</span>, puis tend vers <span class="m">−180° (−∞ dB)</span>.`
+      },
+      {
+        title: 'Problème 6 (2 pts) — Critère de Routh (Cas particulier du zéro ε)',
+        stmt: 'Pour la FTBF <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den"><var>p</var>⁴ + 3<var>p</var>³ + 4<var>p</var>² + 3<var>p</var> + 3</span></span></span>, étudier la stabilité selon Routh.',
+        sol: `Polynôme caractéristique : <span class="m"><var>D</var>(<var>p</var>) = <var>p</var>⁴ + 3<var>p</var>³ + 4<var>p</var>² + 3<var>p</var> + 3</span>.<br>
+        1<sup>re</sup> colonne de Routh : <span class="m"><var>p</var>⁴ : <strong>1</strong></span> · <span class="m"><var>p</var>³ : <strong>3</strong></span> · <span class="m"><var>p</var>² : (3×4−3×1)/3 = <strong>3</strong></span> · <span class="m"><var>p</var>¹ : (3×3−3×3)/3 = <strong>0 → ε → 0⁺</strong></span> · <span class="m"><var>p</var>⁰ : <strong>3</strong></span>.<br>
+        <strong>Conclusion :</strong> aucun changement de signe après substitution par <span class="m"><var>ε</var> → 0<sup>+</sup></span>, présence de racines sur l'axe imaginaire ⇒ <strong>système marginalement stable</strong>.`
+      },
+      {
+        title: 'Problème 7 (3 pts) — Synthèse PI par méthode de ZDAN',
+        stmt: 'Système à retour unitaire : <span class="m"><var>G</var>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den">(1+0,1<var>p</var>)(1+0,025<var>p</var>)</span></span></span> avec <span class="m"><var>C</var>(<var>p</var>) = <var>K</var><sub>p</sub> <span class="frac"><span class="num">1+<var>T</var><sub>i</sub><var>p</var></span><span class="den"><var>T</var><sub>i</sub><var>p</var></span></span></span>. Calculer <span class="m"><var>T</var><sub>i</sub></span>, <span class="m"><var>ω</var><sub>0</sub></span> (pour <span class="m"><var>M</var><sub><var>φ</var></sub> = 45°</span>) et <span class="m"><var>K</var><sub>p</sub></span>.',
+        sol: `<strong>b) ZDAN :</strong> <span class="m"><var>T</var><sub>1</sub> = 0,1 s &gt; <var>T</var><sub>2</sub> = 0,025 s ⇒ <strong><var>T</var><sub>i</sub> = 0,1 s</strong></span>.<br>
+        <strong>c) <span class="m">FTBO<sub>c</sub></span> &amp; <span class="m"><var>ω</var><sub>0</sub></span> :</strong> <span class="m">FTBO<sub>c</sub> = <span class="frac"><span class="num"><var>K</var><sub>p</sub></span><span class="den">0,1<var>p</var>(1+0,025<var>p</var>)</span></span></span> ; <span class="m">−90° − arctg(0,025<var>ω</var><sub>0</sub>) = −135° ⇒ 0,025<var>ω</var><sub>0</sub> = 1 ⇒ <strong><var>ω</var><sub>0</sub> = 40 rad/s</strong></span>.<br>
+        <strong>d) Gain <span class="m"><var>K</var><sub>p</sub></span> :</strong> <span class="m">|FTBO<sub>c</sub>(40)| = <span class="frac"><span class="num"><var>K</var><sub>p</sub></span><span class="den">4√2</span></span> = 1 ⇒ <strong><var>K</var><sub>p</sub> = 4√2</strong></span> ⇒ <strong><span class="m"><var>C</var>(<var>p</var>) = 4√2 · <span class="frac"><span class="num">1 + 0,1<var>p</var></span><span class="den">0,1<var>p</var></span></span></span></strong>.`
+      }
+    ];
+
+    (function renderExam() {
+      const box = document.getElementById('examContainer');
+      examProblems.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = 'exam-prob';
+        div.innerHTML = `<div class="exam-prob-head">
+            <strong style="color:var(--navy);">${p.title}</strong>
+            <button type="button" class="btn" onclick="toggleExamSol(${idx}, this)">Voir le corrigé</button>
+          </div>
+          <p style="margin:4px 0;">${p.stmt}</p>
+          <div class="exam-sol" id="examsol-${idx}">${p.sol}</div>`;
+        box.appendChild(div);
+      });
+    })();
+
+    window.toggleExamSol = function(idx, btn) {
+      const s = document.getElementById('examsol-' + idx);
+      const open = s.classList.toggle('open');
+      btn.textContent = open ? 'Masquer le corrigé' : 'Voir le corrigé';
+    };
+    window.toggleAllExam = function(show) {
+      examProblems.forEach((_, idx) => {
+        const s = document.getElementById('examsol-' + idx);
+        s.classList.toggle('open', show);
+        const btn = s.parentNode.querySelector('button');
+        btn.textContent = show ? 'Masquer le corrigé' : 'Voir le corrigé';
+      });
+    };
+
+    /* =========================================================================
+       8. AUTO-ÉVALUATION RAPIDE (8 QCM — PAGES 114 à 152)
+       ========================================================================= */
+    const quizQuestions = [
+      {
+        q: '1. Quel est l\'effet principal de l\'action Intégrale H(p) = 1/(T_i·p) sur un système asservi ?',
+        opts: [
+          'Elle agit aux hautes fréquences et évite les dépassements',
+          'Elle annule l\'erreur statique ε_s = 0 mais ralentit le système et augmente l\'instabilité (−90°)',
+          'Elle n\'a aucun effet en régime permanent',
+          'Elle divise le gain en basses fréquences par 10'
+        ],
+        ans: 1,
+        exp: 'Chapitre X-1 (Page 114) : l\'action I (passé, B.F.) annule ε_s en statique mais dégrade la stabilité (−90°) et la rapidité en dynamique.'
+      },
+      {
+        q: '2. Dans la méthode de ZDAN pour régler un PI sur F(p) = A / [(1 + T₁p)(1 + T₂p)] avec T₁ > T₂, comment choisit-on T_i ?',
+        opts: [
+          'T_i = T₂ (pôle le plus rapide)',
+          'T_i = T₁ (pôle le plus lent, afin de le compenser)',
+          'T_i = T₁ + T₂',
+          'T_i = √(T₁·T₂)'
+        ],
+        ans: 1,
+        exp: 'Chapitre X-2 a (Page 116) : on choisit T_i = T₁ pour éliminer le pôle le plus lent, ramenant la FTBO_c à un second ordre avec intégrateur.'
+      },
+      {
+        q: '3. Par rapport à la méthode de ZDAN, quel est le compromis de la méthode de l\'optimum symétrique ?',
+        opts: [
+          'Plus rapide et plus précis, mais moins stable',
+          'Plus robuste et plus stable, mais moins rapide et moins précis',
+          'Identique à ZDAN dans tous les cas',
+          'N\'annule pas l\'erreur statique'
+        ],
+        ans: 1,
+        exp: 'Chapitre X-2 c (Pages 120–121) : grâce à la tangente horizontale de phase en ω_0dB, l\'optimum symétrique est plus robuste/stable, mais moins rapide et moins précis que ZDAN.'
+      },
+      {
+        q: '4. Pour un correcteur à avance de phase H(p) = K_d·(1 + a·T_d·p)/(1 + T_d·p) avec a > 1 (KHUO), quelles sont l\'avance de phase maximale φ_m et sa pulsation ω_n ?',
+        opts: [
+          'sin(φ_m) = (a − 1)/(a + 1) et ω_n = 1 / (T_d·√a)',
+          'sin(φ_m) = (a + 1)/(a − 1) et ω_n = T_d·√a',
+          'tg(φ_m) = a et ω_n = 1 / T_d',
+          'φ_m = 90° constant et ω_n = a / T_d'
+        ],
+        ans: 0,
+        exp: 'Chapitre X-3 a (Page 122) : sin(φ_m) = (a − 1)/(a + 1) atteint au milieu logarithmique ω_n = 1 / (T_d·√a).'
+      },
+      {
+        q: '5. Dans le montage AOP inverseur du régulateur PD (Z₁ = R₁∥C₁, Z₂ = R₂∥C₂), à quelle condition le correcteur est-il à avance de phase ?',
+        opts: [
+          'T₁ = R₁C₁ < T₂ = R₂C₂',
+          'T₁ = R₁C₁ > T₂ = R₂C₂',
+          'R₁ = R₂ obligatoirement',
+          'x = 1 uniquement'
+        ],
+        ans: 1,
+        exp: 'Chapitre X-5 b (Page 127) : S/E = −(1/x)(R₂/R₁)(1+T₁p)/(1+T₂p) est à avance de phase lorsque T₁ > T₂ (et à retard de phase si T₁ < T₂).'
+      },
+      {
+        q: '6. Dans l\'Exercice 21 (Régulation de température), pourquoi faut-il passer d\'un régulateur PD à un PID en fin d\'étude ?',
+        opts: [
+          'Parce que le PD rend le système instable',
+          'Parce que le PD laisse une erreur statique résiduelle (~9 %) que seule l\'action Intégrale peut annuler',
+          'Parce que le PD ralentit le temps de réponse à 35 s',
+          'Parce que le PD amplifie la perturbation par 11'
+        ],
+        ans: 1,
+        exp: 'Exercice 21 (Page 144) : le régulateur PD R(p) = 10(1+10p) ramène t_s à 1,09 s et divise la perturbation par 11, mais laisse ε_s = 1/11 ≈ 9 %.'
+      },
+      {
+        q: '7. Dans le Problème 6 de l\'Examen Final 2025–2026, un zéro apparaît en 1re colonne du tableau de Routh (ligne p¹). Que conclut-on après remplacement par ε → 0⁺ ?',
+        opts: [
+          'Le système est strictement asymptotiquement stable',
+          'Le système est strictement instable',
+          'Le système possède des racines sur l\'axe imaginaire : il est marginalement stable',
+          'Le critère de Routh ne peut pas être appliqué'
+        ],
+        ans: 2,
+        exp: 'Examen Final, Problème 6 (Page 151) : aucun changement de signe avec ε → 0⁺ et présence de pôles imaginaires purs ⇒ stabilité marginale.'
+      },
+      {
+        q: '8. Dans le Problème 7 de l\'Examen Final (G(p) = 1/[(1+0,1p)(1+0,025p)], PI par ZDAN, M_φ = 45°), quelles sont les valeurs obtenues pour ω₀ et K_p ?',
+        opts: [
+          'ω₀ = 10 rad/s et K_p = √2',
+          'ω₀ = 40 rad/s et K_p = 4√2',
+          'ω₀ = 200 rad/s et K_p = 0,81',
+          'ω₀ = 100 rad/s et K_p = 15'
+        ],
+        ans: 1,
+        exp: 'Examen Final, Problème 7 (Page 152) : T_i = 0,1 s ⇒ 0,025ω₀ = tg(45°) = 1 ⇒ ω₀ = 40 rad/s et |FTBO_c(40)| = K_p / (4√2) = 1 ⇒ K_p = 4√2.'
+      }
+    ];
+
+    let quizScore = 0;
+    function renderQuiz() {
+      quizScore = 0;
+      document.getElementById('quizScoreTag').textContent = 'Score : 0 / ' + quizQuestions.length;
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      quizQuestions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-q';
+        div.innerHTML = `<p class="q-title">${item.q}</p>
+          <div class="quiz-opts" id="qopts-${idx}">
+            ${item.opts.map((o, i) => `<button type="button" class="quiz-opt" onclick="answerQuiz(${idx}, ${i}, this)">${o}</button>`).join('')}
+          </div>
+          <div class="quiz-exp" id="qexp-${idx}">${item.exp}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    window.answerQuiz = function(qIdx, optIdx, btn) {
+      const opts = document.querySelectorAll('#qopts-' + qIdx + ' .quiz-opt');
+      opts.forEach(b => b.disabled = true);
+      const correct = quizQuestions[qIdx].ans;
+      if (optIdx === correct) {
+        btn.classList.add('correct');
+        quizScore++;
+      } else {
+        btn.classList.add('wrong');
+        opts[correct].classList.add('correct');
+      }
+      document.getElementById('qexp-' + qIdx).classList.add('show');
+      document.getElementById('quizScoreTag').textContent = 'Score : ' + quizScore + ' / ' + quizQuestions.length;
+    };
+
+    window.resetQuiz = renderQuiz;
+    renderQuiz();
+  </script>
+</body>
+</html>

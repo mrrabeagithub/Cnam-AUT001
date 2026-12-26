@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNAM UE AUT001 — Fiche Interactive : Partie 2 (Chapitre V et Exercices 1 à 10, Pages 19 à 49)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEMES (Light / Dark + Print-ready A4)
+       ========================================================================= */
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f5f8fc;
+      --surface-zebra: #f8fafd;
+      --navy: #16325b;
+      --navy-soft: #e6eef7;
+      --steel: #2563a6;
+      --steel-light: #cfe0f5;
+      --text: #1e293b;
+      --muted: #526173;
+      --border: #cfdbe8;
+      --amber-bg: #fff8e6;
+      --amber-border: #d97706;
+      --amber-text: #7c3f00;
+      --green: #146c43;
+      --green-bg: #e7f6ee;
+      --red: #b4232c;
+      --red-bg: #fdecec;
+      --highlight: #fff3a1;
+      --shadow: 0 3px 14px rgba(22, 50, 91, 0.08);
+      --radius: 10px;
+      --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-math: "Cambria Math", "STIX Two Math", "Liberation Serif", Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0d1522;
+      --surface: #152134;
+      --surface-alt: #1b2a42;
+      --surface-zebra: #19263c;
+      --navy: #93c5fd;
+      --navy-soft: #1f3352;
+      --steel: #60a5fa;
+      --steel-light: #2a4369;
+      --text: #e6edf5;
+      --muted: #9eb0c6;
+      --border: #2c3f5d;
+      --amber-bg: #332611;
+      --amber-border: #f59e0b;
+      --amber-text: #fde68a;
+      --green: #6ee7b7;
+      --green-bg: #123326;
+      --red: #fca5a5;
+      --red-bg: #3a181d;
+      --highlight: #665c00;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.52;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* =========================================================================
+       STICKY NAVIGATION TOOLBAR
+       ========================================================================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      stroke: var(--muted);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 7px 30px 7px 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--steel);
+      background: var(--surface);
+    }
+
+    #clearSearch {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .btn-primary {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    .btn-primary:hover {
+      background: #2563a6;
+      border-color: #2563a6;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--steel); }
+
+    .tab-btn.active {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    #matchInfo {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       LAYOUT & CHAPTER CARDS
+       ========================================================================= */
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid #16325b;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55em;
+      color: var(--navy);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      background: linear-gradient(90deg, #16325b 0%, #2563a6 100%);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chapter-header h2 {
+      margin: 0;
+      font-size: 1.12em;
+      font-weight: 700;
+    }
+
+    .page-tag {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .chapter-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--steel);
+      border-radius: 8px;
+      padding: 14px 16px;
+      break-inside: avoid;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02em;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .card h4 {
+      margin: 10px 0 5px;
+      font-size: 0.95em;
+      color: var(--steel);
+    }
+
+    .card p { margin: 5px 0; }
+    .card ul, .card ol { margin: 5px 0; padding-left: 20px; }
+    .card li { margin-bottom: 4px; }
+
+    .note-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .ok-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green);
+      border-left: 4px solid var(--green);
+      color: var(--green);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .err-box {
+      background: var(--red-bg);
+      border: 1px solid var(--red);
+      border-left: 4px solid var(--red);
+      color: var(--red);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .formula-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      background: var(--navy-soft);
+      border: 1px solid var(--steel-light);
+      border-radius: 7px;
+      padding: 6px 12px;
+    }
+
+    .svg-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .svg-panel svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 12px;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 190px;
+      font-size: 12.5px;
+    }
+
+    .slider-group input[type="range"] {
+      flex: 1;
+      accent-color: var(--steel);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      display: inline-block;
+      min-width: 48px;
+      text-align: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sub-tab {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sub-tab.active {
+      background: var(--steel);
+      color: #ffffff;
+      border-color: var(--steel);
+    }
+
+    .info-callout {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--steel-light);
+      border-left: 4px solid var(--steel);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.94em;
+    }
+
+    .metrics-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .metric-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .metric-tile .mlbl {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .metric-tile .mval {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      font-family: var(--font-math);
+    }
+
+    /* =========================================================================
+       NATIVE HTML + CSS MATH TYPOGRAPHY (ZERO LaTeX / ZERO CDN)
+       ========================================================================= */
+    .m {
+      font-family: var(--font-math);
+      font-size: 1.07em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .m-wrap {
+      font-family: var(--font-math);
+      font-size: 1.05em;
+      line-height: 1.5;
+    }
+
+    .m var, .m-wrap var { font-style: italic; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-family: var(--font-math);
+      font-size: 0.92em;
+      line-height: 1.12;
+    }
+
+    .frac > .num {
+      padding: 0 4px 1px;
+      border-bottom: 1.15px solid currentColor;
+      text-align: center;
+    }
+
+    .frac > .den {
+      padding: 1px 4px 0;
+      text-align: center;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      font-family: var(--font-math);
+    }
+
+    .sqrt > .rad { font-size: 1.1em; margin-right: 1px; }
+    .sqrt > .radicand { border-top: 1.1px solid currentColor; padding: 1px 2px 0; }
+
+    .lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin-right: 3px;
+      font-family: var(--font-math);
+    }
+
+    .lim > .lim-sub { font-size: 0.68em; }
+    .overbar { text-decoration: overline; }
+
+    /* =========================================================================
+       TABLES, STEPPERS & REVEALERS
+       ========================================================================= */
+    .table-wrap { overflow-x: auto; margin: 6px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93em;
+    }
+
+    th {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 9px;
+      border-bottom: 2px solid var(--steel);
+    }
+
+    td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) td { background: var(--surface-zebra); }
+
+    .step-item {
+      padding: 9px 12px;
+      margin: 6px 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: none;
+    }
+
+    .step-item.visible { display: block; }
+
+    .reveal-sol {
+      display: none;
+      margin-top: 5px;
+      padding: 6px 9px;
+      background: var(--navy-soft);
+      border-radius: 6px;
+      font-size: 0.94em;
+    }
+
+    .reveal-sol.open { display: block; }
+
+    /* =========================================================================
+       QUIZ STYLES
+       ========================================================================= */
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+
+    .quiz-q p.q-title {
+      margin: 0 0 8px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    @media (max-width: 680px) {
+      .quiz-opts { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .quiz-exp {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      display: none;
+      background: var(--surface);
+      border-left: 3px solid var(--steel);
+    }
+
+    .quiz-exp.show { display: block; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.9em; }
+
+    mark.hl {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       PRINT / EXPORT PDF
+       ========================================================================= */
+    @page { size: A4 portrait; margin: 12mm; }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; font-size: 10pt !important; }
+      .toolbar, .controls-bar, .sub-tabs, #quiz-section { display: none !important; }
+      .chapter { display: block !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .chapter-header { background: #16325b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .step-item, .reveal-sol { display: block !important; }
+      .card, .svg-panel { break-inside: avoid !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Arrow Markers (hidden defs) -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#2563a6"/>
+      </marker>
+      <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#b4232c"/>
+      </marker>
+      <marker id="arrDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="currentColor"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- =======================================================================
+       STICKY TOP NAVIGATION
+       ======================================================================= -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-row">
+        <span class="brand">CNAM AUT001 • Partie 2</span>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Rechercher : 1er ordre, amortissement, traînage, Millman, MCC, retour unitaire…">
+          <button id="clearSearch" type="button" title="Effacer">×</button>
+        </div>
+        <button id="themeBtn" type="button" class="btn">Thème : Clair</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+      <div class="toolbar-row">
+        <nav class="tabs" id="chapterTabs">
+          <button type="button" class="tab-btn active" data-target="all">Tout voir</button>
+          <button type="button" class="tab-btn" data-target="ch5">Ch. V — 1er &amp; 2e ordre</button>
+          <button type="button" class="tab-btn" data-target="ex1-5">Ex. 1–5 — Laplace &amp; EDO</button>
+          <button type="button" class="tab-btn" data-target="ex6-8">Ex. 6–8 — RC &amp; Thermique</button>
+          <button type="button" class="tab-btn" data-target="ex9-10">Ex. 9–10 — MCC &amp; Blocs</button>
+          <button type="button" class="tab-btn" data-target="quiz-section">Auto-évaluation (8 QCM)</button>
+        </nav>
+        <span id="matchInfo">5 modules affichés</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>CNAM UE AUT001 — Fiche Interactive de Cours (Partie 2)</h1>
+      <p>Chapitre V (Réponse temporelle) et Exercices d'application 1 à 10 (Pages 19 à 49)</p>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 1 : CHAPITRE V — RÉPONSE TEMPORELLE (Pages 19 à 26)
+         ===================================================================== -->
+    <section class="chapter" id="ch5" data-ch="ch5">
+      <div class="chapter-header">
+        <h2>Chapitre V — Réponse temporelle (1<sup>er</sup> et 2<sup>e</sup> ordre)</h2>
+        <span class="page-tag">Pages 19 à 26</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- V-1 Comportement linéaire -->
+        <div class="card">
+          <h3>V-1. Comportement linéaire &amp; Superposition (Pages 19–20)</h3>
+          <p>Les processus linéaires vérifient le <strong>théorème de superposition</strong>. On sépare l'effet des conditions initiales <span class="m"><var>y</var><sub>i</sub>(<var>t</var>)</span> de l'effet de l'entrée <span class="m"><var>y</var><sub>u</sub>(<var>t</var>)</span> : <strong><span class="m"><var>y</var> = <var>y</var><sub>i</sub> + <var>y</var><sub>u</sub></span></strong>.</p>
+          <p class="muted">Exemple du cours : <span class="m"><var>a</var><sub>0</sub><var>y</var> + <var>a</var><sub>1</sub><var>ẏ</var> + <var>ÿ</var> = <var>b</var><sub>0</sub><var>u</var> + <var>b</var><sub>1</sub><var>u̇</var></span></p>
+          <div class="sub-tabs" id="v1Tabs">
+            <button type="button" class="sub-tab active" onclick="selectV1('ci', this)">1. Effet des C.I. (u = 0)</button>
+            <button type="button" class="sub-tab" onclick="selectV1('cmd', this)">2. Effet de la commande u (C.I. = 0)</button>
+            <button type="button" class="sub-tab" onclick="selectV1('tot', this)">3. Réponse totale Y(p)</button>
+          </div>
+          <div class="info-callout" id="v1Content"></div>
+        </div>
+
+        <!-- V-2 Système du 1er ordre — Simulateur interactif -->
+        <div class="card">
+          <h3>V-2. Système du 1<sup>er</sup> ordre — Simulateur interactif (Pages 20–22)</h3>
+          <div class="formula-row">
+            <span class="formula-box"><span class="m"><var>y</var> + <var>τẏ</var> = <var>K</var> · <var>u</var> &nbsp;⇔&nbsp; <var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>K</var></span><span class="den">1 + <var>τp</var></span></span></span></span>
+          </div>
+          <div class="sub-tabs" id="ord1ModeTabs">
+            <button type="button" class="sub-tab active" onclick="setOrd1Mode('step', this)">Échelon u₀·Γ(t)</button>
+            <button type="button" class="sub-tab" onclick="setOrd1Mode('ramp', this)">Rampe a·t (traînage ε_T)</button>
+            <button type="button" class="sub-tab" onclick="setOrd1Mode('ic', this)">Conditions initiales (u = 0)</button>
+          </div>
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Constante <span class="m"><var>τ</var></span> :</strong>
+                <input id="o1Tau" type="range" min="0.4" max="2.5" step="0.1" value="1.0">
+                <span class="val-pill" id="o1TauVal">1.0 s</span>
+              </label>
+              <label class="slider-group">
+                <strong>Gain <span class="m"><var>K</var></span> :</strong>
+                <input id="o1K" type="range" min="0.5" max="2.0" step="0.1" value="1.2">
+                <span class="val-pill" id="o1KVal">1.2</span>
+              </label>
+              <label class="slider-group">
+                <strong id="o1AmpLbl">Amplitude <span class="m"><var>u</var><sub>0</sub></span> :</strong>
+                <input id="o1Amp" type="range" min="0.5" max="2.0" step="0.1" value="1.0">
+                <span class="val-pill" id="o1AmpVal">1.0</span>
+              </label>
+            </div>
+            <svg id="ord1Svg" viewBox="0 0 600 230" width="600" height="230" aria-label="Simulateur système du 1er ordre"></svg>
+            <div class="metrics-grid" id="ord1Metrics"></div>
+          </div>
+          <p class="muted" style="margin-top:6px;"><strong>Points remarquables sur échelon :</strong> à <span class="m"><var>t</var>=<var>τ</var></span> (63 %, écart 37 %), <span class="m">2<var>τ</var></span> (87 %, écart 13 %), <span class="m">3<var>τ</var>=<var>T</var><sub>95</sub></span> (95 %, écart 5 %), <span class="m">4<var>τ</var></span> (98,2 %, écart 1,8 %), <span class="m">5<var>τ</var></span> (&gt; 99 %).</p>
+        </div>
+
+        <!-- V-3 Système du 2e ordre — Laboratoire interactif -->
+        <div class="card">
+          <h3>V-3. Système du 2<sup>e</sup> ordre — Laboratoire interactif (Pages 22–26)</h3>
+          <div class="formula-row">
+            <span class="formula-box">
+              <span class="m"><var>ÿ</var> + 2<var>ξω</var><sub>n</sub><var>ẏ</var> + <var>ω</var><sub>n</sub>²<var>y</var> = <var>Kω</var><sub>n</sub>²<var>u</var></span>
+            </span>
+            <span class="formula-box">
+              <span class="m"><var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>Kω</var><sub>n</sub>²</span><span class="den"><var>p</var>² + 2<var>ξω</var><sub>n</sub><var>p</var> + <var>ω</var><sub>n</sub>²</span></span> = <span class="frac"><span class="num"><var>K</var></span><span class="den">1 + 2<var>ξτ</var><sub>n</sub><var>p</var> + <var>τ</var><sub>n</sub>²<var>p</var>²</span></span></span>
+            </span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; margin-bottom:6px;">
+            <div class="sub-tabs" style="margin:0;" id="ord2ModeTabs">
+              <button type="button" class="sub-tab active" onclick="setOrd2Mode('step', this)">Réponse indicielle (échelon)</button>
+              <button type="button" class="sub-tab" onclick="setOrd2Mode('ramp', this)">Échelon de vitesse (rampe)</button>
+              <button type="button" class="sub-tab" onclick="setOrd2Mode('ic', this)">Conditions initiales (u = 0)</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              <button type="button" class="btn" onclick="presetXi(0.25)">ξ = 0,25 (oscillant)</button>
+              <button type="button" class="btn" onclick="presetXi(0.7)">ξ = 0,7 (optimal)</button>
+              <button type="button" class="btn" onclick="presetXi(1.0)">ξ = 1 (critique)</button>
+              <button type="button" class="btn" onclick="presetXi(2.0)">ξ = 2 (lent)</button>
+            </div>
+          </div>
+
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Amortissement <span class="m"><var>ξ</var></span> :</strong>
+                <input id="o2Xi" type="range" min="0.1" max="2.5" step="0.05" value="0.35">
+                <span class="val-pill" id="o2XiVal">0.35</span>
+              </label>
+              <label class="slider-group">
+                <strong>Pulsation <span class="m"><var>ω</var><sub>n</sub></span> :</strong>
+                <input id="o2Wn" type="range" min="0.6" max="3.0" step="0.1" value="1.5">
+                <span class="val-pill" id="o2WnVal">1.5 rad/s</span>
+              </label>
+              <label class="slider-group">
+                <strong>Gain <span class="m"><var>K</var></span> :</strong>
+                <input id="o2K" type="range" min="0.5" max="1.6" step="0.1" value="1.0">
+                <span class="val-pill" id="o2KVal">1.0</span>
+              </label>
+            </div>
+            <svg id="ord2Svg" viewBox="0 0 600 240" width="600" height="240" aria-label="Simulateur système du 2e ordre"></svg>
+            <div class="metrics-grid" id="ord2Metrics"></div>
+          </div>
+
+          <h4>Synthèse des 3 régimes du 2<sup>e</sup> ordre (Pages 23–25)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Régime</th>
+                  <th>Pôles / Constantes</th>
+                  <th>Réponse indicielle (<span class="m"><var>y</var><sub>0</sub> = <var>ẏ</var><sub>0</sub> = 0</span>)</th>
+                  <th>Effet des C.I. (<span class="m"><var>u</var> = 0</span>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><span class="m"><var>ξ</var> &gt; 1</span></strong><br><span class="muted">Apériodique</span></td>
+                  <td class="m-wrap"><var>τ</var><sub>1,2</sub> = <var>τ</var><sub>n</sub>(<var>ξ</var> ± <span class="sqrt"><span class="rad">√</span><span class="radicand"><var>ξ</var>²−1</span></span>)<br><span class="muted">Si <var>ξ</var> ≫ 1 : <var>T</var><sub>95</sub> ≈ 6<var>ξτ</var><sub>n</sub></span></td>
+                  <td class="m-wrap"><var>Ku</var><sub>0</sub>[1 − <span class="frac"><span class="num"><var>τ</var><sub>1</sub><var>e</var><sup>−<var>t</var>/<var>τ</var><sub>1</sub></sup> − <var>τ</var><sub>2</sub><var>e</var><sup>−<var>t</var>/<var>τ</var><sub>2</sub></sup></span><span class="den"><var>τ</var><sub>1</sub> − <var>τ</var><sub>2</sub></span></span>]</td>
+                  <td class="m-wrap"><span class="frac"><span class="num"><var>τ</var><sub>1</sub><var>τ</var><sub>2</sub><var>ẏ</var><sub>0</sub>(<var>e</var><sup>−<var>t</var>/<var>τ</var><sub>1</sub></sup>−<var>e</var><sup>−<var>t</var>/<var>τ</var><sub>2</sub></sup>) + (<var>τ</var><sub>1</sub><var>e</var><sup>−<var>t</var>/<var>τ</var><sub>1</sub></sup>−<var>τ</var><sub>2</sub><var>e</var><sup>−<var>t</var>/<var>τ</var><sub>2</sub></sup>)<var>y</var><sub>0</sub></span><span class="den"><var>τ</var><sub>1</sub> − <var>τ</var><sub>2</sub></span></span></td>
+                </tr>
+                <tr>
+                  <td><strong><span class="m"><var>ξ</var> = 1</span></strong><br><span class="muted">Critique</span></td>
+                  <td class="m-wrap"><var>τ</var><sub>1</sub> = <var>τ</var><sub>2</sub> = <var>τ</var><sub>n</sub><br><var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>K</var></span><span class="den">(1+<var>τ</var><sub>n</sub><var>p</var>)²</span></span></td>
+                  <td class="m-wrap"><var>Ku</var><sub>0</sub>[1 − (1 + <span class="frac"><span class="num"><var>t</var></span><span class="den"><var>τ</var><sub>n</sub></span></span>)<var>e</var><sup>−<var>t</var>/<var>τ</var><sub>n</sub></sup>]</td>
+                  <td class="m-wrap"><var>t</var>·<var>e</var><sup>−<var>t</var>/<var>τ</var><sub>n</sub></sup><var>ẏ</var><sub>0</sub> + (1 − <span class="frac"><span class="num"><var>t</var></span><span class="den"><var>τ</var><sub>n</sub></span></span>)<var>e</var><sup>−<var>t</var>/<var>τ</var><sub>n</sub></sup><var>y</var><sub>0</sub></td>
+                </tr>
+                <tr>
+                  <td><strong><span class="m"><var>ξ</var> &lt; 1</span></strong><br><span class="muted">Oscillant</span></td>
+                  <td class="m-wrap"><var>p</var><sub>1</sub>, <span class="overbar"><var>p</var></span><sub>1</sub> = −<var>ξω</var><sub>n</sub> ± <var>jω</var><sub>p</sub><br><var>ω</var><sub>p</sub> = <var>ω</var><sub>n</sub><span class="sqrt"><span class="rad">√</span><span class="radicand">1−<var>ξ</var>²</span></span></td>
+                  <td class="m-wrap"><var>Ku</var><sub>0</sub>[1 − <span class="frac"><span class="num"><var>e</var><sup>−<var>ξω</var><sub>n</sub><var>t</var></sup></span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="radicand">1−<var>ξ</var>²</span></span></span></span>sin(<var>ω</var><sub>p</sub><var>t</var>+<var>φ</var>)], <var>φ</var>=arctg(<span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">1−<var>ξ</var>²</span></span></span><span class="den"><var>ξ</var></span></span>)</td>
+                  <td class="m-wrap"><var>e</var><sup>−<var>ξω</var><sub>n</sub><var>t</var></sup>[<var>y</var><sub>0</sub>cos(<var>ω</var><sub>p</sub><var>t</var>) + <span class="frac"><span class="num"><var>ẏ</var><sub>0</sub>+<var>ξω</var><sub>n</sub><var>y</var><sub>0</sub></span><span class="den"><var>ω</var><sub>p</sub></span></span>sin(<var>ω</var><sub>p</sub><var>t</var>)]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-row">
+            <span class="formula-box"><span class="m"><var>t</var><sub>2</sub> − <var>t</var><sub>1</sub> = <span class="frac"><span class="num">2<var>π</var></span><span class="den"><var>ω</var><sub>p</sub></span></span></span></span>
+            <span class="formula-box"><span class="m"><span class="frac"><span class="num"><var>D</var><sub>2</sub></span><span class="den"><var>D</var><sub>1</sub></span></span> = exp(<span class="frac"><span class="num">−2<var>πξ</var></span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="radicand">1−<var>ξ</var>²</span></span></span></span>)</span></span>
+            <span class="formula-box"><span class="m"><var>ε</var><sub>T</sub> = 2<var>ξaKτ</var><sub>n</sub></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 : EXERCICES 1 à 5 (Pages 26 à 35)
+         ===================================================================== -->
+    <section class="chapter" id="ex1-5" data-ch="ex1-5">
+      <div class="chapter-header">
+        <h2>Exercices 1 à 5 — Signaux, Transformées inverses, EDO &amp; Théorèmes limites</h2>
+        <span class="page-tag">Pages 26 à 35</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Ex 1 & Ex 2 -->
+        <div class="card">
+          <h3>Ex 1 &amp; Ex 2 — Atelier de décomposition graphique de signaux (Pages 26–29)</h3>
+          <p class="muted">Sélectionnez un signal des Exercices 1 et 2 pour visualiser sa décomposition en signaux élémentaires et sa transformée de Laplace :</p>
+          <div class="sub-tabs" id="sigTabs">
+            <button type="button" class="sub-tab active" onclick="selectSignal('ex1_1', this)">Ex 1.1 Échelon a</button>
+            <button type="button" class="sub-tab" onclick="selectSignal('ex1_2', this)">Ex 1.2 Rampe bt</button>
+            <button type="button" class="sub-tab" onclick="selectSignal('ex1_3', this)">Ex 1.3 Créneau [0, ε]</button>
+            <button type="button" class="sub-tab" onclick="selectSignal('ex1_4', this)">Ex 1.4 Créneau [t₀, t₁]</button>
+            <button type="button" class="sub-tab" onclick="selectSignal('ex2_1', this)">Ex 2.1 Échelon retardé</button>
+            <button type="button" class="sub-tab" onclick="selectSignal('ex2_2', this)">Ex 2.2 Rampe négative</button>
+            <button type="button" class="sub-tab" onclick="selectSignal('ex2_3', this)">Ex 2.3 Triangle (3 rampes)</button>
+          </div>
+          <div class="svg-panel">
+            <div id="sigSvgBox" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="info-callout" id="sigFormulaBox"></div>
+          </div>
+        </div>
+
+        <!-- Ex 3 : Inverse Laplace Drill -->
+        <div class="card">
+          <h3>Ex 3 — Entraîneur des transformées de Laplace inverses (Pages 30–31)</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <p class="muted" style="margin:0;">Essayez de trouver mentalement la fonction causale <span class="m"><var>f</var>(<var>t</var>)</span> puis cliquez sur « Voir la solution » :</p>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn" onclick="toggleAllEx3(true)">Tout révéler</button>
+              <button type="button" class="btn" onclick="toggleAllEx3(false)">Tout masquer</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:6%;">Q.</th>
+                  <th style="width:36%;">Transformée <span class="m"><var>F</var>(<var>p</var>)</span></th>
+                  <th>Décomposition &amp; Réponse temporelle <span class="m"><var>f</var>(<var>t</var>)</span></th>
+                </tr>
+              </thead>
+              <tbody id="ex3Body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Ex 4 & Ex 5 -->
+        <div class="grid-2">
+          <!-- Ex 4 ODE Stepper -->
+          <div class="card">
+            <h3>Ex 4 — Résolution d'EDO par Laplace (Pages 32–34)</h3>
+            <div class="sub-tabs" id="ex4Tabs">
+              <button type="button" class="sub-tab active" onclick="selectEx4(1, this)">1) y'' − y' − 2y = 0</button>
+              <button type="button" class="sub-tab" onclick="selectEx4(2, this)">2) m·x'' + k·x = F₀ cos(ω₀t)</button>
+            </div>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <button type="button" class="btn btn-primary" onclick="nextEx4Step()">Étape suivante</button>
+              <button type="button" class="btn" onclick="showAllEx4()">Tout afficher</button>
+              <button type="button" class="btn" onclick="resetEx4()">Réinitialiser</button>
+            </div>
+            <div id="ex4StepsBox"></div>
+          </div>
+
+          <!-- Ex 5 IVT & FVT + Trap -->
+          <div class="card">
+            <h3>Ex 5 — Valeurs initiale et finale + Piège d'examen (Pages 34–35)</h3>
+            <p class="muted">Sans résoudre les EDO, trouver <span class="m"><var>t</var> → 0</span> et <span class="m"><var>t</var> → ∞</span> :</p>
+            <div class="sub-tabs" id="ex5Tabs">
+              <button type="button" class="sub-tab active" onclick="selectEx5(1, this)">1) y' + 4y = 0</button>
+              <button type="button" class="sub-tab" onclick="selectEx5(2, this)">2) y' + 4y = 8Γ(t)</button>
+              <button type="button" class="sub-tab" onclick="selectEx5(3, this)">3) m·x'' + k·x = 0 ⚠️</button>
+            </div>
+            <div class="svg-panel">
+              <svg id="ex5Svg" viewBox="0 0 360 120" width="360" height="120" aria-label="Comportement asymptotique Ex 5"></svg>
+              <div class="info-callout" id="ex5Detail"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 : EXERCICES 6 à 8 (Pages 36 à 40)
+         ===================================================================== -->
+    <section class="chapter" id="ex6-8" data-ch="ex6-8">
+      <div class="chapter-header">
+        <h2>Exercices 6 à 8 — Circuit transitoire RC, Stabilité impulsionnelle &amp; Thermique</h2>
+        <span class="page-tag">Pages 36 à 40</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Ex 6 : Circuit RC & Millman -->
+        <div class="card">
+          <h3>Ex 6 — Étude transitoire d'un circuit électrique &amp; Théorème de Millman (Pages 36–37)</h3>
+          <p class="muted"><span class="m"><var>C</var><sub>2</sub></span> déchargé, <span class="m"><var>C</var><sub>1</sub></span> chargé sous <span class="m"><var>E</var><sub>1</sub></span> ; on ferme l'interrupteur à <span class="m"><var>t</var> = 0</span>. Basculez entre le domaine temporel et le schéma de Laplace :</p>
+          <div class="sub-tabs" id="ex6ViewTabs">
+            <button type="button" class="sub-tab active" onclick="selectEx6View('time', this)">1. Schéma temporel (t)</button>
+            <button type="button" class="sub-tab" onclick="selectEx6View('laplace', this)">2. Schéma fréquentiel / Laplace (p)</button>
+          </div>
+          <div class="grid-2">
+            <div class="svg-panel" id="ex6CircuitPanel"></div>
+            <div class="svg-panel">
+              <strong style="font-size:12.5px; color:var(--navy);">Simulateur du courant transitoire <span class="m"><var>i</var>(<var>t</var>)</span></strong>
+              <div class="controls-bar">
+                <label class="slider-group">
+                  <strong>E₁ :</strong>
+                  <input id="rcE1" type="range" min="2" max="24" step="1" value="12">
+                  <span class="val-pill" id="rcE1Val">12 V</span>
+                </label>
+                <label class="slider-group">
+                  <strong>R :</strong>
+                  <input id="rcR" type="range" min="1" max="10" step="0.5" value="2">
+                  <span class="val-pill" id="rcRVal">2 kΩ</span>
+                </label>
+                <label class="slider-group">
+                  <strong>C₁ / C₂ :</strong>
+                  <input id="rcC1" type="range" min="1" max="10" step="1" value="6">
+                  <span class="val-pill" id="rcC1Val">6 / 4 µF</span>
+                </label>
+              </div>
+              <svg id="rcPlotSvg" viewBox="0 0 380 155" width="380" height="155" aria-label="Courant transitoire i(t)"></svg>
+              <div class="metrics-grid" id="rcMetrics"></div>
+            </div>
+          </div>
+          <div class="info-callout" style="margin-top:8px;">
+            <strong>Résolution par Millman :</strong>
+            <span class="m-wrap">
+              <var>i</var>(0<sup>−</sup>) = 0 &nbsp;|&nbsp;
+              <var>V</var>(<var>p</var>) = <span class="frac"><span class="num">∑(<var>V</var><sub>i</sub>/<var>Z</var><sub>i</sub>)</span><span class="den">∑(1/<var>Z</var><sub>i</sub>)</span></span> = <span class="frac"><span class="num"><var>E</var><sub>1</sub><var>C</var><sub>1</sub></span><span class="den">(<var>C</var><sub>1</sub>+<var>C</var><sub>2</sub>)<var>p</var> + 1/<var>R</var></span></span> = <var>R</var>·<var>I</var>(<var>p</var>)
+              ⇒ <strong><var>I</var>(<var>p</var>) = <span class="frac"><span class="num"><var>E</var><sub>1</sub><var>C</var><sub>1</sub></span><span class="den">1 + (<var>C</var><sub>1</sub>+<var>C</var><sub>2</sub>)<var>Rp</var></span></span></strong>
+              ⇒ <strong><var>i</var>(<var>t</var>) = <span class="frac"><span class="num"><var>E</var><sub>1</sub></span><span class="den"><var>R</var></span></span>·<span class="frac"><span class="num"><var>C</var><sub>1</sub></span><span class="den"><var>C</var><sub>1</sub>+<var>C</var><sub>2</sub></span></span>·<var>e</var><sup>−<var>t</var>/[<var>R</var>(<var>C</var><sub>1</sub>+<var>C</var><sub>2</sub>)]</sup></strong>
+              ⇒ <strong><var>i</var>(0<sup>+</sup>) = <span class="frac"><span class="num"><var>E</var><sub>1</sub></span><span class="den"><var>R</var></span></span>·<span class="frac"><span class="num"><var>C</var><sub>1</sub></span><span class="den"><var>C</var><sub>1</sub>+<var>C</var><sub>2</sub></span></span></strong>.
+            </span>
+          </div>
+          <h4>Rappels en marge (Page 37) : Impédances &amp; Transformées inverses usuelles</h4>
+          <div class="grid-2">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Temporel (t)</th><th>Laplace (p)</th><th>Complexe (jω)</th></tr></thead>
+                <tbody>
+                  <tr><td class="m"><var>R</var></td><td class="m"><var>R</var></td><td class="m"><var>R</var></td></tr>
+                  <tr><td class="m"><var>L</var></td><td class="m"><var>Lp</var></td><td class="m"><var>jLω</var></td></tr>
+                  <tr><td class="m"><var>C</var></td><td class="m"><span class="frac"><span class="num">1</span><span class="den"><var>Cp</var></span></span></td><td class="m"><span class="frac"><span class="num">1</span><span class="den"><var>jCω</var></span></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="info-callout">
+              <p class="m-wrap" style="margin:2px 0;"><span class="frac"><span class="num">1</span><span class="den">1 + <var>Tp</var></span></span> ⟶ <span class="frac"><span class="num">1</span><span class="den"><var>T</var></span></span> <var>e</var><sup>−<var>t</var>/<var>T</var></sup></p>
+              <p class="m-wrap" style="margin:6px 0 0;"><span class="frac"><span class="num">1</span><span class="den">(1+<var>T</var><sub>1</sub><var>p</var>)(1+<var>T</var><sub>2</sub><var>p</var>)</span></span> ⟶ <span class="frac"><span class="num">1</span><span class="den"><var>T</var><sub>1</sub> − <var>T</var><sub>2</sub></span></span> (<var>e</var><sup>−<var>t</var>/<var>T</var><sub>1</sub></sup> − <var>e</var><sup>−<var>t</var>/<var>T</var><sub>2</sub></sup>)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ex 7 & Ex 8 -->
+        <div class="grid-2">
+          <!-- Ex 7 -->
+          <div class="card">
+            <h3>Ex 7 — Réponse impulsionnelle &amp; Stabilité (Pages 37–39)</h3>
+            <p>Un système est <strong>stable</strong> si sa réponse impulsionnelle tend vers <span class="m">0</span> quand <span class="m"><var>t</var> → ∞</span>.</p>
+            <div class="formula-row">
+              <span class="formula-box"><span class="m"><var>ÿ</var> + 6<var>ẏ</var> + 5<var>y</var> = <var>δ</var>(<var>t</var>) &nbsp;⇒&nbsp; <var>Y</var>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den">(<var>p</var>+1)(<var>p</var>+5)</span></span></span></span>
+            </div>
+            <div class="sub-tabs" id="ex7Tabs">
+              <button type="button" class="sub-tab active" onclick="selectEx7(1, this)">Méthode 1 : Éléments simples</button>
+              <button type="button" class="sub-tab" onclick="selectEx7(2, this)">Méthode 2 : Formule T₁, T₂</button>
+            </div>
+            <div class="info-callout" id="ex7MethodBox"></div>
+            <div class="svg-panel" style="margin-top:8px;">
+              <svg id="ex7Svg" viewBox="0 0 360 120" width="360" height="120" aria-label="Réponse impulsionnelle Ex 7"></svg>
+            </div>
+            <div class="ok-box">
+              <strong>Conclusion :</strong> <span class="m"><var>y</var>(<var>t</var>) = <span class="frac"><span class="num">1</span><span class="den">4</span></span>(<var>e</var><sup>−<var>t</var></sup> − <var>e</var><sup>−5<var>t</var></sup>)</span> ⇒ <span class="m">lim<sub><var>t</var>→∞</sub> <var>y</var>(<var>t</var>) = 0</span> ⇒ <strong>Système stable ✓</strong>
+            </div>
+          </div>
+
+          <!-- Ex 8 -->
+          <div class="card">
+            <h3>Ex 8 — Modélisation thermique d'un thermomètre (Pages 39–40)</h3>
+            <p>Thermomètre de résistance thermique <span class="m"><var>R</var></span> et capacité calorifique <span class="m"><var>C</var></span> plongé dans un bain à température <span class="m"><var>T</var><sub>E</sub></span>, indiquant <span class="m"><var>T</var><sub>S</sub></span>.</p>
+            <div class="svg-panel">
+              <svg viewBox="0 0 420 135" width="420" height="135" aria-label="Analogie électro-thermique du thermomètre">
+                <!-- Bath + Thermometer -->
+                <rect x="14" y="42" width="110" height="72" fill="#cfe0f5" opacity="0.7"/>
+                <polyline points="12,26 12,116 126,116 126,26" fill="none" stroke="#16325b" stroke-width="2.2"/>
+                <line x1="12" y1="42" x2="126" y2="42" stroke="#2563a6" stroke-width="1.8"/>
+                <text x="44" y="82" font-size="11" font-weight="600" fill="#16325b">Bain T_E</text>
+                <rect x="86" y="14" width="14" height="72" rx="5" fill="#fff" stroke="#16325b" stroke-width="1.5"/>
+                <circle cx="93" cy="86" r="9" fill="#b4232c"/>
+                <rect x="90" y="34" width="6" height="52" fill="#b4232c"/>
+                <text x="106" y="26" font-size="11" font-weight="700" fill="#b4232c">T_S</text>
+                <!-- Arrow -->
+                <text x="155" y="75" font-size="18" font-weight="700" fill="#16325b">≡</text>
+                <!-- RC electro-thermal circuit -->
+                <line x1="190" y1="112" x2="395" y2="112" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="190" y1="36" x2="235" y2="36" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="235" y="26" width="52" height="20" rx="3" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+                <text x="261" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">R</text>
+                <line x1="287" y1="36" x2="395" y2="36" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="296" y1="22" x2="328" y2="22" stroke="#b4232c" stroke-width="1.6" marker-end="url(#arrRed)"/>
+                <text x="312" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#b4232c">Φ</text>
+                <!-- Capacitor C -->
+                <circle cx="344" cy="36" r="2.6" fill="#16325b"/>
+                <circle cx="344" cy="112" r="2.6" fill="#16325b"/>
+                <line x1="344" y1="36" x2="344" y2="66" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="328" y1="66" x2="360" y2="66" stroke="#16325b" stroke-width="2.6"/>
+                <line x1="328" y1="78" x2="360" y2="78" stroke="#16325b" stroke-width="2.6"/>
+                <line x1="344" y1="78" x2="344" y2="112" stroke="currentColor" stroke-width="1.6"/>
+                <text x="322" y="76" text-anchor="end" font-size="11" font-weight="700" fill="#16325b">C</text>
+                <!-- Potentials TE & TS -->
+                <line x1="192" y1="106" x2="192" y2="42" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+                <text x="184" y="78" text-anchor="end" font-size="10.5" fill="#2563a6">T_E</text>
+                <line x1="392" y1="106" x2="392" y2="42" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+                <text x="398" y="78" font-size="10.5" fill="#2563a6">T_S</text>
+              </svg>
+            </div>
+            <ul style="margin-top:8px;">
+              <li><strong>Conduction (comme <span class="m"><var>i</var> = (<var>V</var><sub>a</sub>−<var>V</var><sub>b</sub>)/<var>R</var></span>) :</strong> <span class="m">Φ = <span class="frac"><span class="num"><var>T</var><sub>E</sub> − <var>T</var><sub>S</sub></span><span class="den"><var>R</var></span></span></span></li>
+              <li><strong>Accumulation (comme <span class="m"><var>i</var> = <var>C</var> d<var>v</var>/d<var>t</var></span>) :</strong> <span class="m">Φ = <var>C</var> <span class="frac"><span class="num">d<var>T</var><sub>S</sub></span><span class="den">d<var>t</var></span></span></span></li>
+              <li><strong>Égalité des flux :</strong> <span class="m"><var>RC</var> <span class="frac"><span class="num">d<var>T</var><sub>S</sub></span><span class="den">d<var>t</var></span></span> + <var>T</var><sub>S</sub> = <var>T</var><sub>E</sub></span></li>
+            </ul>
+            <div class="formula-row">
+              <span class="formula-box"><span class="m"><var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>T</var><sub>S</sub>(<var>p</var>)</span><span class="den"><var>T</var><sub>E</sub>(<var>p</var>)</span></span> = <span class="frac"><span class="num">1</span><span class="den">1 + <var>RCp</var></span></span> = <span class="frac"><span class="num">1</span><span class="den">1 + <var>τp</var></span></span> &nbsp;(<var>τ</var> = <var>RC</var>)</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 : EXERCICES 9 & 10 (Pages 41 à 49)
+         ===================================================================== -->
+    <section class="chapter" id="ex9-10" data-ch="ex9-10">
+      <div class="chapter-header">
+        <h2>Exercices 9 &amp; 10 — Machine à courant continu &amp; Réduction de schémas blocs</h2>
+        <span class="page-tag">Pages 41 à 49</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Ex 9 : DC Motor Causal vs Non-Causal -->
+        <div class="card">
+          <h3>Ex 9 — Machine à courant continu : Causalité physique (Pages 41–44)</h3>
+          <p class="muted">Équations en Laplace (C.I. nulles) : <span class="m"><var>V</var><sub>a</sub> = (<var>R</var><sub>a</sub>+<var>Lp</var>)<var>I</var><sub>a</sub> + <var>E</var><sub>g</sub></span> · <span class="m"><var>E</var><sub>g</sub> = <var>kφ</var>Ω</span> · <span class="m"><var>C</var><sub>m</sub> = <var>kφI</var><sub>a</sub></span> · <span class="m"><var>C</var><sub>m</sub> − <var>C</var><sub>ch</sub> = (<var>Jp</var>+<var>B</var>)Ω</span> · <span class="m">Ω = <var>pθ</var></span>.</p>
+          <div class="sub-tabs" id="mccTabs">
+            <button type="button" class="sub-tab active" onclick="selectMcc('causal', this)">1er cas : I_a sortie (CAUSAL ✓)</button>
+            <button type="button" class="sub-tab" onclick="selectMcc('noncausal', this)">2e cas : E_g sortie (INCORRECT ⚠)</button>
+            <button type="button" class="sub-tab" onclick="selectMcc('gen', this)">Synthèse Moteur vs Génératrice</button>
+          </div>
+          <div class="svg-panel">
+            <div id="mccSvgBox" style="width:100%; display:flex; justify-content:center;"></div>
+            <div id="mccCallout" style="width:100%;"></div>
+          </div>
+        </div>
+
+        <!-- Ex 10 : Block Diagram Reduction to Unity Feedback -->
+        <div class="card">
+          <h3>Ex 10 — Réduction de schémas blocs &amp; Mise sous forme à retour unitaire (Pages 44–49)</h3>
+          <div class="formula-row">
+            <span class="formula-box">
+              <span class="m">Boucle (<var>A</var>, <var>B</var>) &nbsp;≡&nbsp; Boucle unitaire (<var>FTBO</var> = <var>A</var>·<var>B</var>, <var>FR</var> = 1) suivie du bloc <span class="frac"><span class="num">1</span><span class="den"><var>B</var></span></span></span>
+            </span>
+          </div>
+
+          <div class="sub-tabs" id="ex10PartTabs">
+            <button type="button" class="sub-tab active" onclick="selectEx10Part('a', this)">Ex 10 a) Boucles imbriquées en cascade</button>
+            <button type="button" class="sub-tab" onclick="selectEx10Part('b', this)">Ex 10 b) Système à 2 entrées (u et C_r)</button>
+          </div>
+
+          <!-- Ex 10a Stepper -->
+          <div id="ex10aPanel" class="svg-panel">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+              <button type="button" class="sub-tab active" id="ex10aBtn0" onclick="setEx10aStep(0)">Schéma initial</button>
+              <button type="button" class="sub-tab" id="ex10aBtn1" onclick="setEx10aStep(1)">Étape 1 : Boucles internes</button>
+              <button type="button" class="sub-tab" id="ex10aBtn2" onclick="setEx10aStep(2)">Étape 2 : Mise en série</button>
+              <button type="button" class="sub-tab" id="ex10aBtn3" onclick="setEx10aStep(3)">Étape 3 : Retour unitaire &amp; FTBF</button>
+            </div>
+            <div id="ex10aSvg" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="info-callout" id="ex10aDesc"></div>
+          </div>
+
+          <!-- Ex 10b Superposition Switcher -->
+          <div id="ex10bPanel" class="svg-panel hidden">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+              <button type="button" class="sub-tab active" id="ex10bBtn0" onclick="setEx10bCase(0)">Schéma complet (u et C_r)</button>
+              <button type="button" class="sub-tab" id="ex10bBtn1" onclick="setEx10bCase(1)">1er cas : C_r = 0 (effet de u)</button>
+              <button type="button" class="sub-tab" id="ex10bBtn2" onclick="setEx10bCase(2)">2e cas : u = 0 (effet de C_r)</button>
+            </div>
+            <div id="ex10bSvg" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="info-callout" id="ex10bDesc"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 : AUTO-ÉVALUATION RAPIDE (8 QCM — PAGES 19 à 49)
+         ===================================================================== -->
+    <section class="chapter" id="quiz-section" data-ch="quiz-section">
+      <div class="chapter-header">
+        <h2>Auto-évaluation rapide — Partie 2 (8 QCM, Pages 19 à 49)</h2>
+        <span class="page-tag" id="quizScoreTag">Score : 0 / 8</span>
+      </div>
+      <div class="chapter-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <p class="muted" style="margin:0;">Vérifiez votre maîtrise du Chapitre V et des Exercices 1 à 10 avant de passer à la Partie 3 (Bode, Nyquist, Black–Nichols).</p>
+          <button type="button" class="btn" onclick="resetQuiz()">Réinitialiser le quiz</button>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <footer>
+      CNAM — UE AUT001 : Fiche Interactive Partie 2 (Chapitre V et Exercices 1 à 10, Pages 19 à 49) • 100 % autonome (HTML/CSS/SVG natif, prêt pour impression PDF).
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. NAVIGATION, THEME & LIVE SEARCH WITH HIGHLIGHTING
+       ========================================================================= */
+    const tabs = document.querySelectorAll('#chapterTabs .tab-btn');
+    const chapters = document.querySelectorAll('.chapter');
+    const matchInfo = document.getElementById('matchInfo');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const themeBtn = document.getElementById('themeBtn');
+    let activeTab = 'all';
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.target;
+        applyFilter();
+      });
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.dataset.theme === 'dark';
+      html.dataset.theme = isDark ? 'light' : 'dark';
+      themeBtn.textContent = isDark ? 'Thème : Clair' : 'Thème : Sombre';
+    });
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.hl').forEach(m => {
+        const p = m.parentNode;
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        p.normalize();
+      });
+    }
+
+    function highlightIn(root, q) {
+      if (!q) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => {
+          if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const t = n.parentNode && n.parentNode.tagName;
+          if (['SCRIPT', 'STYLE', 'MARK', 'SVG', 'TEXT', 'INPUT', 'BUTTON'].includes(t)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp('(' + esc + ')', 'gi');
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n => {
+        if (re.test(n.nodeValue)) {
+          const span = document.createElement('span');
+          span.innerHTML = n.nodeValue.replace(re, '<mark class="hl">$1</mark>');
+          n.parentNode.replaceChild(span, n);
+          while (span.firstChild) span.parentNode.insertBefore(span.firstChild, span);
+          span.remove();
+        }
+      });
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearch.style.display = q ? 'inline-block' : 'none';
+      clearHighlights();
+      let shown = 0;
+      chapters.forEach(ch => {
+        const tabOk = activeTab === 'all' || ch.dataset.ch === activeTab;
+        const textOk = !q || ch.textContent.toLowerCase().includes(q);
+        if (tabOk && textOk) {
+          ch.classList.remove('hidden');
+          if (q) highlightIn(ch, searchInput.value.trim());
+          shown++;
+        } else {
+          ch.classList.add('hidden');
+        }
+      });
+      matchInfo.textContent = shown + (shown > 1 ? ' modules affichés' : ' module affiché');
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    clearSearch.addEventListener('click', () => { searchInput.value = ''; applyFilter(); searchInput.focus(); });
+
+    /* =========================================================================
+       2. V-1 : SUPERPOSITION C.I. + COMMANDE
+       ========================================================================= */
+    const v1Data = {
+      ci: '<strong>Effet des conditions initiales <span class="m"><var>y</var><sub>0</sub>, <var>ẏ</var><sub>0</sub></span> (en posant <span class="m"><var>u</var> = 0</span>) :</strong><br><span class="m-wrap">(<var>a</var><sub>0</sub> + <var>a</var><sub>1</sub><var>p</var> + <var>p</var>²)<var>Y</var><sub>i</sub>(<var>p</var>) = <var>ẏ</var><sub>0</sub> + (<var>a</var><sub>1</sub> + <var>p</var>)<var>y</var><sub>0</sub> &nbsp;⇒&nbsp; <strong><var>Y</var><sub>i</sub>(<var>p</var>) = <span class="frac"><span class="num"><var>ẏ</var><sub>0</sub> + (<var>a</var><sub>1</sub> + <var>p</var>)<var>y</var><sub>0</sub></span><span class="den"><var>a</var><sub>0</sub> + <var>a</var><sub>1</sub><var>p</var> + <var>p</var>²</span></span></strong></span>',
+      cmd: '<strong>Effet de la commande <span class="m"><var>u</var></span> (C.I. nulles : <span class="m"><var>y</var><sub>0</sub> = <var>ẏ</var><sub>0</sub> = <var>u</var>(0) = 0</span>) :</strong><br><span class="m-wrap">(<var>a</var><sub>0</sub> + <var>a</var><sub>1</sub><var>p</var> + <var>p</var>²)<var>Y</var><sub>u</sub>(<var>p</var>) = (<var>b</var><sub>0</sub> + <var>b</var><sub>1</sub><var>p</var>)<var>U</var>(<var>p</var>) &nbsp;⇒&nbsp; <strong><var>Y</var><sub>u</sub>(<var>p</var>) = <span class="frac"><span class="num"><var>b</var><sub>0</sub> + <var>b</var><sub>1</sub><var>p</var></span><span class="den"><var>a</var><sub>0</sub> + <var>a</var><sub>1</sub><var>p</var> + <var>p</var>²</span></span> <var>U</var>(<var>p</var>)</strong></span>',
+      tot: '<strong>Superposition totale :</strong> <span class="m-wrap"><var>Y</var>(<var>p</var>) = <var>Y</var><sub>i</sub>(<var>p</var>) + <var>Y</var><sub>u</sub>(<var>p</var>)</span> et par transformée inverse : <strong><span class="m"><var>y</var>(<var>t</var>) = ℒ<sup>−1</sup>(<var>Y</var>(<var>p</var>)) = <var>y</var><sub>i</sub>(<var>t</var>) + <var>y</var><sub>u</sub>(<var>t</var>)</span></strong>.'
+    };
+    window.selectV1 = function(key, btn) {
+      if (btn) {
+        document.querySelectorAll('#v1Tabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('v1Content').innerHTML = v1Data[key];
+    };
+    selectV1('ci');
+
+    /* =========================================================================
+       3. V-2 : SIMULATEUR 1ER ORDRE (Échelon, Rampe, C.I.)
+       ========================================================================= */
+    let ord1Mode = 'step';
+    window.setOrd1Mode = function(mode, btn) {
+      ord1Mode = mode;
+      document.querySelectorAll('#ord1ModeTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const lbl = document.getElementById('o1AmpLbl');
+      if (mode === 'step') lbl.innerHTML = 'Amplitude <span class="m"><var>u</var><sub>0</sub></span> :';
+      else if (mode === 'ramp') lbl.innerHTML = 'Pente <span class="m"><var>a</var></span> :';
+      else lbl.innerHTML = 'Condition <span class="m"><var>y</var><sub>0</sub></span> :';
+      drawOrd1();
+    };
+
+    function drawOrd1() {
+      const tau = parseFloat(document.getElementById('o1Tau').value);
+      const K = parseFloat(document.getElementById('o1K').value);
+      const amp = parseFloat(document.getElementById('o1Amp').value);
+      document.getElementById('o1TauVal').textContent = tau.toFixed(1) + ' s';
+      document.getElementById('o1KVal').textContent = K.toFixed(1);
+      document.getElementById('o1AmpVal').textContent = amp.toFixed(1);
+
+      const svg = document.getElementById('ord1Svg');
+      const ox = 54, oy = 195, w = 510, h = 165;
+      const tMax = 6.0;
+      let html = `
+        <line x1="${ox}" y1="${oy}" x2="${ox + w + 15}" y2="${oy}" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrDark)"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy - h - 16}" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrDark)"/>
+        <text x="${ox + w + 18}" y="${oy + 14}" font-size="11.5" font-style="italic" fill="currentColor">t (s)</text>
+        <text x="${ox - 34}" y="${oy - h - 12}" font-size="11.5" font-style="italic" fill="currentColor">y(t)</text>
+      `;
+
+      // Time axis ticks 0..6
+      for (let t = 0; t <= 6; t++) {
+        const x = ox + (t / tMax) * w;
+        html += `<line x1="${x}" y1="${oy - 3}" x2="${x}" y2="${oy + 3}" stroke="#64748b"/>
+                 <text x="${x}" y="${oy + 16}" text-anchor="middle" font-size="10" fill="#64748b">${t}</text>`;
+      }
+
+      if (ord1Mode === 'step') {
+        const yInf = K * amp;
+        const yMax = Math.max(2.5, yInf * 1.25);
+        const yA = oy - (yInf / yMax) * h;
+        html += `<line x1="${ox}" y1="${yA.toFixed(1)}" x2="${ox + w}" y2="${yA.toFixed(1)}" stroke="#526173" stroke-width="1.3" stroke-dasharray="6,3"/>
+                 <text x="${ox - 6}" y="${(yA + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#526173">Ku₀=${yInf.toFixed(1)}</text>`;
+
+        // Tangent at origin hitting asymptote at t = tau
+        const xTau = ox + (tau / tMax) * w;
+        if (tau <= tMax) {
+          html += `<line x1="${ox}" y1="${oy}" x2="${xTau.toFixed(1)}" y2="${yA.toFixed(1)}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/>
+                   <circle cx="${xTau.toFixed(1)}" cy="${yA.toFixed(1)}" r="3.2" fill="#d97706"/>`;
+        }
+
+        // Response curve
+        let d = `M ${ox} ${oy}`;
+        for (let i = 1; i <= 140; i++) {
+          const t = (i / 140) * tMax;
+          const y = yInf * (1 - Math.exp(-t / tau));
+          d += ` L ${(ox + (t / tMax) * w).toFixed(1)} ${(oy - (y / yMax) * h).toFixed(1)}`;
+        }
+        html += `<path d="${d}" fill="none" stroke="#16325b" stroke-width="2.6"/>`;
+
+        // Markers at tau and 3*tau
+        [[tau, 'τ (63%)', '#b4232c'], [3 * tau, 'T₉₅=3τ (95%)', '#146c43']].forEach(([tm, lbl, col]) => {
+          if (tm <= tMax) {
+            const xm = ox + (tm / tMax) * w;
+            const ym = oy - (yInf * (1 - Math.exp(-tm / tau)) / yMax) * h;
+            html += `<line x1="${xm.toFixed(1)}" y1="${oy}" x2="${xm.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="${col}" stroke-dasharray="3,2"/>
+                     <circle cx="${xm.toFixed(1)}" cy="${ym.toFixed(1)}" r="3.6" fill="${col}"/>
+                     <text x="${Math.min(ox + w - 40, xm + 5).toFixed(1)}" y="${(ym + 15).toFixed(1)}" font-size="10" font-weight="700" fill="${col}">${lbl}</text>`;
+          }
+        });
+
+        document.getElementById('ord1Metrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">Valeur finale Ku₀</span><span class="mval">${yInf.toFixed(2)}</span></div>
+          <div class="metric-tile"><span class="mlbl">Pente à l'origine Ku₀/τ</span><span class="mval">${(yInf / tau).toFixed(2)} /s</span></div>
+          <div class="metric-tile"><span class="mlbl">y(τ) = 63 %</span><span class="mval">${(0.632 * yInf).toFixed(2)}</span></div>
+          <div class="metric-tile"><span class="mlbl">Temps de réponse T₉₅ = 3τ</span><span class="mval">${(3 * tau).toFixed(2)} s</span></div>
+        `;
+      } else if (ord1Mode === 'ramp') {
+        const wR = 445;
+        const Ka = K * amp;
+        const yMax = Ka * tMax * 1.08;
+        const epsT = Ka * tau;
+        // Ideal ramp Kat
+        html += `<line x1="${ox}" y1="${oy}" x2="${ox + wR}" y2="${(oy - (Ka * tMax / yMax) * h).toFixed(1)}" stroke="#526173" stroke-width="1.4" stroke-dasharray="6,3"/>
+                 <text x="${ox + wR - 14}" y="${(oy - (Ka * tMax / yMax) * h - 6).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#526173">Kat</text>`;
+        // Limit asymptote y_l = Ka(t - tau)
+        const xTau = ox + (tau / tMax) * wR;
+        const yEndLim = oy - (Ka * (tMax - tau) / yMax) * h;
+        if (tau < tMax) {
+          html += `<line x1="${xTau.toFixed(1)}" y1="${oy}" x2="${ox + wR}" y2="${yEndLim.toFixed(1)}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3"/>
+                   <text x="${(xTau + 6).toFixed(1)}" y="${oy - 6}" font-size="10" font-weight="700" fill="#d97706">τ</text>`;
+        }
+        // Actual curve y(t) = Ka(t - tau + tau*exp(-t/tau))
+        let d = `M ${ox} ${oy}`;
+        for (let i = 1; i <= 140; i++) {
+          const t = (i / 140) * tMax;
+          const y = Ka * (t - tau + tau * Math.exp(-t / tau));
+          d += ` L ${(ox + (t / tMax) * wR).toFixed(1)} ${(oy - (y / yMax) * h).toFixed(1)}`;
+        }
+        html += `<path d="${d}" fill="none" stroke="#16325b" stroke-width="2.6"/>`;
+        // Lag error arrow at t = tMax (label placed cleanly in right margin)
+        const yEndRef = oy - (Ka * tMax / yMax) * h;
+        html += `<line x1="${ox + wR}" y1="${yEndRef.toFixed(1)}" x2="${ox + wR}" y2="${yEndLim.toFixed(1)}" stroke="#b4232c" stroke-width="2.4"/>
+                 <text x="${ox + wR + 8}" y="${((yEndRef + yEndLim) / 2 + 4).toFixed(1)}" text-anchor="start" font-size="10.5" font-weight="700" fill="#b4232c">ε_T = ${epsT.toFixed(2)}</text>`;
+
+        document.getElementById('ord1Metrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">Pente de la rampe Ka</span><span class="mval">${Ka.toFixed(2)}</span></div>
+          <div class="metric-tile"><span class="mlbl">Retard asymptotique</span><span class="mval">τ = ${tau.toFixed(1)} s</span></div>
+          <div class="metric-tile"><span class="mlbl">Erreur de traînage ε_T = Kaτ</span><span class="mval">${epsT.toFixed(2)}</span></div>
+        `;
+      } else {
+        // Initial conditions only: y(t) = y0 * exp(-t/tau)
+        const y0 = amp;
+        const yMax = Math.max(2.2, y0 * 1.15);
+        let d = `M ${ox} ${(oy - (y0 / yMax) * h).toFixed(1)}`;
+        for (let i = 1; i <= 140; i++) {
+          const t = (i / 140) * tMax;
+          const y = y0 * Math.exp(-t / tau);
+          d += ` L ${(ox + (t / tMax) * w).toFixed(1)} ${(oy - (y / yMax) * h).toFixed(1)}`;
+        }
+        html += `<path d="${d}" fill="none" stroke="#16325b" stroke-width="2.6"/>
+                 <text x="${ox - 6}" y="${(oy - (y0 / yMax) * h + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#16325b">y₀=${y0.toFixed(1)}</text>`;
+        const xTau = ox + (tau / tMax) * w;
+        const yTau = oy - (y0 * Math.exp(-1) / yMax) * h;
+        html += `<circle cx="${xTau.toFixed(1)}" cy="${yTau.toFixed(1)}" r="3.6" fill="#b4232c"/>
+                 <text x="${(xTau + 6).toFixed(1)}" y="${(yTau - 4).toFixed(1)}" font-size="10" font-weight="700" fill="#b4232c">y(τ) = 0,37 y₀</text>`;
+        document.getElementById('ord1Metrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">Réponse libre (u = 0)</span><span class="mval">y₀·e^(−t/τ)</span></div>
+          <div class="metric-tile"><span class="mlbl">y(τ) = 37 % de y₀</span><span class="mval">${(0.368 * y0).toFixed(2)}</span></div>
+          <div class="metric-tile"><span class="mlbl">y(3τ) = 5 % de y₀</span><span class="mval">${(0.05 * y0).toFixed(2)}</span></div>
+        `;
+      }
+      svg.innerHTML = html;
+    }
+
+    ['o1Tau', 'o1K', 'o1Amp'].forEach(id => document.getElementById(id).addEventListener('input', drawOrd1));
+    drawOrd1();
+
+    /* =========================================================================
+       4. V-3 : LABORATOIRE INTERACTIF 2E ORDRE
+       ========================================================================= */
+    let ord2Mode = 'step';
+    window.setOrd2Mode = function(mode, btn) {
+      ord2Mode = mode;
+      document.querySelectorAll('#ord2ModeTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      drawOrd2();
+    };
+    window.presetXi = function(val) {
+      document.getElementById('o2Xi').value = val;
+      drawOrd2();
+    };
+
+    function evalOrd2Step(t, xi, wn, K) {
+      const tn = 1 / wn;
+      if (xi < 0.999) {
+        const s = Math.sqrt(1 - xi * xi);
+        const wp = wn * s;
+        const phi = Math.atan2(s, xi);
+        return K * (1 - (1 / s) * Math.exp(-xi * wn * t) * Math.sin(wp * t + phi));
+      } else if (xi <= 1.001) {
+        return K * (1 - (1 + t / tn) * Math.exp(-t / tn));
+      } else {
+        const sq = Math.sqrt(xi * xi - 1);
+        const t1 = tn * (xi + sq);
+        const t2 = tn * (xi - sq);
+        return K * (1 - (t1 * Math.exp(-t / t1) - t2 * Math.exp(-t / t2)) / (t1 - t2));
+      }
+    }
+
+    function evalOrd2IC(t, xi, wn, y0) {
+      // y0 = 1, ydot0 = 0
+      const tn = 1 / wn;
+      if (xi < 0.999) {
+        const s = Math.sqrt(1 - xi * xi);
+        const wp = wn * s;
+        return y0 * Math.exp(-xi * wn * t) * (Math.cos(wp * t) + (xi / s) * Math.sin(wp * t));
+      } else if (xi <= 1.001) {
+        return y0 * (1 + t / tn) * Math.exp(-t / tn);
+      } else {
+        const sq = Math.sqrt(xi * xi - 1);
+        const t1 = tn * (xi + sq);
+        const t2 = tn * (xi - sq);
+        return y0 * (t1 * Math.exp(-t / t1) - t2 * Math.exp(-t / t2)) / (t1 - t2);
+      }
+    }
+
+    function drawOrd2() {
+      const xi = parseFloat(document.getElementById('o2Xi').value);
+      const wn = parseFloat(document.getElementById('o2Wn').value);
+      const K = parseFloat(document.getElementById('o2K').value);
+      const tn = 1 / wn;
+      document.getElementById('o2XiVal').textContent = xi.toFixed(2);
+      document.getElementById('o2WnVal').textContent = wn.toFixed(1) + ' rad/s';
+      document.getElementById('o2KVal').textContent = K.toFixed(1);
+
+      const svg = document.getElementById('ord2Svg');
+      const ox = 54, oy = 205, w = 510, h = 175;
+      const tMax = 10.0;
+      let html = `
+        <line x1="${ox}" y1="${oy}" x2="${ox + w + 15}" y2="${oy}" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrDark)"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy - h - 16}" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrDark)"/>
+        <text x="${ox + w + 26}" y="${oy + 16}" text-anchor="end" font-size="11" font-style="italic" fill="currentColor">t (s)</text>
+        <text x="${ox - 34}" y="${oy - h - 10}" font-size="11" font-style="italic" fill="currentColor">y(t)</text>
+      `;
+
+      for (let t = 0; t <= 10; t += 2) {
+        const x = ox + (t / tMax) * w;
+        html += `<line x1="${x}" y1="${oy - 3}" x2="${x}" y2="${oy + 3}" stroke="#64748b"/>
+                 <text x="${x}" y="${oy + 16}" text-anchor="middle" font-size="10" fill="#64748b">${t}</text>`;
+      }
+
+      let regime = xi < 0.999 ? 'Oscillant (ξ < 1)' : (xi <= 1.001 ? 'Critique (ξ = 1)' : 'Apériodique (ξ > 1)');
+      let polesText = '';
+      if (xi < 0.999) {
+        const wp = wn * Math.sqrt(1 - xi * xi);
+        polesText = `−${(xi * wn).toFixed(2)} ± j${wp.toFixed(2)}`;
+      } else if (xi <= 1.001) {
+        polesText = `p₁ = p₂ = −${wn.toFixed(2)}`;
+      } else {
+        const sq = Math.sqrt(xi * xi - 1);
+        polesText = `τ₁=${(tn * (xi + sq)).toFixed(2)}s, τ₂=${(tn * (xi - sq)).toFixed(2)}s`;
+      }
+
+      if (ord2Mode === 'step') {
+        const yMax = K * 1.85;
+        const yTarget = oy - (K / yMax) * h;
+        const yHi = oy - (1.05 * K / yMax) * h;
+        const yLo = oy - (0.95 * K / yMax) * h;
+        // +-5% band
+        html += `<rect x="${ox}" y="${yHi.toFixed(1)}" width="${w}" height="${(yLo - yHi).toFixed(1)}" fill="#2563a6" opacity="0.14"/>
+                 <line x1="${ox}" y1="${yTarget.toFixed(1)}" x2="${ox + w}" y2="${yTarget.toFixed(1)}" stroke="#526173" stroke-width="1.2" stroke-dasharray="5,3"/>
+                 <text x="${ox - 6}" y="${(yTarget + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#526173">Ku₀=${K.toFixed(1)}</text>
+                 <text x="${ox + w + 2}" y="${(yTarget + 3).toFixed(1)}" font-size="9.5" fill="#526173">±5%</text>`;
+
+        let d = `M ${ox} ${oy}`;
+        for (let i = 1; i <= 220; i++) {
+          const t = (i / 220) * tMax;
+          const y = evalOrd2Step(t, xi, wn, K);
+          d += ` L ${(ox + (t / tMax) * w).toFixed(1)} ${(oy - (y / yMax) * h).toFixed(1)}`;
+        }
+        const strokeCol = xi < 0.5 ? '#b4232c' : (xi < 0.85 ? '#16325b' : (xi <= 1.01 ? '#146c43' : '#d97706'));
+        html += `<path d="${d}" fill="none" stroke="${strokeCol}" stroke-width="2.6"/>`;
+
+        let d1Pct = '0 %';
+        let tpStr = '—';
+        if (xi < 0.999) {
+          const s = Math.sqrt(1 - xi * xi);
+          const wp = wn * s;
+          const d1 = Math.exp(-Math.PI * xi / s);
+          d1Pct = (d1 * 100).toFixed(1) + ' %';
+          const t1 = Math.PI / wp;
+          tpStr = (2 * Math.PI / wp).toFixed(2) + ' s';
+          if (t1 <= tMax) {
+            const x1 = ox + (t1 / tMax) * w;
+            const y1 = oy - (K * (1 + d1) / yMax) * h;
+            html += `<line x1="${x1.toFixed(1)}" y1="${yTarget.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#b4232c" stroke-width="1.8"/>
+                     <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.4" fill="#b4232c"/>
+                     <text x="${(x1 + 5).toFixed(1)}" y="${(y1 - 3).toFixed(1)}" font-size="10" font-weight="700" fill="#b4232c">D₁ = ${d1Pct}</text>`;
+          }
+        }
+        document.getElementById('ord2Metrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">Régime</span><span class="mval">${regime}</span></div>
+          <div class="metric-tile"><span class="mlbl">Pôles / Constantes</span><span class="mval">${polesText}</span></div>
+          <div class="metric-tile"><span class="mlbl">1er Dépassement D₁</span><span class="mval">${d1Pct}</span></div>
+          <div class="metric-tile"><span class="mlbl">Période 2π/ω_p</span><span class="mval">${tpStr}</span></div>
+        `;
+      } else if (ord2Mode === 'ramp') {
+        const wR = 445;
+        const yMax = K * tMax * 1.08;
+        const epsT = 2 * xi * K * tn;
+        // Reference Kat (a=1)
+        const yEndRef = oy - (K * tMax / yMax) * h;
+        const yEndAsym = oy - (K * Math.max(0, tMax - 2 * xi * tn) / yMax) * h;
+        html += `<line x1="${ox}" y1="${oy}" x2="${ox + wR}" y2="${yEndRef.toFixed(1)}" stroke="#526173" stroke-dasharray="6,3" stroke-width="1.4"/>`;
+        const xShift = ox + (Math.min(tMax, 2 * xi * tn) / tMax) * wR;
+        if (2 * xi * tn < tMax) {
+          html += `<line x1="${xShift.toFixed(1)}" y1="${oy}" x2="${ox + wR}" y2="${yEndAsym.toFixed(1)}" stroke="#d97706" stroke-dasharray="4,3" stroke-width="1.4"/>`;
+        }
+        // Numerical integration of step response gives ramp response!
+        let d = `M ${ox} ${oy}`;
+        let acc = 0;
+        const steps = 240, dt = tMax / steps;
+        for (let i = 1; i <= steps; i++) {
+          const t = i * dt;
+          acc += evalOrd2Step(t - dt / 2, xi, wn, K) * dt;
+          d += ` L ${(ox + (t / tMax) * wR).toFixed(1)} ${(oy - (acc / yMax) * h).toFixed(1)}`;
+        }
+        html += `<path d="${d}" fill="none" stroke="#16325b" stroke-width="2.6"/>
+                 <line x1="${ox + wR}" y1="${yEndRef.toFixed(1)}" x2="${ox + wR}" y2="${yEndAsym.toFixed(1)}" stroke="#b4232c" stroke-width="2.4"/>
+                 <text x="${ox + wR + 8}" y="${((yEndRef + yEndAsym) / 2 + 4).toFixed(1)}" text-anchor="start" font-size="10.5" font-weight="700" fill="#b4232c">ε_T = ${epsT.toFixed(2)}</text>`;
+        document.getElementById('ord2Metrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">Régime</span><span class="mval">${regime}</span></div>
+          <div class="metric-tile"><span class="mlbl">Erreur de traînage ε_T = 2ξaKτ_n</span><span class="mval">${epsT.toFixed(2)}</span></div>
+          <div class="metric-tile"><span class="mlbl">Décalage temporel 2ξτ_n</span><span class="mval">${(2 * xi * tn).toFixed(2)} s</span></div>
+        `;
+      } else {
+        // IC mode: y0 = 1, ydot0 = 0, centered at y=0 (oyMid)
+        const oyMid = 135, ampH = 85;
+        html += `<line x1="${ox}" y1="${oyMid}" x2="${ox + w}" y2="${oyMid}" stroke="#64748b" stroke-dasharray="4,3"/>
+                 <text x="${ox - 6}" y="${oyMid + 4}" text-anchor="end" font-size="10" fill="#64748b">0</text>
+                 <text x="${ox - 6}" y="${oyMid - ampH + 4}" text-anchor="end" font-size="10" fill="#16325b">y₀=1</text>`;
+        let d = `M ${ox} ${oyMid - ampH}`;
+        for (let i = 1; i <= 220; i++) {
+          const t = (i / 220) * tMax;
+          const y = evalOrd2IC(t, xi, wn, 1.0);
+          d += ` L ${(ox + (t / tMax) * w).toFixed(1)} ${(oyMid - y * ampH).toFixed(1)}`;
+        }
+        html += `<path d="${d}" fill="none" stroke="#16325b" stroke-width="2.6"/>`;
+        document.getElementById('ord2Metrics').innerHTML = `
+          <div class="metric-tile"><span class="mlbl">Régime libre (u = 0)</span><span class="mval">${regime}</span></div>
+          <div class="metric-tile"><span class="mlbl">Pôles / Constantes</span><span class="mval">${polesText}</span></div>
+          <div class="metric-tile"><span class="mlbl">Conditions initiales</span><span class="mval">y₀ = 1, ẏ₀ = 0</span></div>
+        `;
+      }
+      svg.innerHTML = html;
+    }
+
+    ['o2Xi', 'o2Wn', 'o2K'].forEach(id => document.getElementById(id).addEventListener('input', drawOrd2));
+    drawOrd2();
+
+    /* =========================================================================
+       5. EX 1 & EX 2 : SIGNAL DECOMPOSITION WORKBENCH
+       ========================================================================= */
+    const signals = {
+      ex1_1: {
+        svg: `<svg viewBox="0 0 320 120" width="320" height="120">
+          <line x1="20" y1="95" x2="295" y2="95" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <line x1="80" y1="108" x2="80" y2="14" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <polyline points="28,95 80,95 80,38 275,38" fill="none" stroke="#16325b" stroke-width="2.6"/>
+          <text x="68" y="42" text-anchor="end" font-size="11.5" font-style="italic" fill="currentColor">a</text>
+          <text x="292" y="110" font-size="11" font-style="italic" fill="currentColor">t</text>
+        </svg>`,
+        formula: '<strong>Ex 1.1 — Échelon d\'amplitude <span class="m"><var>a</var></span> :</strong> <span class="m"><var>f</var><sub>1</sub>(<var>t</var>) = <var>a</var>·Γ(<var>t</var>) ⇒ <strong><var>F</var><sub>1</sub>(<var>p</var>) = <span class="frac"><span class="num"><var>a</var></span><span class="den"><var>p</var></span></span></strong></span>.'
+      },
+      ex1_2: {
+        svg: `<svg viewBox="0 0 320 120" width="320" height="120">
+          <line x1="20" y1="95" x2="295" y2="95" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <line x1="80" y1="108" x2="80" y2="14" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <polyline points="28,95 80,95 250,24" fill="none" stroke="#16325b" stroke-width="2.6"/>
+          <text x="195" y="64" font-size="11.5" font-style="italic" fill="#16325b">y = bt</text>
+        </svg>`,
+        formula: '<strong>Ex 1.2 — Rampe linéaire <span class="m"><var>f</var><sub>2</sub>(<var>t</var>) = <var>bt</var></span> :</strong> <span class="m"><strong><var>F</var><sub>2</sub>(<var>p</var>) = <span class="frac"><span class="num"><var>b</var></span><span class="den"><var>p</var>²</span></span></strong></span>.'
+      },
+      ex1_3: {
+        svg: `<svg viewBox="0 0 560 120" width="560" height="120">
+          <!-- Pulse -->
+          <g transform="translate(0,0)">
+            <line x1="10" y1="92" x2="155" y2="92" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="35" y1="104" x2="35" y2="18" stroke="currentColor" stroke-width="1.2"/>
+            <polyline points="14,92 35,92 35,40 100,40 100,92 145,92" fill="none" stroke="#16325b" stroke-width="2.4"/>
+            <text x="27" y="44" text-anchor="end" font-size="10.5" fill="currentColor">½</text>
+            <text x="100" y="106" text-anchor="middle" font-size="10.5" fill="currentColor">ε</text>
+          </g>
+          <text x="172" y="64" font-size="18" font-weight="700" fill="#16325b">≡</text>
+          <!-- Step 1 -->
+          <g transform="translate(195,0)">
+            <line x1="10" y1="92" x2="155" y2="92" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="35" y1="104" x2="35" y2="18" stroke="currentColor" stroke-width="1.2"/>
+            <polyline points="14,92 35,92 35,40 145,40" fill="none" stroke="#146c43" stroke-width="2.4"/>
+            <text x="27" y="44" text-anchor="end" font-size="10.5" fill="#146c43">½</text>
+          </g>
+          <text x="368" y="64" font-size="18" font-weight="700" fill="#b4232c">⊖</text>
+          <!-- Step 2 delayed -->
+          <g transform="translate(390,0)">
+            <line x1="10" y1="92" x2="155" y2="92" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="35" y1="104" x2="35" y2="18" stroke="currentColor" stroke-width="1.2"/>
+            <polyline points="14,92 100,92 100,40 145,40" fill="none" stroke="#b4232c" stroke-width="2.4"/>
+            <text x="100" y="106" text-anchor="middle" font-size="10.5" fill="#b4232c">ε</text>
+          </g>
+        </svg>`,
+        formula: '<strong>Ex 1.3 — Différence de 2 échelons :</strong> <span class="m"><var>F</var><sub>3</sub>(<var>p</var>) = <span class="frac"><span class="num">1/2</span><span class="den"><var>p</var></span></span> − <span class="frac"><span class="num">1/2</span><span class="den"><var>p</var></span></span><var>e</var><sup>−<var>εp</var></sup> = <strong><span class="frac"><span class="num">1</span><span class="den">2<var>p</var></span></span>(1 − <var>e</var><sup>−<var>εp</var></sup>)</strong></span>.'
+      },
+      ex1_4: {
+        svg: `<svg viewBox="0 0 360 120" width="360" height="120">
+          <line x1="16" y1="92" x2="335" y2="92" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <line x1="48" y1="106" x2="48" y2="16" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <polyline points="20,92 125,92 125,36 245,36 245,92 315,92" fill="none" stroke="#16325b" stroke-width="2.6"/>
+          <line x1="48" y1="36" x2="125" y2="36" stroke="#64748b" stroke-dasharray="3,2"/>
+          <text x="40" y="40" text-anchor="end" font-size="11.5" font-style="italic" fill="currentColor">a</text>
+          <text x="125" y="108" text-anchor="middle" font-size="11" fill="currentColor">t₀</text>
+          <text x="245" y="108" text-anchor="middle" font-size="11" fill="currentColor">t₁</text>
+        </svg>`,
+        formula: '<strong>Ex 1.4 — Différence de 2 échelons retardés (<span class="m"><var>t</var><sub>0</sub></span> et <span class="m"><var>t</var><sub>1</sub></span>) :</strong> <span class="m"><strong><var>F</var><sub>4</sub>(<var>p</var>) = <span class="frac"><span class="num"><var>a</var></span><span class="den"><var>p</var></span></span>(<var>e</var><sup>−<var>t</var><sub>0</sub><var>p</var></sup> − <var>e</var><sup>−<var>t</var><sub>1</sub><var>p</var></sup>)</strong></span>.'
+      },
+      ex2_1: {
+        svg: `<svg viewBox="0 0 320 120" width="320" height="120">
+          <line x1="16" y1="92" x2="295" y2="92" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <line x1="50" y1="106" x2="50" y2="16" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <polyline points="20,92 135,92 135,38 280,38" fill="none" stroke="#16325b" stroke-width="2.6"/>
+          <line x1="50" y1="38" x2="135" y2="38" stroke="#64748b" stroke-dasharray="3,2"/>
+          <text x="42" y="42" text-anchor="end" font-size="11" fill="currentColor">1</text>
+          <text x="135" y="108" text-anchor="middle" font-size="11" fill="currentColor">t₀</text>
+        </svg>`,
+        formula: '<strong>Ex 2.1 — Échelon unitaire retardé de <span class="m"><var>t</var><sub>0</sub></span> :</strong> <span class="m"><strong><var>F</var><sub>1</sub>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den"><var>p</var></span></span> <var>e</var><sup>−<var>t</var><sub>0</sub><var>p</var></sup></strong></span>.'
+      },
+      ex2_2: {
+        svg: `<svg viewBox="0 0 340 130" width="340" height="130">
+          <line x1="16" y1="36" x2="315" y2="36" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <line x1="55" y1="122" x2="55" y2="12" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+          <polyline points="20,36 135,36 285,112" fill="none" stroke="#16325b" stroke-width="2.6"/>
+          <line x1="215" y1="36" x2="215" y2="76.5" stroke="#64748b" stroke-dasharray="3,2"/>
+          <line x1="55" y1="76.5" x2="215" y2="76.5" stroke="#64748b" stroke-dasharray="3,2"/>
+          <circle cx="215" cy="76.5" r="3.2" fill="#b4232c"/>
+          <text x="135" y="28" text-anchor="middle" font-size="11" fill="currentColor">τ</text>
+          <text x="215" y="28" text-anchor="middle" font-size="11" fill="currentColor">2τ</text>
+          <text x="48" y="80" text-anchor="end" font-size="11" fill="#b4232c">−2</text>
+        </svg>`,
+        formula: '<strong>Ex 2.2 — Rampe négative retardée :</strong> <span class="m"><var>f</var><sub>2</sub>(<var>t</var>) = −<span class="frac"><span class="num">2</span><span class="den"><var>τ</var></span></span> <var>r</var>(<var>t</var>−<var>τ</var>) ⇒ <strong><var>F</var><sub>2</sub>(<var>p</var>) = −<span class="frac"><span class="num">2</span><span class="den"><var>τp</var>²</span></span> <var>e</var><sup>−<var>τp</var></sup></strong></span>.'
+      },
+      ex2_3: {
+        svg: `<svg viewBox="0 0 580 130" width="580" height="130">
+          <!-- Triangle -->
+          <g transform="translate(0,0)">
+            <line x1="10" y1="100" x2="155" y2="100" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="30" y1="112" x2="30" y2="18" stroke="currentColor" stroke-width="1.2"/>
+            <polyline points="12,100 30,100 80,34 130,100 150,100" fill="none" stroke="#16325b" stroke-width="2.6"/>
+            <text x="22" y="38" text-anchor="end" font-size="10.5" fill="currentColor">A</text>
+            <text x="80" y="114" text-anchor="middle" font-size="10" fill="currentColor">τ</text>
+            <text x="130" y="114" text-anchor="middle" font-size="10" fill="currentColor">2τ</text>
+          </g>
+          <text x="168" y="66" font-size="16" font-weight="700" fill="#16325b">=</text>
+          <!-- Ramp 1 -->
+          <g transform="translate(185,0)">
+            <line x1="10" y1="100" x2="115" y2="100" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="25" y1="108" x2="25" y2="20" stroke="currentColor" stroke-width="1.1"/>
+            <polyline points="12,100 25,100 105,28" fill="none" stroke="#146c43" stroke-width="2.2"/>
+            <text x="64" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#146c43">+(A/τ) r(t)</text>
+          </g>
+          <text x="312" y="66" font-size="16" font-weight="700" fill="#16325b">+</text>
+          <!-- Ramp 2 -->
+          <g transform="translate(325,0)">
+            <line x1="10" y1="45" x2="115" y2="45" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="25" y1="110" x2="25" y2="20" stroke="currentColor" stroke-width="1.1"/>
+            <polyline points="12,45 55,45 92,108" fill="none" stroke="#b4232c" stroke-width="2.2"/>
+            <text x="55" y="39" text-anchor="middle" font-size="9.5" fill="currentColor">τ</text>
+            <text x="64" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#b4232c">−(2A/τ) r(t−τ)</text>
+          </g>
+          <text x="452" y="66" font-size="16" font-weight="700" fill="#16325b">+</text>
+          <!-- Ramp 3 -->
+          <g transform="translate(465,0)">
+            <line x1="10" y1="100" x2="112" y2="100" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="20" y1="108" x2="20" y2="20" stroke="currentColor" stroke-width="1.1"/>
+            <polyline points="12,100 72,100 108,68" fill="none" stroke="#2563a6" stroke-width="2.2"/>
+            <text x="72" y="114" text-anchor="middle" font-size="9.5" fill="currentColor">2τ</text>
+            <text x="62" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#2563a6">+(A/τ) r(t−2τ)</text>
+          </g>
+        </svg>`,
+        formula: '<strong>Ex 2.3 — Somme de 3 rampes :</strong> <span class="m-wrap"><var>f</var><sub>3</sub>(<var>t</var>) = <span class="frac"><span class="num"><var>A</var></span><span class="den"><var>τ</var></span></span><var>r</var>(<var>t</var>) − <span class="frac"><span class="num">2<var>A</var></span><span class="den"><var>τ</var></span></span><var>r</var>(<var>t</var>−<var>τ</var>) + <span class="frac"><span class="num"><var>A</var></span><span class="den"><var>τ</var></span></span><var>r</var>(<var>t</var>−2<var>τ</var>) ⇒ <strong><var>F</var><sub>3</sub>(<var>p</var>) = <span class="frac"><span class="num"><var>A</var></span><span class="den"><var>τp</var>²</span></span>(1 − 2<var>e</var><sup>−<var>τp</var></sup> + <var>e</var><sup>−2<var>τp</var></sup>)</strong></span>.'
+      }
+    };
+
+    window.selectSignal = function(id, btn) {
+      if (btn) {
+        document.querySelectorAll('#sigTabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('sigSvgBox').innerHTML = signals[id].svg;
+      document.getElementById('sigFormulaBox').innerHTML = signals[id].formula;
+    };
+    selectSignal('ex1_1');
+
+    /* =========================================================================
+       6. EX 3 : INVERSE LAPLACE DRILL (a to i)
+       ========================================================================= */
+    const ex3Items = [
+      { q: 'a)', fp: '<span class="frac"><span class="num"><var>p</var></span><span class="den"><var>p</var>² + <var>ω</var><sub>0</sub>²</span></span>', sol: '<strong><span class="m"><var>f</var><sub>1</sub>(<var>t</var>) = cos(<var>ω</var><sub>0</sub><var>t</var>)</span></strong>' },
+      { q: 'b)', fp: '<span class="frac"><span class="num"><var>ω</var><sub>0</sub></span><span class="den"><var>p</var>² + <var>ω</var><sub>0</sub>²</span></span>', sol: '<strong><span class="m"><var>f</var><sub>2</sub>(<var>t</var>) = sin(<var>ω</var><sub>0</sub><var>t</var>)</span></strong>' },
+      { q: 'c)', fp: '<span class="frac"><span class="num"><var>p</var> + <var>a</var></span><span class="den">(<var>p</var>+<var>a</var>)² + <var>ω</var><sub>0</sub>²</span></span>', sol: '<strong><span class="m"><var>f</var><sub>3</sub>(<var>t</var>) = <var>e</var><sup>−<var>at</var></sup> cos(<var>ω</var><sub>0</sub><var>t</var>)</span></strong>' },
+      { q: 'd)', fp: '<span class="frac"><span class="num">3</span><span class="den"><var>p</var>(<var>p</var>+1)(<var>p</var>+2)</span></span>', sol: '<span class="m-wrap"><var>F</var><sub>4</sub> = <span class="frac"><span class="num">3/2</span><span class="den"><var>p</var>(<var>p</var>+1)(½<var>p</var>+1)</span></span> ⇒ <strong><var>f</var><sub>4</sub>(<var>t</var>) = <span class="frac"><span class="num">3</span><span class="den">2</span></span> − 3<var>e</var><sup>−<var>t</var></sup> + <span class="frac"><span class="num">3</span><span class="den">2</span></span><var>e</var><sup>−2<var>t</var></sup></strong></span> <span class="muted">(noté −3/2·e<sup>−2t</sup> dans l\'encadré manuscrit)</span>' },
+      { q: 'e)', fp: '<span class="frac"><span class="num">5</span><span class="den"><var>p</var>² + 3<var>p</var> + 2</span></span>', sol: '<span class="m-wrap"><var>p</var>²+3<var>p</var>+2 = (<var>p</var>+1)(<var>p</var>+2) ⇒ <strong><var>f</var><sub>5</sub>(<var>t</var>) = 5(<var>e</var><sup>−<var>t</var></sup> − <var>e</var><sup>−2<var>t</var></sup>)</strong></span>' },
+      { q: 'f)', fp: '<span class="frac"><span class="num">2<var>p</var> + 3</span><span class="den"><var>p</var> + 2<var>p</var>² + <var>p</var>³</span></span>', sol: '<span class="m-wrap"><var>F</var><sub>6</sub> = <span class="frac"><span class="num">1</span><span class="den"><var>p</var>(1+<var>p</var>)²</span></span> + <span class="frac"><span class="num">2</span><span class="den"><var>p</var>(1+<var>p</var>)</span></span> ⇒ <strong><var>f</var><sub>6</sub>(<var>t</var>) = 3 − 3<var>e</var><sup>−<var>t</var></sup> − <var>t</var>·<var>e</var><sup>−<var>t</var></sup></strong></span>' },
+      { q: 'g)', fp: '<span class="frac"><span class="num">7</span><span class="den"><var>p</var> + 4<var>p</var>² + 4<var>p</var>³</span></span>', sol: '<span class="m-wrap"><var>F</var><sub>7</sub> = <span class="frac"><span class="num">7</span><span class="den"><var>p</var>(1+2<var>p</var>)²</span></span> ⇒ <strong><var>f</var><sub>7</sub>(<var>t</var>) = 7[1 − (1 + <span class="frac"><span class="num"><var>t</var></span><span class="den">2</span></span>)<var>e</var><sup>−<var>t</var>/2</sup>]</strong></span>' },
+      { q: 'h)', fp: '<span class="frac"><span class="num">2<var>p</var> + 1</span><span class="den"><var>p</var>² + 2<var>p</var> + 10</span></span>', sol: '<span class="m-wrap"><span class="frac"><span class="num">2(<var>p</var>+1)</span><span class="den">(<var>p</var>+1)²+3²</span></span> − <span class="frac"><span class="num">1</span><span class="den">3</span></span><span class="frac"><span class="num">3</span><span class="den">(<var>p</var>+1)²+3²</span></span> ⇒ <strong><var>f</var><sub>8</sub>(<var>t</var>) = (2 cos 3<var>t</var> − <span class="frac"><span class="num">1</span><span class="den">3</span></span> sin 3<var>t</var>)<var>e</var><sup>−<var>t</var></sup></strong></span>' },
+      { q: 'i)', fp: '<span class="frac"><span class="num"><var>e</var><sup>−4<var>p</var></sup></span><span class="den"><var>p</var>(1 + 2<var>p</var>)</span></span>', sol: '<span class="m-wrap">Décalage de 4 sur 1 − <var>e</var><sup>−<var>t</var>/2</sup> ⇒ <strong><var>f</var><sub>9</sub>(<var>t</var>) = (1 − <var>e</var><sup>−(<var>t</var>−4)/2</sup>)·Γ(<var>t</var>−4)</strong></span>' }
+    ];
+
+    (function renderEx3() {
+      const tb = document.getElementById('ex3Body');
+      ex3Items.forEach((it, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><strong>${it.q}</strong></td>
+          <td class="m">${it.fp}</td>
+          <td>
+            <button type="button" class="btn" onclick="toggleEx3Row(${idx}, this)">Voir la solution</button>
+            <div class="reveal-sol" id="ex3sol-${idx}">${it.sol}</div>
+          </td>`;
+        tb.appendChild(tr);
+      });
+    })();
+
+    window.toggleEx3Row = function(idx, btn) {
+      const box = document.getElementById('ex3sol-' + idx);
+      const open = box.classList.toggle('open');
+      btn.textContent = open ? 'Masquer' : 'Voir la solution';
+    };
+    window.toggleAllEx3 = function(show) {
+      ex3Items.forEach((_, idx) => {
+        const box = document.getElementById('ex3sol-' + idx);
+        box.classList.toggle('open', show);
+        box.previousElementSibling.textContent = show ? 'Masquer' : 'Voir la solution';
+      });
+    };
+
+    /* =========================================================================
+       7. EX 4 : ODE STEP-BY-STEP REVEALER
+       ========================================================================= */
+    const ex4Data = {
+      1: [
+        '<strong>Données :</strong> <span class="m"><var>ÿ</var> − <var>ẏ</var> − 2<var>y</var> = 0</span> avec <span class="m"><var>y</var>(0<sup>+</sup>) = ½</span>, <span class="m"><var>ẏ</var>(0<sup>+</sup>) = −½</span>.',
+        '<strong>Étape 1 (Laplace) :</strong> <span class="m-wrap"><var>p</var>[<var>pY</var> − <var>y</var>(0<sup>+</sup>)] − <var>ẏ</var>(0<sup>+</sup>) − <var>pY</var> + <var>y</var>(0<sup>+</sup>) − 2<var>Y</var> = 0 ⇒ <var>Y</var>(<var>p</var>² − <var>p</var> − 2) = ½<var>p</var></span>.',
+        '<strong>Étape 2 (Factorisation) :</strong> <span class="m-wrap"><var>Y</var>(<var>p</var>) = <span class="frac"><span class="num"><var>p</var></span><span class="den">2(<var>p</var>+1)(<var>p</var>−2)</span></span> = <span class="frac"><span class="num">1</span><span class="den">2(<var>p</var>−2)</span></span> − <span class="frac"><span class="num">1</span><span class="den">2(<var>p</var>+1)(<var>p</var>−2)</span></span></span>.',
+        '<strong>Étape 3 (Transformée inverse) :</strong> <span class="m"><strong><var>y</var>(<var>t</var>) = <span class="frac"><span class="num">1</span><span class="den">3</span></span> <var>e</var><sup>2<var>t</var></sup> + <span class="frac"><span class="num">1</span><span class="den">6</span></span> <var>e</var><sup>−<var>t</var></sup></strong></span>.'
+      ],
+      2: [
+        '<strong>Données :</strong> <span class="m"><var>m</var><var>ẍ</var> + <var>kx</var> = <var>F</var><sub>0</sub> cos(<var>ω</var><sub>0</sub><var>t</var>)</span> avec <span class="m"><var>x</var>(0<sup>+</sup>) = <var>ẋ</var>(0<sup>+</sup>) = 0</span>.',
+        '<strong>Étape 1 (Laplace) :</strong> <span class="m-wrap"><var>X</var>(<var>p</var>) = <span class="frac"><span class="num"><var>F</var><sub>0</sub>/<var>m</var></span><span class="den"><var>p</var>² + <var>k</var>/<var>m</var></span></span> · <span class="frac"><span class="num"><var>p</var></span><span class="den"><var>p</var>² + <var>ω</var><sub>0</sub>²</span></span></span>.',
+        '<strong>Étape 2 (Éléments simples) :</strong> <span class="m-wrap"><var>A</var> = −<var>B</var> = <span class="frac"><span class="num">1</span><span class="den"><var>k</var>/<var>m</var> − <var>ω</var><sub>0</sub>²</span></span> ⇒ <var>X</var>(<var>p</var>) = <span class="frac"><span class="num"><var>F</var><sub>0</sub>/<var>m</var></span><span class="den"><var>k</var>/<var>m</var> − <var>ω</var><sub>0</sub>²</span></span>[<span class="frac"><span class="num"><var>p</var></span><span class="den"><var>p</var>²+<var>ω</var><sub>0</sub>²</span></span> − <span class="frac"><span class="num"><var>p</var></span><span class="den"><var>p</var>²+<var>k</var>/<var>m</var></span></span>]</span>.',
+        '<strong>Étape 3 (Transformée inverse) :</strong> <span class="m-wrap"><strong><var>x</var>(<var>t</var>) = <span class="frac"><span class="num"><var>F</var><sub>0</sub>/<var>m</var></span><span class="den"><var>k</var>/<var>m</var> − <var>ω</var><sub>0</sub>²</span></span> [cos(<var>ω</var><sub>0</sub><var>t</var>) − cos(<span class="sqrt"><span class="rad">√</span><span class="radicand"><var>k</var>/<var>m</var></span></span>·<var>t</var>)]</strong></span>.'
+      ]
+    };
+
+    let curEx4 = 1, ex4Step = 1;
+    function renderEx4() {
+      const box = document.getElementById('ex4StepsBox');
+      box.innerHTML = ex4Data[curEx4].map((txt, i) =>
+        `<div class="step-item ${i < ex4Step ? 'visible' : ''}">${txt}</div>`
+      ).join('');
+    }
+    window.selectEx4 = function(n, btn) {
+      curEx4 = n; ex4Step = 1;
+      document.querySelectorAll('#ex4Tabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderEx4();
+    };
+    window.nextEx4Step = function() { if (ex4Step < 4) ex4Step++; renderEx4(); };
+    window.showAllEx4 = function() { ex4Step = 4; renderEx4(); };
+    window.resetEx4 = function() { ex4Step = 1; renderEx4(); };
+    renderEx4();
+
+    /* =========================================================================
+       8. EX 5 : IVT & FVT + NON-DAMPED OSCILLATOR TRAP
+       ========================================================================= */
+    window.selectEx5 = function(n, btn) {
+      if (btn) {
+        document.querySelectorAll('#ex5Tabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const svg = document.getElementById('ex5Svg');
+      const det = document.getElementById('ex5Detail');
+      let h = `<line x1="34" y1="98" x2="345" y2="98" stroke="currentColor" stroke-width="1.2"/>
+               <line x1="34" y1="108" x2="34" y2="12" stroke="currentColor" stroke-width="1.2"/>`;
+      if (n === 1) {
+        let d = 'M 34 38';
+        for (let i = 1; i <= 100; i++) {
+          const t = i / 25;
+          d += ` L ${(34 + i * 3.0).toFixed(1)} ${(98 - 60 * Math.exp(-2 * t)).toFixed(1)}`;
+        }
+        h += `<path d="${d}" fill="none" stroke="#146c43" stroke-width="2.4"/>
+              <text x="28" y="42" text-anchor="end" font-size="10" fill="currentColor">½</text>
+              <text x="28" y="101" text-anchor="end" font-size="10" fill="currentColor">0</text>`;
+        det.innerHTML = `<span class="m-wrap"><var>pY</var>(<var>p</var>) = <span class="frac"><span class="num"><var>p</var></span><span class="den">2(<var>p</var>+4)</span></span></span><br>
+          • <strong>Valeur initiale :</strong> <span class="m">lim<sub><var>p</var>→∞</sub> <var>pY</var> = <strong>½</strong></span> ✓ &nbsp;|&nbsp;
+          • <strong>Valeur finale :</strong> <span class="m">lim<sub><var>p</var>→0</sub> <var>pY</var> = <strong>0</strong></span> ✓`;
+      } else if (n === 2) {
+        let d = 'M 34 80';
+        for (let i = 1; i <= 100; i++) {
+          const t = i / 25;
+          const y = 2 - 1.5 * Math.exp(-2 * t);
+          d += ` L ${(34 + i * 3.0).toFixed(1)} ${(98 - y * 36).toFixed(1)}`;
+        }
+        h += `<line x1="34" y1="26" x2="338" y2="26" stroke="#64748b" stroke-dasharray="4,3"/>
+              <path d="${d}" fill="none" stroke="#16325b" stroke-width="2.4"/>
+              <text x="28" y="83" text-anchor="end" font-size="10" fill="currentColor">½</text>
+              <text x="28" y="30" text-anchor="end" font-size="10" fill="#16325b">+2</text>`;
+        det.innerHTML = `<span class="m-wrap"><var>pY</var>(<var>p</var>) = <span class="frac"><span class="num">16 + <var>p</var></span><span class="den">2(<var>p</var>+4)</span></span></span><br>
+          • <strong>Valeur initiale :</strong> <span class="m">lim<sub><var>p</var>→∞</sub> <var>pY</var> = <strong>½</strong></span> ✓ &nbsp;|&nbsp;
+          • <strong>Valeur finale :</strong> <span class="m">lim<sub><var>p</var>→0</sub> <var>pY</var> = <strong>+2</strong></span> ✓`;
+      } else {
+        // Oscillating between +x0 and -x0 around y=56
+        h = `<line x1="34" y1="56" x2="345" y2="56" stroke="currentColor" stroke-width="1.2"/>
+             <line x1="34" y1="108" x2="34" y2="10" stroke="currentColor" stroke-width="1.2"/>
+             <line x1="34" y1="22" x2="338" y2="22" stroke="#b4232c" stroke-dasharray="3,3" opacity="0.6"/>
+             <line x1="34" y1="90" x2="338" y2="90" stroke="#b4232c" stroke-dasharray="3,3" opacity="0.6"/>
+             <text x="28" y="26" text-anchor="end" font-size="10" fill="#b4232c">+x₀</text>
+             <text x="28" y="94" text-anchor="end" font-size="10" fill="#b4232c">−x₀</text>`;
+        let d = 'M 34 22';
+        for (let i = 1; i <= 140; i++) {
+          const t = i / 8;
+          d += ` L ${(34 + i * 2.15).toFixed(1)} ${(56 - 34 * Math.cos(t)).toFixed(1)}`;
+        }
+        h += `<path d="${d}" fill="none" stroke="#b4232c" stroke-width="2.4"/>`;
+        det.innerHTML = `<span class="m-wrap"><var>pX</var>(<var>p</var>) = <var>x</var><sub>0</sub> <span class="frac"><span class="num"><var>p</var>²</span><span class="den"><var>p</var>² + <var>k</var>/<var>m</var></span></span></span><br>
+          • <strong>Valeur initiale :</strong> <span class="m">lim<sub><var>p</var>→∞</sub> <var>pX</var> = <var>x</var><sub>0</sub></span> ✓<br>
+          <span style="color:var(--red); font-weight:700;">⚠ PIÈGE — Valeur finale :</span> <span class="m">lim<sub><var>p</var>→0</sub> <var>pX</var> = 0</span> est <strong>INCORRECT</strong> car <span class="m"><var>x</var>(<var>t</var>) = <var>x</var><sub>0</sub> cos(√(<var>k</var>/<var>m</var>)·<var>t</var>)</span> oscille indéfiniment entre <span class="m">−<var>x</var><sub>0</sub></span> et <span class="m">+<var>x</var><sub>0</sub></span> : la limite n'existe pas !`;
+      }
+      svg.innerHTML = h;
+    };
+    selectEx5(1);
+
+    /* =========================================================================
+       9. EX 6 : RC CIRCUIT VIEWS & LIVE MILLMAN TRANSIENT PLOT
+       ========================================================================= */
+    const ex6Svgs = {
+      time: `<strong style="font-size:12.5px; color:var(--navy);">Schéma électrique (domaine temporel)</strong>
+      <svg viewBox="0 0 380 165" width="380" height="165">
+        <line x1="45" y1="142" x2="325" y2="142" stroke="currentColor" stroke-width="1.6"/>
+        <!-- C1 -->
+        <line x1="45" y1="142" x2="45" y2="92" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="29" y1="92" x2="61" y2="92" stroke="#16325b" stroke-width="2.6"/>
+        <line x1="29" y1="78" x2="61" y2="78" stroke="#16325b" stroke-width="2.6"/>
+        <text x="66" y="89" font-size="11" font-weight="700" fill="#16325b">C₁</text>
+        <line x1="45" y1="78" x2="45" y2="28" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="45" y1="28" x2="96" y2="28" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="20" y1="114" x2="20" y2="56" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="14" y="88" text-anchor="end" font-size="11" fill="#2563a6">E₁</text>
+        <!-- Switch -->
+        <circle cx="96" cy="28" r="2.6" fill="currentColor"/>
+        <line x1="96" y1="28" x2="132" y2="12" stroke="#b4232c" stroke-width="2"/>
+        <text x="116" y="12" font-size="9.5" font-weight="700" fill="#b4232c">t = 0</text>
+        <circle cx="140" cy="28" r="2.6" fill="currentColor"/>
+        <line x1="140" y1="28" x2="325" y2="28" stroke="currentColor" stroke-width="1.6"/>
+        <!-- R -->
+        <circle cx="195" cy="28" r="2.6" fill="#16325b"/>
+        <circle cx="195" cy="142" r="2.6" fill="#16325b"/>
+        <line x1="195" y1="28" x2="195" y2="62" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="183" y="62" width="24" height="46" rx="3" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+        <text x="213" y="89" font-size="11" font-weight="700" fill="#16325b">R</text>
+        <line x1="195" y1="108" x2="195" y2="142" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="176" y1="36" x2="176" y2="60" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+        <text x="170" y="52" text-anchor="end" font-size="11" font-style="italic" fill="#2563a6">i(t)</text>
+        <!-- C2 -->
+        <line x1="325" y1="28" x2="325" y2="78" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="309" y1="78" x2="341" y2="78" stroke="#16325b" stroke-width="2.6"/>
+        <line x1="309" y1="92" x2="341" y2="92" stroke="#16325b" stroke-width="2.6"/>
+        <text x="303" y="89" text-anchor="end" font-size="11" font-weight="700" fill="#16325b">C₂</text>
+        <line x1="325" y1="92" x2="325" y2="142" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="354" y1="136" x2="354" y2="34" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="360" y="89" font-size="11" font-style="italic" fill="#2563a6">v(t)</text>
+      </svg>`,
+      laplace: `<strong style="font-size:12.5px; color:var(--navy);">Schéma équivalent en Laplace (p) — Millman</strong>
+      <svg viewBox="0 0 380 165" width="380" height="165">
+        <line x1="58" y1="144" x2="325" y2="144" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="58" y1="24" x2="325" y2="24" stroke="currentColor" stroke-width="1.6"/>
+        <!-- Branch 1: Z1 + V1 = E1/p -->
+        <line x1="58" y1="144" x2="58" y2="112" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="44" y1="112" x2="72" y2="112" stroke="#16325b" stroke-width="2.4"/>
+        <line x1="44" y1="100" x2="72" y2="100" stroke="#16325b" stroke-width="2.4"/>
+        <text x="76" y="110" font-size="9.5" fill="#16325b">Z₁=1/(C₁p)</text>
+        <line x1="58" y1="100" x2="58" y2="74" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="58" cy="58" r="16" fill="#fff8e6" stroke="#d97706" stroke-width="1.6"/>
+        <text x="58" y="54" text-anchor="middle" font-size="10" fill="#7c3f00">+</text>
+        <text x="58" y="68" text-anchor="middle" font-size="10" fill="#7c3f00">−</text>
+        <text x="38" y="61" text-anchor="end" font-size="9.5" font-weight="700" fill="#d97706">E₁/p</text>
+        <line x1="58" y1="42" x2="58" y2="24" stroke="currentColor" stroke-width="1.6"/>
+        <!-- Branch 2: Z2 = R -->
+        <circle cx="196" cy="24" r="2.6" fill="#16325b"/>
+        <circle cx="196" cy="144" r="2.6" fill="#16325b"/>
+        <line x1="196" y1="24" x2="196" y2="62" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="184" y="62" width="24" height="46" rx="3" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+        <text x="214" y="88" font-size="10" font-weight="700" fill="#16325b">Z₂=R</text>
+        <line x1="196" y1="108" x2="196" y2="144" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="176" y1="34" x2="176" y2="58" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+        <text x="170" y="50" text-anchor="end" font-size="10.5" fill="#2563a6">I(p)</text>
+        <!-- Branch 3: Z3 = 1/(C2p) -->
+        <line x1="325" y1="24" x2="325" y2="78" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="311" y1="78" x2="339" y2="78" stroke="#16325b" stroke-width="2.4"/>
+        <line x1="311" y1="90" x2="339" y2="90" stroke="#16325b" stroke-width="2.4"/>
+        <text x="307" y="88" text-anchor="end" font-size="9.5" fill="#16325b">Z₃=1/(C₂p)</text>
+        <line x1="325" y1="90" x2="325" y2="144" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="352" y1="138" x2="352" y2="30" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="357" y="88" font-size="10.5" fill="#2563a6">V(p)</text>
+      </svg>`
+    };
+
+    window.selectEx6View = function(mode, btn) {
+      if (btn) {
+        document.querySelectorAll('#ex6ViewTabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('ex6CircuitPanel').innerHTML = ex6Svgs[mode];
+    };
+    selectEx6View('time');
+
+    function drawRcPlot() {
+      const E1 = parseFloat(document.getElementById('rcE1').value);
+      const R = parseFloat(document.getElementById('rcR').value); // kOhm
+      const C1 = parseFloat(document.getElementById('rcC1').value); // uF
+      const C2 = 4; // uF fixed reference
+      document.getElementById('rcE1Val').textContent = E1 + ' V';
+      document.getElementById('rcRVal').textContent = R.toFixed(1) + ' kΩ';
+      document.getElementById('rcC1Val').textContent = C1 + ' / ' + C2 + ' µF';
+
+      const i0 = (E1 / R) * (C1 / (C1 + C2)); // mA
+      const T = R * (C1 + C2); // ms
+      const tMax = 100; // ms
+      const iMax = Math.max(8, i0 * 1.15);
+
+      const ox = 42, oy = 130, w = 315, h = 105;
+      let d = `M ${ox} ${oy} L ${ox} ${(oy - (i0 / iMax) * h).toFixed(1)}`;
+      for (let k = 1; k <= 100; k++) {
+        const t = (k / 100) * tMax;
+        const val = i0 * Math.exp(-t / T);
+        d += ` L ${(ox + (t / tMax) * w).toFixed(1)} ${(oy - (val / iMax) * h).toFixed(1)}`;
+      const yInit = oy - (i0 / iMax) * h;
+      document.getElementById('rcPlotSvg').innerHTML = `
+        <line x1="${ox}" y1="${oy}" x2="${ox + w + 12}" y2="${oy}" stroke="currentColor" stroke-width="1.3"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy - h - 12}" stroke="currentColor" stroke-width="1.3"/>
+        <path d="${d}" fill="none" stroke="#16325b" stroke-width="2.5"/>
+        <circle cx="${ox}" cy="${yInit.toFixed(1)}" r="3.4" fill="#b4232c"/>
+        <text x="${ox + 8}" y="${Math.max(16, yInit - 6).toFixed(1)}" font-size="10" font-weight="700" fill="#b4232c">i(0⁺) = ${i0.toFixed(2)} mA</text>
+        <text x="${ox + w}" y="${oy + 15}" text-anchor="end" font-size="10" fill="#64748b">t (0 à 100 ms)</text>
+      `;
+      document.getElementById('rcMetrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">i(0⁻)</span><span class="mval">0 mA</span></div>
+        <div class="metric-tile"><span class="mlbl">i(0⁺)</span><span class="mval">${i0.toFixed(2)} mA</span></div>
+        <div class="metric-tile"><span class="mlbl">T = R(C₁+C₂)</span><span class="mval">${T.toFixed(1)} ms</span></div>
+      `;
+    }
+    ['rcE1', 'rcR', 'rcC1'].forEach(id => document.getElementById(id).addEventListener('input', drawRcPlot));
+    drawRcPlot();
+
+    /* =========================================================================
+       10. EX 7 : IMPULSE RESPONSE METHODS & PLOT
+       ========================================================================= */
+    const ex7Methods = {
+      1: '<strong>Méthode 1 (Éléments simples) :</strong> <span class="m-wrap"><var>Y</var>(<var>p</var>) = <span class="frac"><span class="num"><var>A</var></span><span class="den"><var>p</var>+1</span></span> + <span class="frac"><span class="num"><var>B</var></span><span class="den"><var>p</var>+5</span></span> ⇒ <var>A</var> + <var>B</var> = 0 et 5<var>A</var> + <var>B</var> = 1 ⇒ <var>A</var> = ¼, <var>B</var> = −¼ ⇒ <strong><var>y</var>(<var>t</var>) = ¼(<var>e</var><sup>−<var>t</var></sup> − <var>e</var><sup>−5<var>t</var></sup>)</strong></span>.',
+      2: '<strong>Méthode 2 (Formule directe <var>T</var><sub>1</sub>=1, <var>T</var><sub>2</sub>=⅕) :</strong> <span class="m-wrap"><var>Y</var>(<var>p</var>) = ⅕·<span class="frac"><span class="num">1</span><span class="den">(1+<var>p</var>)(1+⅕<var>p</var>)</span></span> ⇒ <var>y</var>(<var>t</var>) = ⅕·<span class="frac"><span class="num">1</span><span class="den">1−⅕</span></span>(<var>e</var><sup>−<var>t</var></sup> − <var>e</var><sup>−5<var>t</var></sup>) = <strong>¼(<var>e</var><sup>−<var>t</var></sup> − <var>e</var><sup>−5<var>t</var></sup>)</strong></span>.'
+    };
+    window.selectEx7 = function(m, btn) {
+      if (btn) {
+        document.querySelectorAll('#ex7Tabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('ex7MethodBox').innerHTML = ex7Methods[m];
+    };
+    selectEx7(1);
+
+    (function drawEx7Plot() {
+      const ox = 36, oy = 100, w = 300, h = 76;
+      let d = `M ${ox} ${oy}`;
+      for (let i = 1; i <= 100; i++) {
+        const t = (i / 100) * 5;
+        const y = 0.25 * (Math.exp(-t) - Math.exp(-5 * t));
+        d += ` L ${(ox + (t / 5) * w).toFixed(1)} ${(oy - (y / 0.16) * h).toFixed(1)}`;
+      }
+      document.getElementById('ex7Svg').innerHTML = `
+        <line x1="${ox}" y1="${oy}" x2="${ox + w + 12}" y2="${oy}" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox}" y2="14" stroke="currentColor" stroke-width="1.2"/>
+        <path d="${d}" fill="none" stroke="#146c43" stroke-width="2.5"/>
+        <text x="${ox + 95}" y="30" font-size="10.5" font-weight="700" fill="#146c43">y(t) = ¼(e⁻ᵗ − e⁻⁵ᵗ) → 0</text>
+      `;
+    })();
+
+    /* =========================================================================
+       11. EX 9 : DC MOTOR CAUSAL VS NON-CAUSAL
+       ========================================================================= */
+    const mccViews = {
+      causal: {
+        svg: `<svg viewBox="0 0 650 155" width="650" height="155">
+          <line x1="6" y1="54" x2="54" y2="54" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="24" y="46" font-size="11" fill="currentColor">V_a</text>
+          <circle cx="66" cy="54" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="76" y1="54" x2="112" y2="54" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="114" y="34" width="84" height="40" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.7"/>
+          <text x="156" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#146c43">1 / (R + Lp)</text>
+          <line x1="198" y1="54" x2="246" y2="54" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="222" y="46" text-anchor="middle" font-size="10.5" fill="currentColor">I_a</text>
+          <rect x="248" y="34" width="54" height="40" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="275" y="58" text-anchor="middle" font-size="11.5" fill="#16325b">kφ</text>
+          <line x1="302" y1="54" x2="346" y2="54" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="324" y="46" text-anchor="middle" font-size="10.5" fill="currentColor">C_m</text>
+          <circle cx="358" cy="54" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="358" y1="6" x2="358" y2="42" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arrRed)"/>
+          <text x="366" y="20" font-size="10.5" font-weight="700" fill="#b4232c">C_ch (−)</text>
+          <line x1="368" y1="54" x2="404" y2="54" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="406" y="34" width="84" height="40" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.7"/>
+          <text x="448" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#146c43">1 / (Jp + B)</text>
+          <line x1="490" y1="54" x2="546" y2="54" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="518" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Ω</text>
+          <rect x="548" y="34" width="46" height="40" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="571" y="58" text-anchor="middle" font-size="11.5" fill="#16325b">1/p</text>
+          <line x1="594" y1="54" x2="640" y2="54" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="626" y="46" font-size="11" font-weight="700" fill="currentColor">θ</text>
+          <!-- Feedback k phi -->
+          <circle cx="518" cy="54" r="3" fill="#16325b"/>
+          <polyline points="518,54 518,126 306,126" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="248" y="108" width="56" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="276" y="130" text-anchor="middle" font-size="11.5" fill="#16325b">kφ</text>
+          <polyline points="248,126 66,126 66,66" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="156" y="142" text-anchor="middle" font-size="10.5" fill="#526173">f.c.é.m. E_g</text>
+          <text x="74" y="78" font-size="12" fill="#b4232c">−</text>
+        </svg>`,
+        callout: `<div class="ok-box"><strong>✓ 1er cas — Valide et causal (« Si I_a sortie ») :</strong> tous les blocs sont physiquement réalisables (systèmes du 1er ordre <span class="m">1/(R+Lp)</span>, <span class="m">1/(Jp+B)</span> et intégrateur <span class="m">1/p</span>). La f.c.é.m. <span class="m"><var>E</var><sub>g</sub> = <var>kφ</var>Ω</span> forme une boucle de contre-réaction naturelle.</div>`
+      },
+      noncausal: {
+        svg: `<svg viewBox="0 0 600 155" width="600" height="155">
+          <line x1="6" y1="36" x2="54" y2="36" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arrRed)"/>
+          <text x="24" y="28" font-size="11" fill="currentColor">V_a</text>
+          <circle cx="66" cy="36" r="10" fill="#fff" stroke="#b4232c" stroke-width="1.7"/>
+          <line x1="76" y1="36" x2="148" y2="36" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arrRed)"/>
+          <text x="112" y="28" text-anchor="middle" font-size="10.5" fill="#b4232c">E_g</text>
+          <rect x="150" y="18" width="64" height="36" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.7"/>
+          <text x="182" y="40" text-anchor="middle" font-size="11" fill="#b4232c">1 / kφ</text>
+          <line x1="214" y1="36" x2="488" y2="36" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arrRed)"/>
+          <text x="350" y="28" text-anchor="middle" font-size="11" fill="#b4232c">Ω</text>
+          <rect x="490" y="18" width="46" height="36" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.7"/>
+          <text x="513" y="40" text-anchor="middle" font-size="11" fill="#b4232c">1/p</text>
+          <line x1="536" y1="36" x2="588" y2="36" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arrRed)"/>
+          <text x="574" y="28" font-size="11" fill="currentColor">θ</text>
+          <!-- Non-causal feedback -->
+          <circle cx="436" cy="36" r="3" fill="#b4232c"/>
+          <line x1="436" y1="36" x2="436" y2="88" stroke="#b4232c" stroke-width="1.7" marker-end="url(#arrRed)"/>
+          <rect x="392" y="90" width="88" height="36" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.7"/>
+          <text x="436" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#b4232c">Jp + B (⚠)</text>
+          <line x1="392" y1="108" x2="352" y2="108" stroke="#b4232c" stroke-width="1.7" marker-end="url(#arrRed)"/>
+          <circle cx="340" cy="108" r="10" fill="#fff" stroke="#b4232c" stroke-width="1.7"/>
+          <text x="340" y="112" text-anchor="middle" font-size="11" fill="#b4232c">+</text>
+          <line x1="340" y1="148" x2="340" y2="120" stroke="#b4232c" stroke-width="1.6" marker-end="url(#arrRed)"/>
+          <text x="348" y="144" font-size="10" fill="#b4232c">C_ch</text>
+          <line x1="330" y1="108" x2="294" y2="108" stroke="#b4232c" stroke-width="1.7" marker-end="url(#arrRed)"/>
+          <rect x="234" y="90" width="58" height="36" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.7"/>
+          <text x="263" y="112" text-anchor="middle" font-size="11" fill="#b4232c">1 / kφ</text>
+          <line x1="234" y1="108" x2="202" y2="108" stroke="#b4232c" stroke-width="1.7" marker-end="url(#arrRed)"/>
+          <rect x="114" y="90" width="86" height="36" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.7"/>
+          <text x="157" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#b4232c">R_a + Lp (⚠)</text>
+          <polyline points="114,108 66,108 66,48" fill="none" stroke="#b4232c" stroke-width="1.7" marker-end="url(#arrRed)"/>
+        </svg>`,
+        callout: `<div class="err-box"><strong>⚠ Incorrect et inacceptable (« Si E_g sortie ») :</strong> ce montage inverse la causalité physique du moteur et fait apparaître des <strong>blocs dérivateurs non causaux</strong> (<span class="m"><var>Jp</var> + <var>B</var></span> et <span class="m"><var>R</var><sub>a</sub> + <var>Lp</var></span>) dans la boucle de retour.</div>`
+      },
+      gen: {
+        svg: `<svg viewBox="0 0 540 105" width="540" height="105">
+          <!-- Moteur -->
+          <rect x="48" y="34" width="110" height="42" rx="6" fill="#e6eef7" stroke="#16325b" stroke-width="1.7"/>
+          <text x="103" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#16325b">Moteur</text>
+          <line x1="6" y1="55" x2="46" y2="55" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="22" y="47" font-size="11" fill="currentColor">V_a</text>
+          <line x1="103" y1="6" x2="103" y2="32" stroke="#b4232c" stroke-width="1.6" marker-end="url(#arrRed)"/>
+          <text x="110" y="18" font-size="10" fill="#b4232c">C_ch</text>
+          <line x1="158" y1="55" x2="212" y2="55" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="188" y="47" font-size="11" fill="currentColor">Ω / θ</text>
+          <!-- Génératrice -->
+          <rect x="318" y="34" width="124" height="42" rx="6" fill="#fff8e6" stroke="#d97706" stroke-width="1.7"/>
+          <text x="380" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3f00">Génératrice</text>
+          <line x1="274" y1="55" x2="316" y2="55" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="290" y="47" font-size="11" fill="currentColor">Ω</text>
+          <line x1="442" y1="55" x2="496" y2="55" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="470" y="47" font-size="11" fill="currentColor">V_a</text>
+        </svg>`,
+        callout: `<div class="info-callout"><strong>Synthèse (Page 44) :</strong> En <strong>Moteur</strong>, la tension <span class="m"><var>V</var><sub>a</sub></span> produit la vitesse <span class="m">Ω</span> (et <span class="m"><var>θ</var></span>) malgré <span class="m"><var>C</var><sub>ch</sub></span>. En <strong>Génératrice</strong>, la vitesse imposée <span class="m">Ω</span> engendre simultanément <span class="m"><var>C</var><sub>m</sub> → <var>I</var><sub>a</sub></span> et <span class="m"><var>E</var><sub>g</sub></span>, ce qui détermine la tension de sortie <span class="m"><var>V</var><sub>a</sub></span>.</div>`
+      }
+    };
+
+    window.selectMcc = function(k, btn) {
+      if (btn) {
+        document.querySelectorAll('#mccTabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('mccSvgBox').innerHTML = mccViews[k].svg;
+      document.getElementById('mccCallout').innerHTML = mccViews[k].callout;
+    };
+    selectMcc('causal');
+
+    /* =========================================================================
+       12. EX 10 : BLOCK DIAGRAM REDUCER (a & b)
+       ========================================================================= */
+    window.selectEx10Part = function(p, btn) {
+      document.querySelectorAll('#ex10PartTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('ex10aPanel').classList.toggle('hidden', p !== 'a');
+      document.getElementById('ex10bPanel').classList.toggle('hidden', p !== 'b');
+    };
+
+    const ex10aSteps = [
+      {
+        svg: `<svg viewBox="0 0 600 150" width="600" height="150">
+          <rect x="112" y="10" width="166" height="90" rx="6" fill="none" stroke="#b4232c" stroke-dasharray="5,3" stroke-width="1.4"/>
+          <rect x="304" y="10" width="184" height="90" rx="6" fill="none" stroke="#b4232c" stroke-dasharray="5,3" stroke-width="1.4"/>
+          <line x1="6" y1="38" x2="54" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="26" y="30" font-size="11" fill="currentColor">E(p)</text>
+          <circle cx="66" cy="38" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="76" y1="38" x2="122" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <circle cx="134" cy="38" r="9" fill="#fff" stroke="#16325b" stroke-width="1.5"/>
+          <line x1="143" y1="38" x2="178" y2="38" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="180" y="20" width="56" height="36" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+          <text x="208" y="42" text-anchor="middle" font-size="11.5" fill="#16325b">1 / p</text>
+          <polyline points="256,38 256,82 228,82" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+          <rect x="190" y="68" width="36" height="26" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.4"/>
+          <text x="208" y="85" text-anchor="middle" font-size="11" fill="#16325b">5</text>
+          <polyline points="190,82 134,82 134,49" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+          <line x1="236" y1="38" x2="314" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <circle cx="326" cy="38" r="9" fill="#fff" stroke="#16325b" stroke-width="1.5"/>
+          <line x1="335" y1="38" x2="366" y2="38" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="368" y="20" width="76" height="36" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+          <text x="406" y="42" text-anchor="middle" font-size="11" fill="#16325b">1 / (1+2p)</text>
+          <polyline points="466,38 466,82 426,82" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+          <rect x="388" y="68" width="36" height="26" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.4"/>
+          <text x="406" y="85" text-anchor="middle" font-size="11" fill="#16325b">2</text>
+          <polyline points="388,82 326,82 326,49" fill="none" stroke="#2563a6" stroke-width="1.4" marker-end="url(#arr)"/>
+          <line x1="444" y1="38" x2="585" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="560" y="30" font-size="11" fill="currentColor">S(p)</text>
+          <!-- Global return 4 -->
+          <circle cx="520" cy="38" r="3" fill="#16325b"/>
+          <polyline points="520,38 520,128 332,128" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="282" y="114" width="48" height="28" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+          <text x="306" y="132" text-anchor="middle" font-size="11.5" fill="#16325b">4</text>
+          <polyline points="282,128 66,128 66,50" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+        </svg>`,
+        desc: '<strong>Schéma initial :</strong> deux boucles internes négatives en cascade (encadrées en rouge), à l\'intérieur d\'une boucle globale de retour <span class="m">4</span>.'
+      },
+      {
+        svg: `<svg viewBox="0 0 500 115" width="500" height="115">
+          <line x1="8" y1="36" x2="58" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="26" y="28" font-size="11" fill="currentColor">E(p)</text>
+          <circle cx="70" cy="36" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="80" y1="36" x2="128" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="130" y="18" width="90" height="36" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.7"/>
+          <text x="175" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146c43">1 / (p + 5)</text>
+          <line x1="220" y1="36" x2="262" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="264" y="18" width="94" height="36" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.7"/>
+          <text x="311" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146c43">1 / (2p + 3)</text>
+          <line x1="358" y1="36" x2="480" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="454" y="28" font-size="11" fill="currentColor">S(p)</text>
+          <circle cx="416" cy="36" r="3" fill="#16325b"/>
+          <polyline points="416,36 416,92 272,92" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="220" y="78" width="50" height="28" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+          <text x="245" y="96" text-anchor="middle" font-size="11.5" fill="#16325b">4</text>
+          <polyline points="220,92 70,92 70,48" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+        </svg>`,
+        desc: '<strong>Étape 1 — Réduction des boucles internes :</strong> <span class="m"><span class="frac"><span class="num">1/<var>p</var></span><span class="den">1 + 5/<var>p</var></span></span> = <span class="frac"><span class="num">1</span><span class="den"><var>p</var>+5</span></span></span> et <span class="m"><span class="frac"><span class="num">1/(1+2<var>p</var>)</span><span class="den">1 + 2/(1+2<var>p</var>)</span></span> = <span class="frac"><span class="num">1</span><span class="den">2<var>p</var>+3</span></span></span>.'
+      },
+      {
+        svg: `<svg viewBox="0 0 460 115" width="460" height="115">
+          <line x1="8" y1="36" x2="58" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="26" y="28" font-size="11" fill="currentColor">E(p)</text>
+          <circle cx="70" cy="36" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="80" y1="36" x2="128" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="130" y="16" width="174" height="40" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.7"/>
+          <text x="217" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16325b">1 / [(p + 5)(2p + 3)]</text>
+          <line x1="304" y1="36" x2="438" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="410" y="28" font-size="11" fill="currentColor">S(p)</text>
+          <circle cx="364" cy="36" r="3" fill="#16325b"/>
+          <polyline points="364,36 364,92 246,92" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="194" y="78" width="50" height="28" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+          <text x="219" y="96" text-anchor="middle" font-size="11.5" fill="#16325b">4</text>
+          <polyline points="194,92 70,92 70,48" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+        </svg>`,
+        desc: '<strong>Étape 2 — Mise en série :</strong> chaîne directe <span class="m"><var>FD</var> = <span class="frac"><span class="num">1</span><span class="den">(<var>p</var>+5)(2<var>p</var>+3)</span></span></span> avec retour <span class="m"><var>B</var> = 4</span>.'
+      },
+      {
+        svg: `<svg viewBox="0 0 520 110" width="520" height="110">
+          <line x1="8" y1="36" x2="58" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="26" y="28" font-size="11" fill="currentColor">E(p)</text>
+          <circle cx="70" cy="36" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="80" y1="36" x2="120" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="122" y="16" width="176" height="40" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.7"/>
+          <text x="210" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146c43">4 / [(p + 5)(2p + 3)]</text>
+          <line x1="298" y1="36" x2="368" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <circle cx="332" cy="36" r="3" fill="#16325b"/>
+          <polyline points="332,36 332,88 70,88 70,48" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="200" y="102" text-anchor="middle" font-size="10" fill="#526173">Retour unitaire (FR = 1)</text>
+          <rect x="370" y="18" width="52" height="36" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.7"/>
+          <text x="396" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3f00">1 / 4</text>
+          <line x1="422" y1="36" x2="496" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="470" y="28" font-size="11" fill="currentColor">S(p)</text>
+        </svg>`,
+        desc: '<strong>Étape 3 — Retour unitaire (<span class="m"><var>FR</var> = 1</span>) :</strong> <span class="m-wrap"><var>FTBO</var> = <span class="frac"><span class="num">4</span><span class="den">(<var>p</var>+5)(2<var>p</var>+3)</span></span> · <var>FD</var> = <span class="frac"><span class="num">1</span><span class="den">(<var>p</var>+5)(2<var>p</var>+3)</span></span> · <strong><var>FTBF</var> = <span class="frac"><span class="num">4</span><span class="den">2<var>p</var>² + 13<var>p</var> + 19</span></span></strong></span>.'
+      }
+    ];
+
+    window.setEx10aStep = function(i) {
+      [0, 1, 2, 3].forEach(k => document.getElementById('ex10aBtn' + k).classList.toggle('active', k === i));
+      document.getElementById('ex10aSvg').innerHTML = ex10aSteps[i].svg;
+      document.getElementById('ex10aDesc').innerHTML = ex10aSteps[i].desc;
+    };
+    setEx10aStep(0);
+
+    const ex10bCases = [
+      {
+        svg: `<svg viewBox="0 0 580 155" width="580" height="155">
+          <line x1="6" y1="74" x2="54" y2="74" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="24" y="66" font-size="11" fill="currentColor">u</text>
+          <circle cx="66" cy="74" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="76" y1="74" x2="118" y2="74" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="120" y="54" width="102" height="40" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="171" y="78" text-anchor="middle" font-size="11" fill="#16325b">K₁ / (1+Tₑp)</text>
+          <line x1="222" y1="74" x2="274" y2="74" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <circle cx="286" cy="74" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <!-- Perturbation Cr -->
+          <line x1="286" y1="2" x2="286" y2="18" stroke="#b4232c" stroke-width="1.6" marker-end="url(#arrRed)"/>
+          <text x="294" y="14" font-size="10.5" font-weight="700" fill="#b4232c">C_r</text>
+          <rect x="262" y="20" width="48" height="24" rx="4" fill="#fdecec" stroke="#b4232c" stroke-width="1.5"/>
+          <text x="286" y="36" text-anchor="middle" font-size="10.5" fill="#b4232c">1/r</text>
+          <line x1="286" y1="44" x2="286" y2="62" stroke="#b4232c" stroke-width="1.6" marker-end="url(#arrRed)"/>
+          <text x="275" y="59" font-size="11" fill="#b4232c">−</text>
+          <line x1="296" y1="74" x2="340" y2="74" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="342" y="54" width="106" height="40" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="395" y="78" text-anchor="middle" font-size="11" fill="#16325b">K₂ / (1+Tₘp)</text>
+          <line x1="448" y1="74" x2="560" y2="74" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="536" y="66" font-size="11.5" font-weight="700" fill="currentColor">Ω</text>
+          <circle cx="496" cy="74" r="3" fill="#16325b"/>
+          <polyline points="496,74 496,130 318,130" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="258" y="114" width="58" height="32" rx="4" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+          <text x="287" y="134" text-anchor="middle" font-size="11" fill="#16325b">Kₘ</text>
+          <polyline points="258,130 66,130 66,86" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+        </svg>`,
+        desc: '<strong>Principe de superposition :</strong> <span class="m">Ω = Ω(<var>u</var>) + Ω(<var>C</var><sub>r</sub>)</span>, avec <span class="m"><var>C</var><sub>r</sub> = 0</span> pour le 1er cas et <span class="m"><var>u</var> = 0</span> pour le 2e cas.'
+      },
+      {
+        svg: `<svg viewBox="0 0 540 108" width="540" height="108">
+          <line x1="8" y1="36" x2="54" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="26" y="28" font-size="11" fill="currentColor">u</text>
+          <circle cx="66" cy="36" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="76" y1="36" x2="112" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="114" y="14" width="214" height="44" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.7"/>
+          <text x="221" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#146c43">K₁K₂Kₘ / [(1+Tₑp)(1+Tₘp)]</text>
+          <line x1="328" y1="36" x2="394" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <circle cx="360" cy="36" r="3" fill="#16325b"/>
+          <polyline points="360,36 360,88 66,88 66,48" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="396" y="18" width="60" height="36" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.7"/>
+          <text x="426" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3f00">1 / Kₘ</text>
+          <line x1="456" y1="36" x2="526" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="502" y="28" font-size="11" font-weight="700" fill="currentColor">Ωᵤ</text>
+        </svg>`,
+        desc: '<strong>1er cas (<span class="m"><var>C</var><sub>r</sub> = 0</span>) :</strong> <span class="m-wrap"><var>FR</var> = 1 · <var>FD</var> = <span class="frac"><span class="num"><var>K</var><sub>1</sub><var>K</var><sub>2</sub></span><span class="den">(1+<var>T</var><sub>e</sub><var>p</var>)(1+<var>T</var><sub>m</sub><var>p</var>)</span></span> · <var>FTBO</var> = <span class="frac"><span class="num"><var>K</var><sub>1</sub><var>K</var><sub>2</sub><var>K</var><sub>m</sub></span><span class="den">(1+<var>T</var><sub>e</sub><var>p</var>)(1+<var>T</var><sub>m</sub><var>p</var>)</span></span> · <strong><var>FTBF</var> = <span class="frac"><span class="num"><var>K</var><sub>1</sub><var>K</var><sub>2</sub><var>K</var><sub>m</sub></span><span class="den"><var>K</var><sub>1</sub><var>K</var><sub>2</sub><var>K</var><sub>m</sub> + (1+<var>T</var><sub>e</sub><var>p</var>)(1+<var>T</var><sub>m</sub><var>p</var>)</span></span></strong></span>.'
+      },
+      {
+        svg: `<svg viewBox="0 0 600 108" width="600" height="108">
+          <line x1="4" y1="36" x2="36" y2="36" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arrRed)"/>
+          <text x="16" y="28" font-size="10.5" fill="#b4232c">C_r</text>
+          <rect x="38" y="18" width="46" height="36" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.6"/>
+          <text x="61" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#b4232c">−1/r</text>
+          <line x1="84" y1="36" x2="112" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <circle cx="124" cy="36" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="134" y1="36" x2="162" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <rect x="164" y="14" width="198" height="44" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.7"/>
+          <text x="263" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146c43">K₁K₂Kₘ / [(1+Tₑp)(1+Tₘp)]</text>
+          <line x1="362" y1="36" x2="416" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <circle cx="388" cy="36" r="3" fill="#16325b"/>
+          <polyline points="388,36 388,88 124,88 124,48" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="418" y="16" width="110" height="40" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.7"/>
+          <text x="473" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3f00">(1+Tₑp) / (K₁Kₘ)</text>
+          <line x1="528" y1="36" x2="588" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="568" y="28" font-size="10.5" font-weight="700" fill="currentColor">Ω_Cr</text>
+        </svg>`,
+        desc: '<strong>2e cas (<span class="m"><var>u</var> = 0</span>) :</strong> même <span class="m"><var>FTBO</var></span> et même <span class="m"><var>FTBF</var></span> que le 1er cas (<span class="m"><var>FR</var> = 1</span>), mais <strong><span class="m"><var>FD</var> = (−<span class="frac"><span class="num">1</span><span class="den"><var>r</var></span></span>)·<span class="frac"><span class="num"><var>K</var><sub>2</sub></span><span class="den">1+<var>T</var><sub>m</sub><var>p</var></span></span></span></strong>. Superposition finale : <strong><span class="m">Ω = Ω<sub>u</sub> + Ω<sub>C_r</sub></span></strong>.'
+      }
+    ];
+
+    window.setEx10bCase = function(i) {
+      [0, 1, 2].forEach(k => document.getElementById('ex10bBtn' + k).classList.toggle('active', k === i));
+      document.getElementById('ex10bSvg').innerHTML = ex10bCases[i].svg;
+      document.getElementById('ex10bDesc').innerHTML = ex10bCases[i].desc;
+    };
+    setEx10bCase(0);
+
+    /* =========================================================================
+       13. AUTO-ÉVALUATION RAPIDE (8 QCM — PAGES 19 à 49)
+       ========================================================================= */
+    const quizQuestions = [
+      {
+        q: '1. Pour un système du 1er ordre F(p) = K / (1 + τp) soumis à un échelon u₀·Γ(t), quel est le temps de réponse à 5 % (T₉₅) ?',
+        opts: ['T₉₅ = τ', 'T₉₅ = 2τ', 'T₉₅ = 3τ', 'T₉₅ = 5τ'],
+        ans: 2,
+        exp: 'Chapitre V-2 (Page 21) : à t = 3τ, la réponse atteint 95 % de Ku₀ (écart résiduel de 5 %), donc T₉₅ = 3τ.'
+      },
+      {
+        q: '2. Quelle est l\'erreur de traînage ε_T d\'un système du 1er ordre soumis à une rampe u(t) = a·t ?',
+        opts: ['ε_T = K·a / τ', 'ε_T = K·a·τ', 'ε_T = 2ξ·a·K·τ', 'ε_T = 0'],
+        ans: 1,
+        exp: 'Chapitre V-2 (Pages 21–22) : le comportement limite est y_l(t) = Ka(t − τ), d\'où une erreur de traînage constante ε_T = Kaτ.'
+      },
+      {
+        q: '3. Pour un système du 2e ordre, quelle valeur du coefficient d\'amortissement ξ minimise le temps de réponse T₉₅ ?',
+        opts: ['ξ = 0,2', 'ξ = 0,7 (≈ √2 / 2)', 'ξ = 1,0', 'ξ = 2,0'],
+        ans: 1,
+        exp: 'Chapitre V-3 (Pages 24–25) : T₉₅ est minimum pour ξ = 0,7 (compromis optimal rapidité/amortissement avec un dépassement d\'environ 4 %).'
+      },
+      {
+        q: '4. Pour un système du 2e ordre soumis à un échelon de vitesse (rampe a·t), quelle est l\'erreur de traînage en régime permanent ?',
+        opts: ['ε_T = a·K·τ_n', 'ε_T = 2ξ·a·K·τ_n', 'ε_T = K·a / (2ξ)', 'ε_T = 6ξ·τ_n'],
+        ans: 1,
+        exp: 'Chapitre V-3 (Pages 25–26) : en régime permanent sur rampe, l\'erreur de traînage d\'un 2e ordre vaut ε_T = 2ξaKτ_n.'
+      },
+      {
+        q: '5. Dans l\'Exercice 5 (m·x\'\' + k·x = 0, x(0⁺) = x₀), pourquoi lim_{p→0} p·X(p) = 0 ne donne-t-il PAS lim_{t→∞} x(t) ?',
+        opts: [
+          'Parce que le système est du 1er ordre',
+          'Parce que x(0⁺) est nul',
+          'Parce que x(t) oscille indéfiniment sans limite quand t → ∞',
+          'Parce qu\'il faut multiplier par p²'
+        ],
+        ans: 2,
+        exp: 'Exercice 5 (Page 35) : x(t) = x₀ cos(√(k/m)·t) varie indéfiniment entre −x₀ et +x₀. La limite temporelle n\'existe pas, donc le théorème de la valeur finale ne s\'applique pas.'
+      },
+      {
+        q: '6. Dans l\'Exercice 6 (circuit RC à 2 condensateurs C₁, C₂), quelle est la valeur du courant i(0⁺) juste après fermeture de l\'interrupteur ?',
+        opts: [
+          'i(0⁺) = 0',
+          'i(0⁺) = E₁ / R',
+          'i(0⁺) = (E₁ / R) · [C₁ / (C₁ + C₂)]',
+          'i(0⁺) = E₁ · C₁'
+        ],
+        ans: 2,
+        exp: 'Exercice 6 (Page 37) : par le théorème de Millman, I(p) = E₁C₁ / [1 + R(C₁+C₂)p], d\'où i(0⁺) = (E₁/R)·[C₁/(C₁+C₂)].'
+      },
+      {
+        q: '7. Dans l\'Exercice 9 (Machine à courant continu en moteur), pourquoi le schéma isolant E_g comme sortie de l\'équation électrique est-il inacceptable ?',
+        opts: [
+          'Il annule le couple moteur C_m',
+          'Il inverse la causalité physique et introduit des blocs dérivateurs (Jp + B) et (R_a + Lp) en retour',
+          'Il supprime l\'intégrateur 1/p',
+          'Il ne fait pas apparaître la résistance R_a'
+        ],
+        ans: 1,
+        exp: 'Exercice 9 (Pages 42–43) : isoler I_a = (V_a − E_g)/(R + Lp) respecte la causalité physique ; isoler E_g crée des dérivateurs non causaux en boucle de retour.'
+      },
+      {
+        q: '8. Pour ramener un système bouclé (chaîne directe A, retour B) à un système à retour unitaire (FR = 1), que place-t-on dans la boucle et en sortie ?',
+        opts: [
+          'A/B dans la boucle et B en sortie',
+          'A + B dans la boucle et 1 en sortie',
+          'A·B dans la boucle (FTBO = A·B) et un bloc compensateur 1/B en sortie',
+          'B dans la boucle et A en sortie'
+        ],
+        ans: 2,
+        exp: 'Exercice 10 (Page 45) : on intègre B dans la chaîne directe de la boucle unitaire (FTBO = A·B, FR = 1) et on compense par 1/B en sortie hors boucle.'
+      }
+    ];
+
+    let quizScore = 0;
+    function renderQuiz() {
+      quizScore = 0;
+      document.getElementById('quizScoreTag').textContent = 'Score : 0 / ' + quizQuestions.length;
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      quizQuestions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-q';
+        div.innerHTML = `<p class="q-title">${item.q}</p>
+          <div class="quiz-opts" id="qopts-${idx}">
+            ${item.opts.map((o, i) => `<button type="button" class="quiz-opt" onclick="answerQuiz(${idx}, ${i}, this)">${o}</button>`).join('')}
+          </div>
+          <div class="quiz-exp" id="qexp-${idx}">${item.exp}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    window.answerQuiz = function(qIdx, optIdx, btn) {
+      const opts = document.querySelectorAll('#qopts-' + qIdx + ' .quiz-opt');
+      opts.forEach(b => b.disabled = true);
+      const correct = quizQuestions[qIdx].ans;
+      if (optIdx === correct) {
+        btn.classList.add('correct');
+        quizScore++;
+      } else {
+        btn.classList.add('wrong');
+        opts[correct].classList.add('correct');
+      }
+      document.getElementById('qexp-' + qIdx).classList.add('show');
+      document.getElementById('quizScoreTag').textContent = 'Score : ' + quizScore + ' / ' + quizQuestions.length;
+    };
+
+    window.resetQuiz = renderQuiz;
+    renderQuiz();
+  </script>
+</body>
+</html>

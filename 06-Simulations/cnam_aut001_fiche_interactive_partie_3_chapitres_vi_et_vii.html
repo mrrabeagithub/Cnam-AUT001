@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNAM UE AUT001 — Fiche Interactive : Partie 3 (Chapitres VI et VII, Pages 49 à 78)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEMES (Light / Dark + Print-ready A4)
+       ========================================================================= */
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f5f8fc;
+      --surface-zebra: #f8fafd;
+      --navy: #16325b;
+      --navy-soft: #e6eef7;
+      --steel: #2563a6;
+      --steel-light: #cfe0f5;
+      --text: #1e293b;
+      --muted: #526173;
+      --border: #cfdbe8;
+      --amber-bg: #fff8e6;
+      --amber-border: #d97706;
+      --amber-text: #7c3f00;
+      --green: #146c43;
+      --green-bg: #e7f6ee;
+      --red: #b4232c;
+      --red-bg: #fdecec;
+      --highlight: #fff3a1;
+      --shadow: 0 3px 14px rgba(22, 50, 91, 0.08);
+      --radius: 10px;
+      --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-math: "Cambria Math", "STIX Two Math", "Liberation Serif", Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0d1522;
+      --surface: #152134;
+      --surface-alt: #1b2a42;
+      --surface-zebra: #19263c;
+      --navy: #93c5fd;
+      --navy-soft: #1f3352;
+      --steel: #60a5fa;
+      --steel-light: #2a4369;
+      --text: #e6edf5;
+      --muted: #9eb0c6;
+      --border: #2c3f5d;
+      --amber-bg: #332611;
+      --amber-border: #f59e0b;
+      --amber-text: #fde68a;
+      --green: #6ee7b7;
+      --green-bg: #123326;
+      --red: #fca5a5;
+      --red-bg: #3a181d;
+      --highlight: #665c00;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.52;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* =========================================================================
+       STICKY NAVIGATION TOOLBAR
+       ========================================================================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      stroke: var(--muted);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 7px 30px 7px 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--steel);
+      background: var(--surface);
+    }
+
+    #clearSearch {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .btn-primary {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    .btn-primary:hover {
+      background: #2563a6;
+      border-color: #2563a6;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--steel); }
+
+    .tab-btn.active {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    #matchInfo {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       LAYOUT & CHAPTER CARDS
+       ========================================================================= */
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid #16325b;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55em;
+      color: var(--navy);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      background: linear-gradient(90deg, #16325b 0%, #2563a6 100%);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chapter-header h2 {
+      margin: 0;
+      font-size: 1.12em;
+      font-weight: 700;
+    }
+
+    .page-tag {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .chapter-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--steel);
+      border-radius: 8px;
+      padding: 14px 16px;
+      break-inside: avoid;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02em;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .card h4 {
+      margin: 10px 0 5px;
+      font-size: 0.95em;
+      color: var(--steel);
+    }
+
+    .card p { margin: 5px 0; }
+    .card ul, .card ol { margin: 5px 0; padding-left: 20px; }
+    .card li { margin-bottom: 4px; }
+
+    .note-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .ok-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green);
+      border-left: 4px solid var(--green);
+      color: var(--green);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .formula-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      background: var(--navy-soft);
+      border: 1px solid var(--steel-light);
+      border-radius: 7px;
+      padding: 6px 12px;
+    }
+
+    .svg-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .svg-panel svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 12px;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 180px;
+      font-size: 12.5px;
+    }
+
+    .slider-group input[type="range"] {
+      flex: 1;
+      accent-color: var(--steel);
+      cursor: pointer;
+    }
+
+    .check-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .check-group input {
+      accent-color: var(--steel);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      display: inline-block;
+      min-width: 52px;
+      text-align: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sub-tab {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sub-tab.active {
+      background: var(--steel);
+      color: #ffffff;
+      border-color: var(--steel);
+    }
+
+    .info-callout {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--steel-light);
+      border-left: 4px solid var(--steel);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.94em;
+    }
+
+    .metrics-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .metric-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .metric-tile .mlbl {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .metric-tile .mval {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      font-family: var(--font-math);
+    }
+
+    /* =========================================================================
+       NATIVE HTML + CSS MATH TYPOGRAPHY (ZERO LaTeX / ZERO CDN)
+       ========================================================================= */
+    .m {
+      font-family: var(--font-math);
+      font-size: 1.07em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .m-wrap {
+      font-family: var(--font-math);
+      font-size: 1.05em;
+      line-height: 1.5;
+    }
+
+    .m var, .m-wrap var { font-style: italic; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-family: var(--font-math);
+      font-size: 0.92em;
+      line-height: 1.12;
+    }
+
+    .frac > .num {
+      padding: 0 4px 1px;
+      border-bottom: 1.15px solid currentColor;
+      text-align: center;
+    }
+
+    .frac > .den {
+      padding: 1px 4px 0;
+      text-align: center;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      font-family: var(--font-math);
+    }
+
+    .sqrt > .rad { font-size: 1.1em; margin-right: 1px; }
+    .sqrt > .radicand { border-top: 1.1px solid currentColor; padding: 1px 2px 0; }
+
+    /* =========================================================================
+       TABLES
+       ========================================================================= */
+    .table-wrap { overflow-x: auto; margin: 6px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93em;
+    }
+
+    th {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 9px;
+      border-bottom: 2px solid var(--steel);
+    }
+
+    th:first-child { text-align: left; }
+
+    td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    td:first-child { text-align: left; }
+
+    tbody tr:nth-child(even) td { background: var(--surface-zebra); }
+
+    /* =========================================================================
+       QUIZ STYLES
+       ========================================================================= */
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+
+    .quiz-q p.q-title {
+      margin: 0 0 8px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    @media (max-width: 680px) {
+      .quiz-opts { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .quiz-exp {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      display: none;
+      background: var(--surface);
+      border-left: 3px solid var(--steel);
+    }
+
+    .quiz-exp.show { display: block; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.9em; }
+
+    mark.hl {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       PRINT / EXPORT PDF
+       ========================================================================= */
+    @page { size: A4 portrait; margin: 12mm; }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; font-size: 10pt !important; }
+      .toolbar, .controls-bar, .sub-tabs, #quiz-section { display: none !important; }
+      .chapter { display: block !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .chapter-header { background: #16325b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card, .svg-panel { break-inside: avoid !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Arrow Markers -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#2563a6"/>
+      </marker>
+      <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#b4232c"/>
+      </marker>
+      <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="#146c43"/>
+      </marker>
+      <marker id="arrDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L10,5 L0,9 z" fill="currentColor"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- =======================================================================
+       STICKY TOP NAVIGATION
+       ======================================================================= -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-row">
+        <span class="brand">CNAM AUT001 • Partie 3</span>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Rechercher : Bode, décade, Nyquist, résonance, Black, Nichols, temps de montée…">
+          <button id="clearSearch" type="button" title="Effacer">×</button>
+        </div>
+        <button id="themeBtn" type="button" class="btn">Thème : Clair</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+      <div class="toolbar-row">
+        <nav class="tabs" id="chapterTabs">
+          <button type="button" class="tab-btn active" data-target="all">Tout voir</button>
+          <button type="button" class="tab-btn" data-target="sec-bode">VI-1 &amp; VI-2 — Bode</button>
+          <button type="button" class="tab-btn" data-target="sec-nyquist">VI-3 — Nyquist</button>
+          <button type="button" class="tab-btn" data-target="sec-black">VI-4 — Black &amp; Nichols</button>
+          <button type="button" class="tab-btn" data-target="sec-ch7">Ch. VII — Définitions</button>
+          <button type="button" class="tab-btn" data-target="quiz-section">Auto-évaluation (8 QCM)</button>
+        </nav>
+        <span id="matchInfo">5 modules affichés</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>CNAM UE AUT001 — Fiche Interactive de Cours (Partie 3)</h1>
+      <p>Chapitre VI (Lieux de transfert : Bode, Nyquist, Black–Nichols) et Chapitre VII (Quelques définitions) — Pages 49 à 78</p>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 1 : VI-1 & VI-2 — DIAGRAMME DE BODE (Pages 49 à 61 & 72)
+         ===================================================================== -->
+    <section class="chapter" id="sec-bode" data-ch="sec-bode">
+      <div class="chapter-header">
+        <h2>Chapitre VI (VI-1 &amp; VI-2) — Lieux de transfert &amp; Diagramme de Bode</h2>
+        <span class="page-tag">Pages 49 à 61 &amp; 72</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Intro & Définitions -->
+        <div class="card">
+          <h3>VI-1 &amp; VI-2. Principe de la réponse en fréquence et échelles de Bode (Pages 49–52)</h3>
+          <p>Le <strong>lieu de transfert</strong> représente graphiquement une transmittance <span class="m"><var>H</var>(<var>p</var>) = <var>S</var>(<var>p</var>)/<var>E</var>(<var>p</var>)</span> pour <span class="m"><var>p</var> = <var>jω</var></span> selon 3 représentations conventionnelles : <strong>Bode</strong>, <strong>Nyquist</strong> et <strong>Black / Abaque de Nichols</strong>.</p>
+          <div class="formula-row">
+            <span class="formula-box"><span class="m"><var>H</var>(<var>jω</var>) = |<var>h</var>(<var>ω</var>)| · <var>e</var><sup><var>jφ</var>(<var>ω</var>)</sup></span></span>
+            <span class="formula-box"><span class="m">|<var>h</var>(<var>ω</var>)|<sub>dB</sub> = 20 log<sub>10</sub>|<var>h</var>(<var>ω</var>)|</span></span>
+            <span class="formula-box"><span class="m"><var>ω</var><sub>b</sub> = <var>ω</var><sub>c</sub> = <span class="frac"><span class="num">1</span><span class="den"><var>T</var></span></span></span></span>
+          </div>
+          <div class="grid-2" style="margin-top:6px;">
+            <div>
+              <ul>
+                <li><strong>Graphe supérieur :</strong> module <span class="m">|<var>h</var>(<var>ω</var>)|<sub>dB</sub></span> (affaiblissement) en fonction de <span class="m">log<sub>10</sub>(<var>ω</var>)</span>.</li>
+                <li><strong>Graphe inférieur :</strong> argument <span class="m"><var>φ</var><sub>rad</sub></span> (déphasage, échelle linéaire) en fonction de <span class="m">log<sub>10</sub>(<var>ω</var>)</span>.</li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><strong>1 octave</strong> (<span class="m"><var>ω</var> → 2<var>ω</var></span>) : <span class="m">20 log<sub>10</sub>(2) = <strong>6 dB</strong></span> (<span class="m">6 dB/octave</span>).</li>
+                <li><strong>1 décade</strong> (<span class="m"><var>ω</var> → 10<var>ω</var></span>) : <span class="m">20 log<sub>10</sub>(10) = <strong>20 dB</strong></span> (<span class="m">20 dB/décade</span>).</li>
+                <li><strong>Pente ±1</strong> ⇔ <strong>±6 dB/octave</strong> = <strong>±20 dB/décade</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Constructeur Interactif Bode h1 à h6 -->
+        <div class="card">
+          <h3>Constructeur interactif de Bode — Les 6 fonctions élémentaires (<var>h</var><sub>1</sub> à <var>h</var><sub>6</sub>, Pages 50–61)</h3>
+          <p class="muted">Choisissez une fonction élémentaire, ajustez son ordre <span class="m"><var>n</var></span>, sa pulsation de cassure <span class="m"><var>ω</var><sub>b</sub></span> et (pour le 2<sup>e</sup> ordre) son amortissement <span class="m"><var>ξ</var></span> :</p>
+          <div class="sub-tabs" id="bodeFnTabs">
+            <button type="button" class="sub-tab active" onclick="setBodeFn('h1', this)">h₁ : (1 + jωT)ⁿ</button>
+            <button type="button" class="sub-tab" onclick="setBodeFn('h2', this)">h₂ : 1 / (1 + jωT)ⁿ</button>
+            <button type="button" class="sub-tab" onclick="setBodeFn('h3', this)">h₃ : 2e ordre num.</button>
+            <button type="button" class="sub-tab" onclick="setBodeFn('h4', this)">h₄ : 2e ordre dén.</button>
+            <button type="button" class="sub-tab" onclick="setBodeFn('h5', this)">h₅ : (jωT)ⁿ (dériv.)</button>
+            <button type="button" class="sub-tab" onclick="setBodeFn('h6', this)">h₆ : 1 / (jωT)ⁿ (intég.)</button>
+          </div>
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Ordre <span class="m"><var>n</var></span> :</strong>
+                <input id="bodeN" type="range" min="1" max="3" step="1" value="1">
+                <span class="val-pill" id="bodeNVal">n = 1</span>
+              </label>
+              <label class="slider-group">
+                <strong>Cassure <span class="m"><var>ω</var><sub>b</sub></span> :</strong>
+                <input id="bodeWb" type="range" min="0.2" max="5" step="0.2" value="1.0">
+                <span class="val-pill" id="bodeWbVal">1.0 rad/s</span>
+              </label>
+              <label class="slider-group" id="bodeXiWrap" style="opacity:0.45;">
+                <strong>Amort. <span class="m"><var>ξ</var></span> :</strong>
+                <input id="bodeXi" type="range" min="0.15" max="1.6" step="0.05" value="0.35" disabled>
+                <span class="val-pill" id="bodeXiVal">0.35</span>
+              </label>
+              <label class="check-group">
+                <input id="bodeExactChk" type="checkbox" checked> Courbe réelle
+              </label>
+            </div>
+            <svg id="bodeSvg" viewBox="0 0 640 315" width="640" height="315" aria-label="Diagramme de Bode interactif"></svg>
+            <div class="metrics-grid" id="bodeMetrics"></div>
+          </div>
+
+          <h4>Tableaux des écarts exacts du 1<sup>er</sup> ordre (<span class="m"><var>h</var><sub>1</sub>, <var>h</var><sub>2</sub></span> — Pages 53–54 &amp; 57)</h4>
+          <p class="muted">Par symétrie géométrique sur échelle logarithmique, les écarts sont identiques en <span class="m"><var>ω</var>/<var>ω</var><sub>b</sub></span> et <span class="m"><var>ω</var><sub>b</sub>/<var>ω</var></span>. Pour un pôle ou zéro multiple d'ordre <span class="m"><var>n</var></span>, ils sont <strong>multipliés par <var>n</var></strong> :</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rapport <span class="m"><var>ω</var>/<var>ω</var><sub>b</sub></span> ou <span class="m"><var>ω</var><sub>b</sub>/<var>ω</var></span></th>
+                  <th>1</th><th>1,5</th><th>2</th><th>3</th><th>4</th><th>5</th><th>10</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Écart module <span class="m">Δ<var>A</var><sub>dB</sub></span> (ordre 1)</strong></td>
+                  <td><strong>3</strong></td><td>1,6</td><td><strong>0,97 ≃ 1</strong></td><td>0,46</td><td>0,26</td><td>0,17</td><td>0,04</td>
+                </tr>
+                <tr>
+                  <td><strong>Écart phase <span class="m">Δ<var>φ</var>°</span> (ordre 1)</strong></td>
+                  <td><strong>45°</strong></td><td>—</td><td><strong>26,5°</strong></td><td>—</td><td>14°</td><td>11,3°</td><td>5,8°</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Atelier de composition de Bode (Page 72) -->
+        <div class="card">
+          <h3>Atelier de composition asymptotique de Bode (Page 72)</h3>
+          <p class="muted">En échelle logarithmique, un produit devient une somme (<span class="m">log(<var>a</var>·<var>b</var>) = log <var>a</var> + log <var>b</var></span>) et un quotient une différence (<span class="m">log(<var>a</var>/<var>b</var>) = log <var>a</var> − log <var>b</var></span>). Activez/désactivez les composantes élémentaires pour voir comment les pentes et phases s'additionnent :</p>
+          <div class="sub-tabs" id="bodeCompTabs">
+            <button type="button" class="sub-tab active" onclick="setBodeComp(1, this)">1er exemple : H(p) = (1 + T₁p)(T₂p)</button>
+            <button type="button" class="sub-tab" onclick="setBodeComp(2, this)">2e exemple : H(p) = (T₁p) / (1 + T₂p)</button>
+          </div>
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="check-group"><input id="compShowParts" type="checkbox" checked> Afficher les composantes (pointillés)</label>
+              <label class="check-group"><input id="compShowExact" type="checkbox" checked> Afficher la courbe réelle</label>
+              <span class="val-pill" style="margin-left:auto;">T₁ &gt; T₂ ⇒ ω₁ = 1/T₁ &lt; ω₂ = 1/T₂</span>
+            </div>
+            <svg id="bodeCompSvg" viewBox="0 0 640 280" width="640" height="280" aria-label="Composition de Bode"></svg>
+            <div class="info-callout" id="bodeCompDesc"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 : VI-3 — DIAGRAMME DE NYQUIST (Pages 61 à 65)
+         ===================================================================== -->
+    <section class="chapter" id="sec-nyquist" data-ch="sec-nyquist">
+      <div class="chapter-header">
+        <h2>Chapitre VI (VI-3) — Diagramme de Nyquist</h2>
+        <span class="page-tag">Pages 61 à 65</span>
+      </div>
+      <div class="chapter-content">
+
+        <div class="card">
+          <h3>Explorateur interactif du plan de Nyquist (avec curseur de pulsation <span class="m"><var>ω</var></span>)</h3>
+          <p>Le <strong>lieu de Nyquist</strong> trace la partie imaginaire <span class="m"><var>X</var>(<var>ω</var>)</span> en fonction de la partie réelle <span class="m"><var>R</var>(<var>ω</var>)</span> lorsque <span class="m"><var>ω</var></span> croît de <span class="m">0</span> à <span class="m">+∞</span>. En polaires, chaque point est repéré par le rayon vecteur <span class="m"><var>r</var> = |<var>H</var>(<var>jω</var>)|</span> et l'angle polaire <span class="m"><var>α</var> = arg(<var>H</var>(<var>jω</var>))</span>.</p>
+          <div class="sub-tabs" id="nyqFnTabs">
+            <button type="button" class="sub-tab active" onclick="setNyqFn('h1', this)">h₁ = 1 + jωT (droite)</button>
+            <button type="button" class="sub-tab" onclick="setNyqFn('h2', this)">h₂ = 1/(1+jωT) (cercle)</button>
+            <button type="button" class="sub-tab" onclick="setNyqFn('h3', this)">h₃ : 2e ordre num. (parabole)</button>
+            <button type="button" class="sub-tab" onclick="setNyqFn('h4', this)">h₄ : 2e ordre dén. (résonance)</button>
+            <button type="button" class="sub-tab" onclick="setNyqFn('h5', this)">h₅ = jωT (+jX)</button>
+            <button type="button" class="sub-tab" onclick="setNyqFn('h6', this)">h₆ = 1/(jωT) (−jX)</button>
+          </div>
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Curseur <span class="m"><var>u</var> = <var>ω</var>/<var>ω</var><sub>b</sub></span> :</strong>
+                <input id="nyqU" type="range" min="-1.2" max="1.2" step="0.04" value="0">
+                <span class="val-pill" id="nyqUVal">1.00</span>
+              </label>
+              <label class="slider-group" id="nyqXiWrap" style="opacity:0.45;">
+                <strong>Amortissement <span class="m"><var>ξ</var></span> :</strong>
+                <input id="nyqXi" type="range" min="0.2" max="1.3" step="0.05" value="0.4">
+                <span class="val-pill" id="nyqXiVal">0.40</span>
+              </label>
+            </div>
+            <svg id="nyqSvg" viewBox="0 0 620 265" width="620" height="265" aria-label="Diagramme de Nyquist interactif"></svg>
+            <div class="metrics-grid" id="nyqMetrics"></div>
+            <div class="info-callout" id="nyqTheory"></div>
+          </div>
+        </div>
+
+        <!-- Démonstrations analytiques du cours -->
+        <div class="grid-2">
+          <div class="card">
+            <h3>Preuve du demi-cercle pour <span class="m"><var>h</var><sub>2</sub>(<var>ω</var>) = <span class="frac"><span class="num">1</span><span class="den">1 + <var>jωT</var></span></span></span> (Pages 62–63)</h3>
+            <p class="m-wrap"><var>R</var>(<var>ω</var>) = <span class="frac"><span class="num">1</span><span class="den">1 + <var>ω</var>²<var>T</var>²</span></span> = cos²<var>α</var> = <span class="frac"><span class="num">1 + cos 2<var>α</var></span><span class="den">2</span></span></p>
+            <p class="m-wrap"><var>X</var>(<var>ω</var>) = <span class="frac"><span class="num">−<var>ωT</var></span><span class="den">1 + <var>ω</var>²<var>T</var>²</span></span> = sin <var>α</var> · cos <var>α</var> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> sin 2<var>α</var></p>
+            <p class="m-wrap">⇒ cos(2<var>α</var>) = 2<var>R</var> − 1 et sin(2<var>α</var>) = 2<var>X</var> ⇒ (2<var>R</var> − 1)² + (2<var>X</var>)² = 1</p>
+            <div class="formula-row">
+              <span class="formula-box"><span class="m">[<var>R</var>(<var>ω</var>) − <span class="frac"><span class="num">1</span><span class="den">2</span></span>]² + [<var>X</var>(<var>ω</var>)]² = <span class="frac"><span class="num">1</span><span class="den">4</span></span></span></span>
+            </div>
+            <p class="muted">Demi-cercle inférieur de centre <span class="m"><var>O′</var>(½ ; 0)</span> et de rayon <span class="m"><var>R′</var> = ½</span>, transformé par l'inversion de centre <span class="m"><var>O</var></span> et de puissance 1 de la droite <span class="m">1 + <var>jωT</var></span>.</p>
+          </div>
+
+          <div class="card">
+            <h3>2<sup>e</sup> ordre : Parabole (<span class="m"><var>h</var><sub>3</sub></span>) &amp; Résonance (<span class="m"><var>h</var><sub>4</sub></span>) (Pages 63–65)</h3>
+            <ul>
+              <li><strong>Pour <span class="m"><var>h</var><sub>3</sub>(<var>ω</var>)</span> :</strong> <span class="m"><var>X</var>²(<var>ω</var>) = 4<var>ξ</var>²(1 − <var>R</var>(<var>ω</var>))</span> et <span class="m">∂<var>X</var>/∂<var>R</var> = −2<var>ξ</var>²/<var>X</var> &lt; 0</span> : décroît de <span class="m">+∞</span> (pour <span class="m"><var>R</var> → −∞</span>) à <span class="m">2<var>ξ</var></span> (en <span class="m"><var>R</var> = 0, <var>ω</var> = <var>ω</var><sub>b</sub></span>) puis <span class="m">0</span> (en <span class="m"><var>R</var> = 1, <var>ω</var> = 0</span>).</li>
+              <li><strong>Pour <span class="m"><var>h</var><sub>4</sub>(<var>ω</var>)</span> :</strong> avec <span class="m"><var>A</var> = [1 − (<var>ω</var>/<var>ω</var><sub>b</sub>)²]² + 4<var>ξ</var>²(<var>ω</var>/<var>ω</var><sub>b</sub>)²</span>, <span class="m">|<var>h</var><sub>4</sub>| = 1/√<var>A</var></span>, phase <span class="m">−<var>π</var> &lt; <var>α</var> &lt; 0</span>.</li>
+            </ul>
+            <div class="formula-row">
+              <span class="formula-box"><span class="m">Résonance si 2<var>ξ</var>² − 1 &lt; 0 (<var>ξ</var> &lt; 0,707) : &nbsp;<strong><var>ω</var><sub>R</sub> = <var>ω</var><sub>b</sub> <span class="sqrt"><span class="rad">√</span><span class="radicand">1 − 2<var>ξ</var>²</span></span></strong></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 : VI-4 — LIEU DE BLACK & ABAQUE DE NICHOLS (Pages 66 à 75)
+         ===================================================================== -->
+    <section class="chapter" id="sec-black" data-ch="sec-black">
+      <div class="chapter-header">
+        <h2>Chapitre VI (VI-4) — Lieu de Black &amp; Abaque de Nichols</h2>
+        <span class="page-tag">Pages 66 à 75</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Interactive Black Plane + Live Nichols Chart Reader -->
+        <div class="card">
+          <h3>Laboratoire Black–Nichols : Lieux élémentaires &amp; Lecteur d'abaque en direct (Pages 66–74)</h3>
+          <p>Dans le <strong>plan de Black</strong>, l'abscisse porte la phase <span class="m"><var>α</var>°</span> et l'ordonnée le gain <span class="m">|<var>H</var>|<sub>dB</sub></span>. L'<strong>abaque de Nichols</strong> superpose les courbes d'iso-module et d'iso-phase en boucle fermée pour lire directement <span class="m"><var>F</var>(<var>jω</var>) = <var>G</var>(<var>jω</var>)/[1 + <var>G</var>(<var>jω</var>)]</span> à partir de la boucle ouverte <span class="m"><var>G</var>(<var>jω</var>)</span>.</p>
+
+          <div class="sub-tabs" id="bnModeTabs">
+            <button type="button" class="sub-tab active" onclick="setBnMode('nichols', this)">1. Lecteur interactif de l'Abaque de Nichols (B.O. ↔ B.F.)</button>
+            <button type="button" class="sub-tab" onclick="setBnMode('elem', this)">2. Lieux élémentaires dans le plan de Black (h₁ à h₆)</button>
+          </div>
+
+          <!-- Mode 1: Interactive Nichols Abacus -->
+          <div id="bnNicholsPanel" class="svg-panel">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+              <button type="button" class="btn btn-primary" onclick="presetNichols(0, -90)">Point M du cours (p. 74) : 0 dB, −90°</button>
+              <button type="button" class="btn" onclick="presetNichols(6, -135)">Point proche résonance : +6 dB, −135°</button>
+              <button type="button" class="btn" onclick="presetNichols(-6, -150)">Point atténué : −6 dB, −150°</button>
+              <button type="button" class="btn" onclick="presetNichols(3, -60)">Point bien amorti : +3 dB, −60°</button>
+            </div>
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Boucle ouverte <span class="m">|<var>G</var>|<sub>dB</sub></span> :</strong>
+                <input id="nicGain" type="range" min="-16" max="16" step="0.5" value="0">
+                <span class="val-pill" id="nicGainVal">0.0 dB</span>
+              </label>
+              <label class="slider-group">
+                <strong>Boucle ouverte <span class="m">Arg(<var>G</var>)</span> :</strong>
+                <input id="nicPhase" type="range" min="-240" max="-15" step="1" value="-90">
+                <span class="val-pill" id="nicPhaseVal">−90°</span>
+              </label>
+            </div>
+            <svg id="nicholsSvg" viewBox="0 0 640 285" width="640" height="285" aria-label="Abaque de Nichols interactif"></svg>
+            <div class="metrics-grid" id="nicholsMetrics"></div>
+          </div>
+
+          <!-- Mode 2: Elementary functions in Black plane -->
+          <div id="bnElemPanel" class="svg-panel hidden">
+            <div class="sub-tabs" style="margin:0;" id="blackFnTabs">
+              <button type="button" class="sub-tab active" onclick="setBlackFn('h1', this)">h₁ = 1+jωT</button>
+              <button type="button" class="sub-tab" onclick="setBlackFn('h2', this)">h₂ = 1/(1+jωT)</button>
+              <button type="button" class="sub-tab" onclick="setBlackFn('h4', this)">h₄ : 2e ordre (dén.)</button>
+              <button type="button" class="sub-tab" onclick="setBlackFn('h3', this)">h₃ : 2e ordre (sym.)</button>
+              <button type="button" class="sub-tab" onclick="setBlackFn('h5', this)">h₅ = jωT (+90°)</button>
+              <button type="button" class="sub-tab" onclick="setBlackFn('h6', this)">h₆ = 1/(jωT) (−90°)</button>
+            </div>
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Curseur <span class="m"><var>u</var> = <var>ω</var>/<var>ω</var><sub>b</sub></span> :</strong>
+                <input id="blkU" type="range" min="-1.2" max="1.2" step="0.04" value="0">
+                <span class="val-pill" id="blkUVal">1.00</span>
+              </label>
+              <label class="slider-group" id="blkXiWrap" style="opacity:0.45;">
+                <strong>Amortissement <span class="m"><var>ξ</var></span> :</strong>
+                <input id="blkXi" type="range" min="0.2" max="1.3" step="0.05" value="0.35">
+                <span class="val-pill" id="blkXiVal">0.35</span>
+              </label>
+            </div>
+            <svg id="blackElemSvg" viewBox="0 0 620 250" width="620" height="250" aria-label="Lieu de Black des fonctions élémentaires"></svg>
+            <div class="info-callout" id="blackElemInfo"></div>
+          </div>
+        </div>
+
+        <!-- Retour non unitaire H(p) (Page 75) & Comparaison -->
+        <div class="card">
+          <h3>Remarque essentielle (Page 75) : Cas d'un retour non unitaire <span class="m"><var>H</var>(<var>p</var>)</span></h3>
+          <p>Lorsque la chaîne de retour comporte un bloc <span class="m"><var>H</var>(<var>p</var>)</span>, on se ramène à un système à retour unitaire de boucle ouverte <span class="m"><var>G</var>(<var>p</var>)·<var>H</var>(<var>p</var>)</span> suivi hors boucle du bloc <span class="m">1/<var>H</var>(<var>p</var>)</span> :</p>
+          <div class="svg-panel">
+            <svg viewBox="0 0 650 112" width="650" height="112" aria-label="Passage retour non unitaire vers Nichols">
+              <!-- Gauche -->
+              <line x1="6" y1="36" x2="48" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+              <text x="20" y="28" font-size="10.5" fill="currentColor">E(p)</text>
+              <circle cx="60" cy="36" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+              <line x1="70" y1="36" x2="104" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+              <rect x="106" y="18" width="58" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+              <text x="135" y="40" text-anchor="middle" font-size="11" fill="#16325b">G(p)</text>
+              <line x1="164" y1="36" x2="226" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+              <text x="202" y="28" font-size="10.5" fill="currentColor">S(p)</text>
+              <circle cx="190" cy="36" r="2.8" fill="#16325b"/>
+              <polyline points="190,36 190,88 166,88" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+              <rect x="106" y="72" width="58" height="32" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+              <text x="135" y="92" text-anchor="middle" font-size="11" fill="#16325b">H(p)</text>
+              <polyline points="106,88 60,88 60,48" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+              <text x="68" y="61" font-size="12" fill="#b4232c">−</text>
+              <!-- Equivalence -->
+              <text x="252" y="44" font-size="22" font-weight="700" fill="#16325b">≡</text>
+              <!-- Droite -->
+              <line x1="278" y1="36" x2="316" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+              <text x="290" y="28" font-size="10.5" fill="currentColor">E(p)</text>
+              <circle cx="328" cy="36" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+              <line x1="338" y1="36" x2="366" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+              <rect x="368" y="18" width="52" height="36" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.6"/>
+              <text x="394" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#146c43">G(p)</text>
+              <line x1="420" y1="36" x2="442" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+              <rect x="444" y="18" width="52" height="36" rx="5" fill="#e7f6ee" stroke="#146c43" stroke-width="1.6"/>
+              <text x="470" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#146c43">H(p)</text>
+              <line x1="496" y1="36" x2="546" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+              <text x="520" y="28" text-anchor="middle" font-size="10" fill="#526173">S′(p)</text>
+              <circle cx="518" cy="36" r="2.8" fill="#16325b"/>
+              <polyline points="518,36 518,86 328,86 328,48" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr)"/>
+              <text x="423" y="100" text-anchor="middle" font-size="10" fill="#526173">Retour unitaire (Nichols sur G·H)</text>
+              <rect x="548" y="18" width="58" height="36" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.6"/>
+              <text x="577" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3f00">1 / H(p)</text>
+              <line x1="606" y1="36" x2="644" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr)"/>
+              <text x="626" y="28" font-size="10.5" fill="currentColor">S(p)</text>
+            </svg>
+          </div>
+          <div class="formula-row">
+            <span class="formula-box">
+              <span class="m"><var>F</var>(<var>jω</var>) = <span class="frac"><span class="num"><var>S</var>(<var>jω</var>)</span><span class="den"><var>E</var>(<var>jω</var>)</span></span> = <span class="frac"><span class="num"><var>G</var>(<var>jω</var>)·<var>h</var>(<var>jω</var>)</span><span class="den">1 + <var>G</var>(<var>jω</var>)·<var>h</var>(<var>jω</var>)</span></span> · <span class="frac"><span class="num">1</span><span class="den"><var>h</var>(<var>jω</var>)</span></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 : CHAPITRE VII — QUELQUES DÉFINITIONS (Pages 76 à 78)
+         ===================================================================== -->
+    <section class="chapter" id="sec-ch7" data-ch="sec-ch7">
+      <div class="chapter-header">
+        <h2>Chapitre VII — Quelques définitions (Performances temporelles)</h2>
+        <span class="page-tag">Pages 76 à 78</span>
+      </div>
+      <div class="chapter-content">
+
+        <!-- Interactive Step-Response Metrics Explorer -->
+        <div class="card">
+          <h3>Explorateur interactif des grandeurs de la réponse indicielle (Pages 76–77)</h3>
+          <p>Pour un système bouclé réduit <span class="m"><var>S</var>(<var>p</var>) = <var>H</var>(<var>p</var>)·<var>E</var>(<var>p</var>)</span> avec <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num"><var>G</var>(<var>p</var>)</span><span class="den">1 + <var>G</var>(<var>p</var>)·<var>B</var>(<var>p</var>)</span></span></span>, observez comment évoluent le <strong>temps de montée <var>t</var><sub>m</sub></strong>, le <strong>temps de réponse <var>T</var><sub>r</sub></strong> (±5 %), la <strong>période propre</strong> et l'<strong>erreur statique <var>ε</var><sub>s</sub></strong> :</p>
+
+          <div class="sub-tabs" id="ch7ModeTabs">
+            <button type="button" class="sub-tab active" onclick="setCh7Mode('osc', this)">Réponse générale oscillante (Page 76)</button>
+            <button type="button" class="sub-tab" onclick="setCh7Mode('ord1', this)">Exemple du cours : 1er ordre H₁(p) = 1/(1+Tp) (Pages 77–78)</button>
+          </div>
+
+          <div class="svg-panel">
+            <div class="controls-bar" id="ch7OscControls">
+              <label class="slider-group">
+                <strong>Amortissement <span class="m"><var>ξ</var></span> :</strong>
+                <input id="c7Xi" type="range" min="0.2" max="0.9" step="0.05" value="0.35">
+                <span class="val-pill" id="c7XiVal">0.35</span>
+              </label>
+              <label class="slider-group">
+                <strong>Pulsation <span class="m"><var>ω</var><sub>n</sub></span> :</strong>
+                <input id="c7Wn" type="range" min="0.8" max="2.6" step="0.1" value="1.6">
+                <span class="val-pill" id="c7WnVal">1.6 rad/s</span>
+              </label>
+              <label class="slider-group">
+                <strong>Erreur statique <span class="m"><var>ε</var><sub>s</sub></span> :</strong>
+                <input id="c7Es" type="range" min="0" max="0.2" step="0.02" value="0.08">
+                <span class="val-pill" id="c7EsVal">0.08</span>
+              </label>
+            </div>
+            <div class="controls-bar hidden" id="ch7Ord1Controls">
+              <label class="slider-group">
+                <strong>Constante de temps <span class="m"><var>T</var></span> :</strong>
+                <input id="c7T" type="range" min="0.5" max="3.0" step="0.1" value="1.5">
+                <span class="val-pill" id="c7TVal">1.5 s</span>
+              </label>
+            </div>
+            <svg id="ch7Svg" viewBox="0 0 640 245" width="640" height="245" aria-label="Grandeurs temporelles Chapitre VII"></svg>
+            <div class="metrics-grid" id="ch7Metrics"></div>
+          </div>
+
+          <div class="grid-2" style="margin-top:8px;">
+            <div>
+              <h4>Définitions officielles du cours (Pages 76–77)</h4>
+              <ul>
+                <li><strong>Erreur statique <span class="m"><var>ε</var><sub>s</sub></span> :</strong> écart entre l'entrée et la sortie quand le régime permanent est atteint (ou écart entre sortie théorique et sortie finale).</li>
+                <li><strong>Temps de montée <span class="m"><var>t</var><sub>m</sub></span> (<em>Rise time</em>) :</strong> temps nécessaire pour passer de <strong>10 % à 90 %</strong> de la valeur finale.</li>
+                <li><strong>Temps de réponse <span class="m"><var>T</var><sub>r</sub></span> :</strong> temps après lequel la réponse ne s'écarte plus de <strong>±5 %</strong> de son état permanent (pour un échelon unitaire).</li>
+                <li><strong>Fréquence propre <span class="m"><var>f</var><sub>propre</sub></span> :</strong> fréquence des oscillations transitoires (période <span class="m">1/<var>f</var><sub>propre</sub></span>).</li>
+              </ul>
+            </div>
+            <div class="ok-box" style="margin-top:10px;">
+              <strong>Calculs analytiques — 1<sup>er</sup> ordre <span class="m"><var>H</var><sub>1</sub>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den">1+<var>Tp</var></span></span></span> (Pages 77–78) :</strong>
+              <p class="m-wrap" style="margin:4px 0;">Échelon <var>E</var>(<var>p</var>) = 1/<var>p</var> ⇒ <var>S</var>(<var>p</var>) = 1/<var>p</var> − 1/(<var>p</var> + 1/<var>T</var>) ⇒ <strong><var>s</var>(<var>t</var>) = 1 − <var>e</var><sup>−<var>t</var>/<var>T</var></sup></strong>.</p>
+              <ul style="margin:4px 0;">
+                <li><strong>Erreur statique :</strong> <span class="m"><var>ε</var><sub>s</sub> = [1 − (1 − <var>e</var><sup>−<var>t</var>/<var>T</var></sup>)]<sub><var>t</var>→∞</sub> = <strong>0</strong></span> (nulle).</li>
+                <li><strong>Temps de montée :</strong> <span class="m"><var>t</var><sub>m</sub> = <var>t</var><sub>90%</sub> − <var>t</var><sub>10%</sub> = <var>T</var>[ln 0,9 − ln 0,1] = <var>T</var> ln 9 = <strong>2,2 <var>T</var></strong></span>.</li>
+                <li><strong>Temps de réponse :</strong> <span class="m"><var>e</var><sup>−<var>t</var><sub>r</sub>/<var>T</var></sup> = 0,05 ⇒ <var>t</var><sub>r</sub> = −<var>T</var> ln(0,05) = <strong>3 <var>T</var></strong></span>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 : AUTO-ÉVALUATION RAPIDE (8 QCM — PAGES 49 à 78)
+         ===================================================================== -->
+    <section class="chapter" id="quiz-section" data-ch="quiz-section">
+      <div class="chapter-header">
+        <h2>Auto-évaluation rapide — Partie 3 (8 QCM, Pages 49 à 78)</h2>
+        <span class="page-tag" id="quizScoreTag">Score : 0 / 8</span>
+      </div>
+      <div class="chapter-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <p class="muted" style="margin:0;">Testez votre maîtrise des diagrammes de Bode, Nyquist, Black–Nichols et des définitions du Chapitre VII.</p>
+          <button type="button" class="btn" onclick="resetQuiz()">Réinitialiser le quiz</button>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <footer>
+      CNAM — UE AUT001 : Fiche Interactive Partie 3 (Chapitres VI et VII, Pages 49 à 78) • 100 % autonome (HTML/CSS/SVG natif, prêt pour impression PDF).
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. NAVIGATION, THEME & LIVE SEARCH WITH HIGHLIGHTING
+       ========================================================================= */
+    const tabs = document.querySelectorAll('#chapterTabs .tab-btn');
+    const chapters = document.querySelectorAll('.chapter');
+    const matchInfo = document.getElementById('matchInfo');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const themeBtn = document.getElementById('themeBtn');
+    let activeTab = 'all';
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.target;
+        applyFilter();
+      });
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.dataset.theme === 'dark';
+      html.dataset.theme = isDark ? 'light' : 'dark';
+      themeBtn.textContent = isDark ? 'Thème : Clair' : 'Thème : Sombre';
+    });
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.hl').forEach(m => {
+        const p = m.parentNode;
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        p.normalize();
+      });
+    }
+
+    function highlightIn(root, q) {
+      if (!q) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => {
+          if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const t = n.parentNode && n.parentNode.tagName;
+          if (['SCRIPT', 'STYLE', 'MARK', 'SVG', 'TEXT', 'INPUT', 'BUTTON'].includes(t)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp('(' + esc + ')', 'gi');
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n => {
+        if (re.test(n.nodeValue)) {
+          const span = document.createElement('span');
+          span.innerHTML = n.nodeValue.replace(re, '<mark class="hl">$1</mark>');
+          n.parentNode.replaceChild(span, n);
+          while (span.firstChild) span.parentNode.insertBefore(span.firstChild, span);
+          span.remove();
+        }
+      });
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearch.style.display = q ? 'inline-block' : 'none';
+      clearHighlights();
+      let shown = 0;
+      chapters.forEach(ch => {
+        const tabOk = activeTab === 'all' || ch.dataset.ch === activeTab;
+        const textOk = !q || ch.textContent.toLowerCase().includes(q);
+        if (tabOk && textOk) {
+          ch.classList.remove('hidden');
+          if (q) highlightIn(ch, searchInput.value.trim());
+          shown++;
+        } else {
+          ch.classList.add('hidden');
+        }
+      });
+      matchInfo.textContent = shown + (shown > 1 ? ' modules affichés' : ' module affiché');
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    clearSearch.addEventListener('click', () => { searchInput.value = ''; applyFilter(); searchInput.focus(); });
+
+    /* =========================================================================
+       2. VI-2 : INTERACTIVE BODE BUILDER (h1 to h6, order n, wb, xi)
+       ========================================================================= */
+    let curBodeFn = 'h1';
+    window.setBodeFn = function(fn, btn) {
+      curBodeFn = fn;
+      document.querySelectorAll('#bodeFnTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const is2nd = (fn === 'h3' || fn === 'h4');
+      document.getElementById('bodeXi').disabled = !is2nd;
+      document.getElementById('bodeXiWrap').style.opacity = is2nd ? '1' : '0.45';
+      drawBode();
+    };
+
+    function evalElem(fn, u, n, xi) {
+      // u = w / wb. Returns { db, deg, asymDb, asymDeg }
+      let db = 0, deg = 0, asymDb = 0, asymDeg = 0;
+      if (fn === 'h1' || fn === 'h2') {
+        const s = fn === 'h1' ? 1 : -1;
+        db = s * 10 * n * Math.log10(1 + u * u);
+        deg = s * n * Math.atan(u) * 180 / Math.PI;
+        asymDb = u < 1 ? 0 : s * 20 * n * Math.log10(u);
+        asymDeg = u < 1 ? 0 : s * 90 * n;
+      } else if (fn === 'h3' || fn === 'h4') {
+        const s = fn === 'h3' ? 1 : -1;
+        const re = 1 - u * u;
+        const im = 2 * xi * u;
+        db = s * 10 * n * Math.log10(re * re + im * im);
+        let ph = Math.atan2(im, re) * 180 / Math.PI; // 0 to 180
+        deg = s * n * ph;
+        asymDb = u < 1 ? 0 : s * 40 * n * Math.log10(u);
+        asymDeg = u < 1 ? 0 : s * 180 * n;
+      } else if (fn === 'h5' || fn === 'h6') {
+        const s = fn === 'h5' ? 1 : -1;
+        db = s * 20 * n * Math.log10(u);
+        deg = s * 90 * n;
+        asymDb = db;
+        asymDeg = deg;
+      }
+      return { db, deg, asymDb, asymDeg };
+    }
+
+    function drawBode() {
+      const n = parseInt(document.getElementById('bodeN').value, 10);
+      const wb = parseFloat(document.getElementById('bodeWb').value);
+      const xi = parseFloat(document.getElementById('bodeXi').value);
+      const showExact = document.getElementById('bodeExactChk').checked;
+
+      document.getElementById('bodeNVal').textContent = 'n = ' + n;
+      document.getElementById('bodeWbVal').textContent = wb.toFixed(1) + ' rad/s';
+      document.getElementById('bodeXiVal').textContent = xi.toFixed(2);
+
+      // Log10(w) range: -2 to +2 (0.01 to 100 rad/s)
+      const ox = 64, wPlot = 540;
+      const gTop = 20, gH = 115, gMid = gTop + gH / 2; // Gain panel: -60 to +60 dB (or scaled for n)
+      const pTop = 178, pH = 105, pMid = pTop + pH / 2;
+      const dbMax = Math.max(60, 40 * n);
+      const degMax = (curBodeFn === 'h3' || curBodeFn === 'h4') ? 200 * n : 110 * n;
+
+      const xOfLogW = lw => ox + ((lw + 2) / 4) * wPlot;
+      const yOfDb = db => gMid - (Math.max(-dbMax, Math.min(dbMax, db)) / dbMax) * (gH / 2 - 4);
+      const yOfDeg = deg => pMid - (Math.max(-degMax, Math.min(degMax, deg)) / degMax) * (pH / 2 - 4);
+
+      let html = '';
+      // Grid lines & decade ticks
+      [-2, -1, 0, 1, 2].forEach(lw => {
+        const x = xOfLogW(lw);
+        const lbl = lw < 0 ? (Math.pow(10, lw)).toFixed(-lw) : Math.pow(10, lw).toString();
+        html += `<line x1="${x}" y1="${gTop}" x2="${x}" y2="${gTop + gH}" stroke="#cbd5e1" stroke-dasharray="2,3" opacity="0.6"/>
+                 <line x1="${x}" y1="${pTop}" x2="${x}" y2="${pTop + pH}" stroke="#cbd5e1" stroke-dasharray="2,3" opacity="0.6"/>
+                 <text x="${x}" y="${pTop + pH + 16}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+      });
+
+      // Axes Gain
+      html += `<line x1="${ox}" y1="${gMid}" x2="${ox + wPlot + 12}" y2="${gMid}" stroke="currentColor" stroke-width="1.2"/>
+               <line x1="${ox}" y1="${gTop + gH}" x2="${ox}" y2="${gTop - 8}" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+               <text x="${ox - 8}" y="${gMid + 4}" text-anchor="end" font-size="10" fill="#64748b">0 dB</text>
+               <text x="${ox - 8}" y="${gTop + 8}" text-anchor="end" font-size="9.5" fill="#64748b">+${dbMax}</text>
+               <text x="${ox - 8}" y="${gTop + gH - 2}" text-anchor="end" font-size="9.5" fill="#64748b">−${dbMax}</text>
+               <text x="${ox + 8}" y="${gTop - 6}" font-size="11" font-weight="700" fill="#16325b">Gain |h(ω)| (dB)</text>`;
+
+      // Axes Phase
+      html += `<line x1="${ox}" y1="${pMid}" x2="${ox + wPlot + 12}" y2="${pMid}" stroke="currentColor" stroke-width="1.2"/>
+               <line x1="${ox}" y1="${pTop + pH}" x2="${ox}" y2="${pTop - 8}" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+               <text x="${ox - 8}" y="${pMid + 4}" text-anchor="end" font-size="10" fill="#64748b">0°</text>
+               <text x="${ox - 8}" y="${pTop + 8}" text-anchor="end" font-size="9.5" fill="#64748b">+${degMax}°</text>
+               <text x="${ox - 8}" y="${pTop + pH - 2}" text-anchor="end" font-size="9.5" fill="#64748b">−${degMax}°</text>
+               <text x="${ox + 8}" y="${pTop - 6}" font-size="11" font-weight="700" fill="#16325b">Phase φ (°)</text>
+               <text x="${ox + wPlot + 12}" y="${pTop + pH + 16}" text-anchor="end" font-size="10.5" font-style="italic" fill="currentColor">ω (échelle log)</text>`;
+
+      // Break frequency vertical marker
+      const logWb = Math.log10(wb);
+      const xWb = xOfLogW(logWb);
+      html += `<line x1="${xWb.toFixed(1)}" y1="${gTop}" x2="${xWb.toFixed(1)}" y2="${pTop + pH}" stroke="#b4232c" stroke-width="1.2" stroke-dasharray="4,3"/>
+               <text x="${xWb.toFixed(1)}" y="${gTop + gH + 14}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b4232c">ω_b = ${wb.toFixed(1)}</text>`;
+
+      // Build Asymptotic & Exact paths
+      let dAsymG = '', dRealG = '', dAsymP = '', dRealP = '';
+      const Npts = 200;
+      for (let i = 0; i <= Npts; i++) {
+        const lw = -2 + (i / Npts) * 4;
+        const w = Math.pow(10, lw);
+        const u = w / wb;
+        const val = evalElem(curBodeFn, u, n, xi);
+        const x = xOfLogW(lw).toFixed(1);
+        const cmd = i === 0 ? 'M' : 'L';
+        dAsymG += `${cmd} ${x} ${yOfDb(val.asymDb).toFixed(1)} `;
+        dRealG += `${cmd} ${x} ${yOfDb(val.db).toFixed(1)} `;
+        dAsymP += `${cmd} ${x} ${yOfDeg(val.asymDeg).toFixed(1)} `;
+        dRealP += `${cmd} ${x} ${yOfDeg(val.deg).toFixed(1)} `;
+      }
+
+      html += `<path d="${dAsymG}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,3"/>
+               <path d="${dAsymP}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,3"/>`;
+      if (showExact) {
+        html += `<path d="${dRealG}" fill="none" stroke="#16325b" stroke-width="2.6"/>
+                 <path d="${dRealP}" fill="none" stroke="#2563a6" stroke-width="2.6"/>`;
+      }
+
+      // Highlight point at w = wb
+      const atWb = evalElem(curBodeFn, 1, n, xi);
+      html += `<circle cx="${xWb.toFixed(1)}" cy="${yOfDb(atWb.db).toFixed(1)}" r="4" fill="#b4232c"/>
+               <circle cx="${xWb.toFixed(1)}" cy="${yOfDeg(atWb.deg).toFixed(1)}" r="4" fill="#b4232c"/>`;
+
+      document.getElementById('bodeSvg').innerHTML = html;
+
+      // Metrics summary
+      let slopeTxt = '', phRange = '', resTxt = 'Aucune';
+      if (curBodeFn === 'h1') { slopeTxt = `0 puis +${n} (+${20 * n} dB/déc)`; phRange = `0° → +${90 * n}°`; }
+      else if (curBodeFn === 'h2') { slopeTxt = `0 puis −${n} (−${20 * n} dB/déc)`; phRange = `0° → −${90 * n}°`; }
+      else if (curBodeFn === 'h3') { slopeTxt = `0 puis +${2 * n} (+${40 * n} dB/déc)`; phRange = `0° → +${180 * n}°`; resTxt = xi < 0.707 ? `Antirésonance ω_R=${(wb * Math.sqrt(1 - 2 * xi * xi)).toFixed(2)}` : 'Aucune (ξ² ≥ ½)'; }
+      else if (curBodeFn === 'h4') { slopeTxt = `0 puis −${2 * n} (−${40 * n} dB/déc)`; phRange = `0° → −${180 * n}°`; resTxt = xi < 0.707 ? `Résonance ω_R=${(wb * Math.sqrt(1 - 2 * xi * xi)).toFixed(2)}` : 'Aucune (ξ² ≥ ½)'; }
+      else if (curBodeFn === 'h5') { slopeTxt = `+${n} partout (+${20 * n} dB/déc)`; phRange = `+${90 * n}° (cte)`; }
+      else { slopeTxt = `−${n} partout (−${20 * n} dB/déc)`; phRange = `−${90 * n}° (cte)`; }
+
+      document.getElementById('bodeMetrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">Pentes asymptotiques</span><span class="mval">${slopeTxt}</span></div>
+        <div class="metric-tile"><span class="mlbl">Gain exact en ω_b</span><span class="mval">${atWb.db >= 0 ? '+' : ''}${atWb.db.toFixed(1)} dB</span></div>
+        <div class="metric-tile"><span class="mlbl">Phase exacte en ω_b</span><span class="mval">${atWb.deg >= 0 ? '+' : ''}${atWb.deg.toFixed(1)}°</span></div>
+        <div class="metric-tile"><span class="mlbl">Asymptotes de phase / Résonance</span><span class="mval">${(curBodeFn === 'h3' || curBodeFn === 'h4') ? resTxt : phRange}</span></div>
+      `;
+    }
+
+    ['bodeN', 'bodeWb', 'bodeXi', 'bodeExactChk'].forEach(id => document.getElementById(id).addEventListener('input', drawBode));
+    drawBode();
+
+    /* =========================================================================
+       3. PAGE 72 : BODE COMPOSITION WORKBENCH (2 Course Examples)
+       ========================================================================= */
+    let curCompEx = 1;
+    window.setBodeComp = function(ex, btn) {
+      curCompEx = ex;
+      document.querySelectorAll('#bodeCompTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      drawBodeComp();
+    };
+
+    function drawBodeComp() {
+      const showParts = document.getElementById('compShowParts').checked;
+      const showExact = document.getElementById('compShowExact').checked;
+      // T1 > T2 -> w1 = 0.5, w2 = 5 (log10: -0.30 and +0.70)
+      const w1 = 0.5, w2 = 5.0;
+      const ox = 64, wPlot = 540, gTop = 18, gH = 112, gMid = gTop + gH / 2;
+      const pTop = 166, pH = 92, pBot = pTop + pH - 8;
+      const xOf = lw => ox + ((lw + 1.5) / 3.5) * wPlot; // log10 w from -1.5 to +2.0
+      const yDb = db => gMid - (Math.max(-45, Math.min(45, db)) / 45) * (gH / 2 - 4);
+      const yDeg = deg => pBot - (deg / 180) * (pH - 16);
+
+      let html = `
+        <line x1="${ox}" y1="${gMid}" x2="${ox + wPlot + 10}" y2="${gMid}" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="${ox}" y1="${gTop + gH}" x2="${ox}" y2="${gTop - 6}" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+        <text x="${ox - 8}" y="${gMid + 4}" text-anchor="end" font-size="10" fill="#64748b">0 dB</text>
+        <text x="${ox + 8}" y="${gTop + 4}" font-size="10.5" font-weight="700" fill="#16325b">Gain |H(p)| (dB)</text>
+        <line x1="${ox}" y1="${pBot}" x2="${ox + wPlot + 10}" y2="${pBot}" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="${ox}" y1="${pBot + 6}" x2="${ox}" y2="${pTop - 4}" stroke="currentColor" stroke-width="1.2" marker-end="url(#arrDark)"/>
+        <text x="${ox - 8}" y="${pBot + 4}" text-anchor="end" font-size="10" fill="#64748b">0</text>
+        <text x="${ox - 8}" y="${yDeg(90).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">+π/2</text>
+        <text x="${ox - 8}" y="${yDeg(180).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">+π</text>
+      `;
+
+      const x1 = xOf(Math.log10(w1)), x2 = xOf(Math.log10(w2));
+      html += `<line x1="${x1.toFixed(1)}" y1="${gTop}" x2="${x1.toFixed(1)}" y2="${pBot}" stroke="#b4232c" stroke-dasharray="3,3"/>
+               <line x1="${x2.toFixed(1)}" y1="${gTop}" x2="${x2.toFixed(1)}" y2="${pBot}" stroke="#d97706" stroke-dasharray="3,3"/>
+               <text x="${x1.toFixed(1)}" y="${gTop + gH + 13}" text-anchor="middle" font-size="10" font-weight="700" fill="#b4232c">ω₁ = 1/T₁</text>
+               <text x="${x2.toFixed(1)}" y="${gTop + gH + 13}" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">ω₂ = 1/T₂</text>`;
+
+      let p1G = '', p2G = '', resAG = '', resEG = '', resAP = '', resEP = '';
+      for (let i = 0; i <= 180; i++) {
+        const lw = -1.5 + (i / 180) * 3.5;
+        const w = Math.pow(10, lw);
+        const x = xOf(lw).toFixed(1);
+        const cmd = i === 0 ? 'M' : 'L';
+        let gA1, gA2, gE, pA, pE;
+        if (curCompEx === 1) {
+          // H(p) = (1 + T1 p)(T2 p) = (1 + j w/w1)(j w/w2)
+          gA1 = w < w1 ? 0 : 20 * Math.log10(w / w1);
+          gA2 = 20 * Math.log10(w / w2);
+          gE = 10 * Math.log10(1 + (w / w1) * (w / w1)) + 20 * Math.log10(w / w2);
+          pA = w < w1 ? 90 : 180;
+          pE = 90 + Math.atan(w / w1) * 180 / Math.PI;
+        } else {
+          // H(p) = (T1 p)/(1 + T2 p) = (j w/w1)/(1 + j w/w2)
+          gA1 = 20 * Math.log10(w / w1);
+          gA2 = w < w2 ? 0 : -20 * Math.log10(w / w2);
+          gE = 20 * Math.log10(w / w1) - 10 * Math.log10(1 + (w / w2) * (w / w2));
+          pA = w < w2 ? 90 : 0;
+          pE = 90 - Math.atan(w / w2) * 180 / Math.PI;
+        }
+        p1G += `${cmd} ${x} ${yDb(gA1).toFixed(1)} `;
+        p2G += `${cmd} ${x} ${yDb(gA2).toFixed(1)} `;
+        resAG += `${cmd} ${x} ${yDb(gA1 + gA2).toFixed(1)} `;
+        resEG += `${cmd} ${x} ${yDb(gE).toFixed(1)} `;
+        resAP += `${cmd} ${x} ${yDeg(pA).toFixed(1)} `;
+        resEP += `${cmd} ${x} ${yDeg(pE).toFixed(1)} `;
+      }
+
+      if (showParts) {
+        html += `<path d="${p1G}" fill="none" stroke="#146c43" stroke-width="1.4" stroke-dasharray="4,3"/>
+                 <path d="${p2G}" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3"/>`;
+      }
+      html += `<path d="${resAG}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,3"/>
+               <path d="${resAP}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,3"/>`;
+      if (showExact) {
+        html += `<path d="${resEG}" fill="none" stroke="#16325b" stroke-width="2.6"/>
+                 <path d="${resEP}" fill="none" stroke="#2563a6" stroke-width="2.6"/>`;
+      }
+      document.getElementById('bodeCompSvg').innerHTML = html;
+
+      document.getElementById('bodeCompDesc').innerHTML = curCompEx === 1
+        ? '<strong>1er exemple : <span class="m"><var>H</var>(<var>p</var>) = (1 + <var>T</var><sub>1</sub><var>p</var>)(<var>T</var><sub>2</sub><var>p</var>)</span></strong> — Module : pente <strong>+1</strong> (venant de <span class="m"><var>T</var><sub>2</sub><var>p</var></span>) pour <span class="m"><var>ω</var> &lt; <var>ω</var><sub>1</sub></span>, puis cassure en <span class="m"><var>ω</var><sub>1</sub></span> donnant pente <strong>+2</strong>. Phase : palier <strong>+π/2</strong> pour <span class="m"><var>ω</var> &lt; <var>ω</var><sub>1</sub></span>, puis saut vers <strong>+π</strong>.'
+        : '<strong>2e exemple : <span class="m"><var>H</var>(<var>p</var>) = <span class="frac"><span class="num"><var>T</var><sub>1</sub><var>p</var></span><span class="den">1 + <var>T</var><sub>2</sub><var>p</var></span></span></span></strong> — Module : pente <strong>+1</strong> coupant 0 dB en <span class="m"><var>ω</var><sub>1</sub></span>, puis cassure en <span class="m"><var>ω</var><sub>2</sub></span> (pentes +1 et −1) donnant une asymptote horizontale de <strong>pente 0</strong>. Phase : palier <strong>+π/2</strong> pour <span class="m"><var>ω</var> &lt; <var>ω</var><sub>2</sub></span>, puis retour à <strong>0 rad</strong>.';
+    }
+
+    ['compShowParts', 'compShowExact'].forEach(id => document.getElementById(id).addEventListener('change', drawBodeComp));
+    drawBodeComp();
+
+    /* =========================================================================
+       4. VI-3 : INTERACTIVE NYQUIST EXPLORER WITH LIVE OMEGA SCRUBBER
+       ========================================================================= */
+    let curNyqFn = 'h1';
+    window.setNyqFn = function(fn, btn) {
+      curNyqFn = fn;
+      document.querySelectorAll('#nyqFnTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const is2nd = (fn === 'h3' || fn === 'h4');
+      document.getElementById('nyqXi').disabled = !is2nd;
+      document.getElementById('nyqXiWrap').style.opacity = is2nd ? '1' : '0.45';
+      drawNyquist();
+    };
+
+    function evalNyq(fn, u, xi) {
+      if (fn === 'h1') return { re: 1, im: u };
+      if (fn === 'h2') { const d = 1 + u * u; return { re: 1 / d, im: -u / d }; }
+      if (fn === 'h3') return { re: 1 - u * u, im: 2 * xi * u };
+      if (fn === 'h4') {
+        const a = 1 - u * u, b = 2 * xi * u, A = a * a + b * b;
+        return { re: a / A, im: -b / A };
+      }
+      if (fn === 'h5') return { re: 0, im: u };
+      return { re: 0, im: -1 / u };
+    }
+
+    const nyqNotes = {
+      h1: '<strong>h₁(ω) = 1 + jωT :</strong> demi-droite verticale <span class="m"><var>R</var>(<var>ω</var>) = 1</span>, partant de <span class="m">(1, 0)</span> pour <span class="m"><var>ω</var> = 0</span> et montant vers <span class="m"><var>X</var> → +∞</span>.',
+      h2: '<strong>h₂(ω) = 1 / (1 + jωT) :</strong> demi-cercle inférieur de centre <span class="m">(½, 0)</span> et rayon <span class="m">½</span>. Parcouru dans le sens horaire de <span class="m">(1, 0)</span> vers <span class="m">(0, 0)</span>, passant par <span class="m">(½, −½)</span> en <span class="m"><var>ω</var> = <var>ω</var><sub>b</sub></span> (<span class="m"><var>α</var> = −45°</span>).',
+      h3: '<strong>h₃(ω) = 1 − u² + 2jξu :</strong> arc de parabole <span class="m"><var>X</var>² = 4<var>ξ</var>²(1 − <var>R</var>)</span>, partant de <span class="m">(1, 0)</span>, coupant l\'axe imaginaire en <span class="m">(0, 2<var>ξ</var>)</span> pour <span class="m"><var>ω</var> = <var>ω</var><sub>b</sub></span>.',
+      h4: '<strong>h₄(ω) = [1 − u² + 2jξu]⁻¹ :</strong> part de <span class="m">(1, 0)</span> et arrive en <span class="m">(0, 0)</span> par le demi-plan inférieur (<span class="m">−180° &lt; <var>α</var> &lt; 0°</span>). Résonance si <span class="m"><var>ξ</var>² &lt; ½</span> en <span class="m"><var>ω</var><sub>R</sub> = <var>ω</var><sub>b</sub>√(1 − 2<var>ξ</var>²)</span>.',
+      h5: '<strong>h₅(ω) = jωT :</strong> demi-axe imaginaire positif (<span class="m"><var>R</var> = 0, <var>X</var> ≥ 0</span>), de <span class="m">(0, 0)</span> vers <span class="m">+j∞</span>.',
+      h6: '<strong>h₆(ω) = 1 / (jωT) :</strong> demi-axe imaginaire négatif (<span class="m"><var>R</var> = 0, <var>X</var> ≤ 0</span>), partant de <span class="m">−j∞</span> pour <span class="m"><var>ω</var> → 0</span> et remontant vers <span class="m">(0, 0)</span>.'
+    };
+
+    function drawNyquist() {
+      const logU = parseFloat(document.getElementById('nyqU').value);
+      const u = Math.pow(10, logU);
+      const xi = parseFloat(document.getElementById('nyqXi').value);
+      document.getElementById('nyqUVal').textContent = u.toFixed(2);
+      document.getElementById('nyqXiVal').textContent = xi.toFixed(2);
+
+      // Dynamic viewport center & scale per function
+      let ox = 260, oy = 140, sc = 110;
+      if (curNyqFn === 'h1') { ox = 200; oy = 220; sc = 95; }
+      else if (curNyqFn === 'h2') { ox = 160; oy = 65; sc = 260; }
+      else if (curNyqFn === 'h3') { ox = 390; oy = 225; sc = 80; }
+      else if (curNyqFn === 'h4') { ox = 310; oy = 55; sc = Math.min(130, 145 * Math.max(0.45, xi)); }
+      else if (curNyqFn === 'h5') { ox = 310; oy = 225; sc = 70; }
+      else { ox = 310; oy = 45; sc = 70; }
+
+      const px = r => ox + r * sc;
+      const py = im => oy - im * sc;
+
+      let html = `
+        <line x1="25" y1="${oy}" x2="595" y2="${oy}" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+        <line x1="${ox}" y1="252" x2="${ox}" y2="14" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+        <text x="588" y="${oy - 8}" text-anchor="end" font-size="11" font-style="italic" fill="currentColor">R(ω)</text>
+        <text x="${ox + 8}" y="22" font-size="11" font-style="italic" fill="currentColor">X(ω)</text>
+      `;
+
+      // Reference point (1, 0) if relevant
+      if (['h1', 'h2', 'h3', 'h4'].includes(curNyqFn)) {
+        html += `<circle cx="${px(1).toFixed(1)}" cy="${oy}" r="3" fill="#64748b"/>
+                 <text x="${(px(1) + 5).toFixed(1)}" y="${oy - 6}" font-size="10" fill="#64748b">1 (ω=0)</text>`;
+      }
+
+      // Curve path
+      let d = '', started = false;
+      for (let i = 0; i <= 220; i++) {
+        const uu = Math.pow(10, -2.0 + (i / 220) * 3.5);
+        const pt = evalNyq(curNyqFn, uu, xi);
+        const x = px(pt.re), y = py(pt.im);
+        if (x >= 20 && x <= 600 && y >= 10 && y <= 255) {
+          d += (started ? 'L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+          started = true;
+        }
+      }
+      html += `<path d="${d}" fill="none" stroke="#16325b" stroke-width="2.6"/>`;
+
+      // Live point M(u) & radius vector
+      const cur = evalNyq(curNyqFn, u, xi);
+      const rMag = Math.hypot(cur.re, cur.im);
+      let angDeg = Math.atan2(cur.im, cur.re) * 180 / Math.PI;
+      if (curNyqFn === 'h4' && angDeg > 0) angDeg -= 360;
+      if (curNyqFn === 'h3' && angDeg < 0) angDeg += 360;
+
+      const mx = Math.max(24, Math.min(596, px(cur.re)));
+      const my = Math.max(14, Math.min(252, py(cur.im)));
+      const nyqAnchor = mx > 495 ? 'end' : 'start';
+      const nyqLx = mx > 495 ? mx - 8 : mx + 8;
+      const nyqLy = Math.max(20, Math.min(248, my - 6));
+      html += `<line x1="${ox}" y1="${oy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#b4232c" stroke-width="1.8" stroke-dasharray="4,3"/>
+               <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5" fill="#b4232c"/>
+               <text x="${nyqLx.toFixed(1)}" y="${nyqLy.toFixed(1)}" text-anchor="${nyqAnchor}" font-size="10.5" font-weight="700" fill="#b4232c" style="paint-order:stroke; stroke:var(--surface-alt); stroke-width:3px;">M(u=${u.toFixed(2)})</text>`;
+
+      document.getElementById('nyqSvg').innerHTML = html;
+      document.getElementById('nyqMetrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">Partie réelle R(ω)</span><span class="mval">${cur.re.toFixed(3)}</span></div>
+        <div class="metric-tile"><span class="mlbl">Partie imaginaire X(ω)</span><span class="mval">${cur.im.toFixed(3)}</span></div>
+        <div class="metric-tile"><span class="mlbl">Module r = |H(jω)|</span><span class="mval">${rMag.toFixed(3)}</span></div>
+        <div class="metric-tile"><span class="mlbl">Argument α</span><span class="mval">${angDeg.toFixed(1)}°</span></div>
+      `;
+      document.getElementById('nyqTheory').innerHTML = nyqNotes[curNyqFn];
+    }
+
+    ['nyqU', 'nyqXi'].forEach(id => document.getElementById(id).addEventListener('input', drawNyquist));
+    drawNyquist();
+
+    /* =========================================================================
+       5. VI-4 : BLACK–NICHOLS LAB & LIVE NICHOLS CHART READER
+       ========================================================================= */
+    window.setBnMode = function(mode, btn) {
+      document.querySelectorAll('#bnModeTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('bnNicholsPanel').classList.toggle('hidden', mode !== 'nichols');
+      document.getElementById('bnElemPanel').classList.toggle('hidden', mode !== 'elem');
+    };
+
+    window.presetNichols = function(gDb, phDeg) {
+      document.getElementById('nicGain').value = gDb;
+      document.getElementById('nicPhase').value = phDeg;
+      drawNichols();
+    };
+
+    // Exact closed-loop contour generator: G = F / (1 - F)
+    function drawNichols() {
+      const gDb = parseFloat(document.getElementById('nicGain').value);
+      const phDeg = parseFloat(document.getElementById('nicPhase').value);
+      document.getElementById('nicGainVal').textContent = (gDb >= 0 ? '+' : '') + gDb.toFixed(1) + ' dB';
+      document.getElementById('nicPhaseVal').textContent = phDeg + '°';
+
+      // Plane: phase -270° to 0° (x: 48 to 600), gain -20 dB to +20 dB (y: 260 to 20)
+      const xOfPh = deg => 48 + ((deg + 270) / 270) * 552;
+      const yOfDb = db => 140 - (db / 20) * 116;
+
+      let html = '';
+      // Grid
+      [-240, -180, -135, -90, -45, 0].forEach(deg => {
+        const x = xOfPh(deg);
+        html += `<line x1="${x.toFixed(1)}" y1="22" x2="${x.toFixed(1)}" y2="258" stroke="#cbd5e1" stroke-dasharray="${deg === -180 ? '5,3' : '2,3'}" stroke-width="${deg === -180 ? 1.3 : 0.9}"/>
+                 <text x="${x.toFixed(1)}" y="274" text-anchor="middle" font-size="10" fill="#64748b">${deg}°</text>`;
+      });
+      [-15, -10, -5, 0, 5, 10, 15].forEach(db => {
+        const y = yOfDb(db);
+        html += `<line x1="48" y1="${y.toFixed(1)}" x2="600" y2="${y.toFixed(1)}" stroke="${db === 0 ? 'currentColor' : '#cbd5e1'}" stroke-dasharray="${db === 0 ? '' : '2,3'}" stroke-width="${db === 0 ? 1.2 : 0.9}"/>
+                 <text x="42" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">${db > 0 ? '+' + db : db}</text>`;
+      });
+
+      // Exact closed-loop iso-gain contours M_dB = 6, 3, 1.5, 0, -3 dB
+      [
+        { mDb: 6, col: '#2563a6', lbl: '+6 dB' },
+        { mDb: 3, col: '#3b82f6', lbl: '+3 dB' },
+        { mDb: 1.5, col: '#60a5fa', lbl: '+1,5 dB' },
+        { mDb: -3, col: '#d97706', lbl: '−3 dB' }
+      ].forEach(c => {
+        const M = Math.pow(10, c.mDb / 20);
+        let d = '', started = false, lblPt = null;
+        for (let k = 0; k <= 360; k += 2) {
+          const th = (k * Math.PI) / 180;
+          const fr = M * Math.cos(th), fi = M * Math.sin(th);
+          const dr = 1 - fr, di = -fi, den = dr * dr + di * di;
+          if (den < 1e-6) continue;
+          const gr = (fr * dr + fi * di) / den;
+          const gi = (fi * dr - fr * di) / den;
+          const gdb = 10 * Math.log10(gr * gr + gi * gi);
+          let gd = Math.atan2(gi, gr) * 180 / Math.PI;
+          if (gd > 0) gd -= 360;
+          if (gd < -270 || gd > 0 || gdb < -20 || gdb > 20) { started = false; continue; }
+          const x = xOfPh(gd), y = yOfDb(gdb);
+          d += (started ? 'L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+          started = true;
+          if (!lblPt && c.mDb > 0 && Math.abs(gd + 180) < 6 && gdb > 0) lblPt = { x, y };
+          if (!lblPt && c.mDb === -3 && Math.abs(gd + 45) < 4) lblPt = { x, y };
+        }
+        html += `<path d="${d}" fill="none" stroke="${c.col}" stroke-width="1.5" opacity="0.85"/>`;
+        if (lblPt) {
+          html += `<text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y - 4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="${c.col}">${c.lbl}</text>`;
+        }
+      });
+
+      // Exact closed-loop iso-phase contours (-45°, -90°)
+      [-45, -90].forEach(pCl => {
+        const th = (pCl * Math.PI) / 180;
+        let d = '', started = false;
+        for (let i = 1; i <= 180; i++) {
+          const M = Math.pow(10, -1.2 + (i / 180) * 2.2);
+          const fr = M * Math.cos(th), fi = M * Math.sin(th);
+          const dr = 1 - fr, di = -fi, den = dr * dr + di * di;
+          if (den < 1e-5) continue;
+          const gr = (fr * dr + fi * di) / den;
+          const gi = (fi * dr - fr * di) / den;
+          const gdb = 10 * Math.log10(gr * gr + gi * gi);
+          let gd = Math.atan2(gi, gr) * 180 / Math.PI;
+          if (gd > 0) gd -= 360;
+          if (gd < -270 || gd > 0 || gdb < -20 || gdb > 20) { started = false; continue; }
+          d += (started ? 'L ' : 'M ') + xOfPh(gd).toFixed(1) + ' ' + yOfDb(gdb).toFixed(1) + ' ';
+          started = true;
+        }
+        html += `<path d="${d}" fill="none" stroke="#146c43" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.85"/>`;
+      });
+
+      // Critical point (-180°, 0 dB)
+      const xCrit = xOfPh(-180), yCrit = yOfDb(0);
+      html += `<circle cx="${xCrit.toFixed(1)}" cy="${yCrit.toFixed(1)}" r="4.5" fill="#b4232c"/>
+               <text x="${(xCrit - 8).toFixed(1)}" y="${(yCrit + 14).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#b4232c">Point critique (−180°, 0 dB)</text>`;
+
+      // User Point M (Open-loop G -> Closed-loop F = G / (1 + G))
+      const Gmag = Math.pow(10, gDb / 20);
+      const rad = (phDeg * Math.PI) / 180;
+      const gr = Gmag * Math.cos(rad), gi = Gmag * Math.sin(rad);
+      const den = (1 + gr) * (1 + gr) + gi * gi;
+      const fr = (gr * (1 + gr) + gi * gi) / den;
+      const fi = gi / den;
+      const fMag = Math.hypot(fr, fi);
+      const fDb = 20 * Math.log10(Math.max(1e-6, fMag));
+      const fDeg = Math.atan2(fi, fr) * 180 / Math.PI;
+
+      const xm = xOfPh(phDeg), ym = yOfDb(gDb);
+      html += `<line x1="${xm.toFixed(1)}" y1="258" x2="${xm.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="#b4232c" stroke-dasharray="2,2" opacity="0.6"/>
+               <line x1="48" y1="${ym.toFixed(1)}" x2="${xm.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="#b4232c" stroke-dasharray="2,2" opacity="0.6"/>
+               <circle cx="${xm.toFixed(1)}" cy="${ym.toFixed(1)}" r="5.5" fill="#b4232c" stroke="#fff" stroke-width="1.5"/>
+               <text x="${(xm + 8).toFixed(1)}" y="${(ym - 6).toFixed(1)}" font-size="11" font-weight="700" fill="#b4232c">M</text>`;
+
+      document.getElementById('nicholsSvg').innerHTML = html;
+      document.getElementById('nicholsMetrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">Boucle ouverte |G| (rect.)</span><span class="mval">${gDb >= 0 ? '+' : ''}${gDb.toFixed(1)} dB</span></div>
+        <div class="metric-tile"><span class="mlbl">Boucle ouverte Arg(G)</span><span class="mval">${phDeg}°</span></div>
+        <div class="metric-tile" style="border-color:var(--green);"><span class="mlbl">Boucle fermée |F| (Nichols)</span><span class="mval" style="color:var(--green);">${fDb >= 0 ? '+' : ''}${fDb.toFixed(2)} dB</span></div>
+        <div class="metric-tile" style="border-color:var(--green);"><span class="mlbl">Boucle fermée Arg(F)</span><span class="mval" style="color:var(--green);">${fDeg.toFixed(1)}°</span></div>
+      `;
+    }
+
+    ['nicGain', 'nicPhase'].forEach(id => document.getElementById(id).addEventListener('input', drawNichols));
+    drawNichols();
+
+    // Elementary functions in Black plane
+    let curBlkFn = 'h1';
+    window.setBlackFn = function(fn, btn) {
+      curBlkFn = fn;
+      document.querySelectorAll('#blackFnTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const is2nd = (fn === 'h3' || fn === 'h4');
+      document.getElementById('blkXi').disabled = !is2nd;
+      document.getElementById('blkXiWrap').style.opacity = is2nd ? '1' : '0.45';
+      drawBlackElem();
+    };
+
+    function drawBlackElem() {
+      const u = Math.pow(10, parseFloat(document.getElementById('blkU').value));
+      const xi = parseFloat(document.getElementById('blkXi').value);
+      document.getElementById('blkUVal').textContent = u.toFixed(2);
+      document.getElementById('blkXiVal').textContent = xi.toFixed(2);
+
+      // Phase -200° to +200° (x: 45 to 585), Gain -30 to +30 dB (y: 230 to 20)
+      const xOf = deg => 315 + (deg / 200) * 265;
+      const yOf = db => 125 - (Math.max(-30, Math.min(30, db)) / 30) * 102;
+
+      let html = `
+        <line x1="40" y1="125" x2="590" y2="125" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+        <line x1="315" y1="234" x2="315" y2="14" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrDark)"/>
+        <text x="585" y="118" text-anchor="end" font-size="10.5" fill="currentColor">α°</text>
+        <text x="322" y="22" font-size="10.5" fill="currentColor">|h| dB</text>
+      `;
+      [-180, -90, 90, 180].forEach(deg => {
+        const x = xOf(deg);
+        html += `<line x1="${x.toFixed(1)}" y1="20" x2="${x.toFixed(1)}" y2="230" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+                 <text x="${x.toFixed(1)}" y="244" text-anchor="middle" font-size="9.5" fill="#64748b">${deg > 0 ? '+' + deg : deg}°</text>`;
+      });
+
+      let d = '', started = false;
+      for (let i = 0; i <= 200; i++) {
+        const uu = Math.pow(10, -1.6 + (i / 200) * 3.2);
+        const pt = evalElem(curBlkFn, uu, 1, xi);
+        const x = xOf(pt.deg), y = yOf(pt.db);
+        if (pt.db >= -30 && pt.db <= 30) {
+          d += (started ? 'L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+          started = true;
+        }
+      }
+      html += `<path d="${d}" fill="none" stroke="#16325b" stroke-width="2.6"/>`;
+
+      const cur = evalElem(curBlkFn, u, 1, xi);
+      const mx = xOf(cur.deg), my = yOf(cur.db);
+      const blkAnchor = mx > 455 ? 'end' : 'start';
+      const blkLx = mx > 455 ? mx - 8 : mx + 8;
+      const blkLy = Math.max(18, Math.min(238, my - 6));
+      html += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5" fill="#b4232c"/>
+               <text x="${blkLx.toFixed(1)}" y="${blkLy.toFixed(1)}" text-anchor="${blkAnchor}" font-size="10" font-weight="700" fill="#b4232c" style="paint-order:stroke; stroke:var(--surface-alt); stroke-width:3px;">(${cur.deg.toFixed(1)}°, ${cur.db >= 0 ? '+' : ''}${cur.db.toFixed(1)} dB)</text>`;
+
+      document.getElementById('blackElemSvg').innerHTML = html;
+      const notes = {
+        h1: '<strong>h₁(ω) = 1 + jωT :</strong> part de (0°, 0 dB), passe par <strong>(+45°, +3 dB)</strong> en <span class="m"><var>ω</var><sub>b</sub></span>, asymptote verticale <span class="m"><var>α</var> = +90°</span>.',
+        h2: '<strong>h₂(ω) = 1/(1 + jωT) :</strong> part de (0°, 0 dB), passe par <strong>(−45°, −3 dB)</strong> en <span class="m"><var>ω</var><sub>b</sub></span>, asymptote verticale <span class="m"><var>α</var> = −90°</span>.',
+        h4: `<strong>h₄(ω) (2e ordre) :</strong> part de (0°, 0 dB), passe en <span class="m"><var>ω</var><sub>b</sub></span> par <strong>(−90°, −20 log₁₀(2ξ) = ${(-20 * Math.log10(2 * xi)).toFixed(1)} dB)</strong>, asymptote <span class="m">−180°</span>.`,
+        h3: `<strong>h₃(ω) (symétrique de h₄) :</strong> déduit de <span class="m"><var>h</var><sub>4</sub></span> par symétrie par rapport à l'origine, passe par <strong>(+90°, +20 log₁₀(2ξ) = ${(20 * Math.log10(2 * xi)).toFixed(1)} dB)</strong>.`,
+        h5: '<strong>h₅(ω) = jωT :</strong> droite verticale en <strong>α = +90°</strong>, parcourue de bas en haut, coupant 0 dB en <span class="m"><var>ω</var> = <var>ω</var><sub>b</sub></span>.',
+        h6: '<strong>h₆(ω) = 1/(jωT) :</strong> droite verticale en <strong>α = −90°</strong>, parcourue de haut en bas, coupant 0 dB en <span class="m"><var>ω</var> = <var>ω</var><sub>b</sub></span>.'
+      };
+      document.getElementById('blackElemInfo').innerHTML = notes[curBlkFn];
+    }
+
+    ['blkU', 'blkXi'].forEach(id => document.getElementById(id).addEventListener('input', drawBlackElem));
+    drawBlackElem();
+
+    /* =========================================================================
+       6. CHAPITRE VII : STEP-RESPONSE METRICS SIMULATOR (Pages 76–78)
+       ========================================================================= */
+    let ch7Mode = 'osc';
+    window.setCh7Mode = function(mode, btn) {
+      ch7Mode = mode;
+      document.querySelectorAll('#ch7ModeTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('ch7OscControls').classList.toggle('hidden', mode !== 'osc');
+      document.getElementById('ch7Ord1Controls').classList.toggle('hidden', mode !== 'ord1');
+      drawCh7();
+    };
+
+    function drawCh7() {
+      const svg = document.getElementById('ch7Svg');
+      const ox = 54, oy = 212, w = 540, h = 165;
+      const tMax = 10.0;
+      const yMax = 1.65;
+      const xOf = t => ox + (t / tMax) * w;
+      const yOf = y => oy - (y / yMax) * h;
+
+      let html = `
+        <line x1="${ox}" y1="${oy}" x2="${ox + w + 14}" y2="${oy}" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrDark)"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox}" y2="18" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrDark)"/>
+        <text x="${ox + w + 14}" y="${oy + 15}" text-anchor="end" font-size="11" font-style="italic" fill="currentColor">t (s)</text>
+        <text x="${ox - 34}" y="22" font-size="11" font-style="italic" fill="currentColor">s(t)</text>
+      `;
+
+      // Reference input e(t) = 1
+      const yE = yOf(1.0);
+      html += `<line x1="${ox}" y1="${yE.toFixed(1)}" x2="${ox + w}" y2="${yE.toFixed(1)}" stroke="#526173" stroke-dasharray="5,3" stroke-width="1.3"/>
+               <text x="${ox - 6}" y="${(yE + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#526173">e(t)=1</text>`;
+
+      let sInf = 1.0, tm = 0, tr = 0, t10 = 0, t90 = 0, fpStr = '— (apériodique)', es = 0;
+
+      if (ch7Mode === 'osc') {
+        const xi = parseFloat(document.getElementById('c7Xi').value);
+        const wn = parseFloat(document.getElementById('c7Wn').value);
+        es = parseFloat(document.getElementById('c7Es').value);
+        document.getElementById('c7XiVal').textContent = xi.toFixed(2);
+        document.getElementById('c7WnVal').textContent = wn.toFixed(1) + ' rad/s';
+        document.getElementById('c7EsVal').textContent = es.toFixed(2);
+
+        sInf = 1.0 - es;
+        const sq = Math.sqrt(1 - xi * xi);
+        const wp = wn * sq;
+        const phi = Math.atan2(sq, xi);
+        fpStr = (wp / (2 * Math.PI)).toFixed(2) + ' Hz';
+
+        // +-5% band around sInf
+        const yHi = yOf(sInf * 1.05), yLo = yOf(sInf * 0.95);
+        html += `<rect x="${ox}" y="${yHi.toFixed(1)}" width="${w}" height="${(yLo - yHi).toFixed(1)}" fill="#2563a6" opacity="0.14"/>`;
+
+        let d = `M ${ox} ${oy}`;
+        const N = 400;
+        let found10 = false, found90 = false;
+        let lastOutIdx = 0;
+        for (let i = 1; i <= N; i++) {
+          const t = (i / N) * tMax;
+          const y = sInf * (1 - (1 / sq) * Math.exp(-xi * wn * t) * Math.sin(wp * t + phi));
+          if (!found10 && y >= 0.1 * sInf) { t10 = t; found10 = true; }
+          if (!found90 && y >= 0.9 * sInf) { t90 = t; found90 = true; }
+          if (Math.abs(y - sInf) > 0.05 * sInf) lastOutIdx = i;
+          d += ` L ${xOf(t).toFixed(1)} ${yOf(y).toFixed(1)}`;
+        }
+        tm = t90 - t10;
+        tr = (lastOutIdx / N) * tMax;
+
+        html += `<path d="${d}" fill="none" stroke="#16325b" stroke-width="2.6"/>`;
+
+        // Static error arrow
+        if (es > 0.005) {
+          html += `<line x1="${ox + w - 10}" y1="${yE.toFixed(1)}" x2="${ox + w - 10}" y2="${yOf(sInf).toFixed(1)}" stroke="#b4232c" stroke-width="2.2"/>
+                   <text x="${ox + w - 16}" y="${((yE + yOf(sInf)) / 2 + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#b4232c">ε_s=${es.toFixed(2)}</text>`;
+        }
+      } else {
+        const T = parseFloat(document.getElementById('c7T').value);
+        document.getElementById('c7TVal').textContent = T.toFixed(1) + ' s';
+        sInf = 1.0; es = 0;
+        t10 = -T * Math.log(0.9);
+        t90 = -T * Math.log(0.1);
+        tm = 2.2 * T;
+        tr = 3.0 * T;
+
+        const yHi = yOf(1.05), yLo = yOf(0.95);
+        html += `<rect x="${ox}" y="${yHi.toFixed(1)}" width="${w}" height="${(yLo - yHi).toFixed(1)}" fill="#2563a6" opacity="0.14"/>`;
+
+        let d = `M ${ox} ${oy}`;
+        for (let i = 1; i <= 240; i++) {
+          const t = (i / 240) * tMax;
+          const y = 1 - Math.exp(-t / T);
+          d += ` L ${xOf(t).toFixed(1)} ${yOf(y).toFixed(1)}`;
+        }
+        html += `<path d="${d}" fill="none" stroke="#16325b" stroke-width="2.6"/>`;
+      }
+
+      // Draw tm markers (10% to 90%)
+      if (t90 <= tMax) {
+        const x10 = xOf(t10), x90 = xOf(t90);
+        html += `<line x1="${x10.toFixed(1)}" y1="${oy}" x2="${x10.toFixed(1)}" y2="${yOf(0.1 * sInf).toFixed(1)}" stroke="#146c43" stroke-dasharray="2,2"/>
+                 <line x1="${x90.toFixed(1)}" y1="${oy}" x2="${x90.toFixed(1)}" y2="${yOf(0.9 * sInf).toFixed(1)}" stroke="#146c43" stroke-dasharray="2,2"/>
+                 <line x1="${x10.toFixed(1)}" y1="${oy + 12}" x2="${x90.toFixed(1)}" y2="${oy + 12}" stroke="#146c43" stroke-width="2.2"/>
+                 <text x="${((x10 + x90) / 2).toFixed(1)}" y="${oy + 26}" text-anchor="middle" font-size="10" font-weight="700" fill="#146c43">t_m=${tm.toFixed(2)}s</text>`;
+      }
+
+      // Draw Tr vertical separator (R.T. vs R.P.)
+      if (tr < tMax) {
+        const xTr = xOf(tr);
+        const rtW = xTr - ox;
+        const rpW = ox + w - xTr;
+        const trAnchor = xTr > 490 ? 'end' : 'start';
+        const trLx = xTr > 490 ? xTr - 6 : xTr + 6;
+        html += `<line x1="${xTr.toFixed(1)}" y1="28" x2="${xTr.toFixed(1)}" y2="${oy}" stroke="#b4232c" stroke-width="1.5" stroke-dasharray="5,3"/>
+                 <text x="${trLx.toFixed(1)}" y="46" text-anchor="${trAnchor}" font-size="10.5" font-weight="700" fill="#b4232c" style="paint-order:stroke; stroke:var(--surface-alt); stroke-width:3px;">T_r = ${tr.toFixed(2)} s</text>
+                 <text x="${((ox + xTr) / 2).toFixed(1)}" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">${rtW > 135 ? 'Régime transitoire (R.T.)' : (rtW > 40 ? 'R.T.' : '')}</text>
+                 <text x="${((xTr + ox + w) / 2).toFixed(1)}" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#146c43">${rpW > 135 ? 'Régime permanent (R.P.)' : (rpW > 40 ? 'R.P.' : '')}</text>`;
+      }
+
+      svg.innerHTML = html;
+      document.getElementById('ch7Metrics').innerHTML = `
+        <div class="metric-tile"><span class="mlbl">Erreur statique ε_s</span><span class="mval">${es.toFixed(2)}</span></div>
+        <div class="metric-tile"><span class="mlbl">Temps de montée t_m (10→90%)</span><span class="mval">${tm.toFixed(2)} s</span></div>
+        <div class="metric-tile"><span class="mlbl">Temps de réponse T_r (±5%)</span><span class="mval">${tr.toFixed(2)} s</span></div>
+        <div class="metric-tile"><span class="mlbl">Fréquence propre f_propre</span><span class="mval">${fpStr}</span></div>
+      `;
+    }
+
+    ['c7Xi', 'c7Wn', 'c7Es', 'c7T'].forEach(id => document.getElementById(id).addEventListener('input', drawCh7));
+    drawCh7();
+
+    /* =========================================================================
+       7. AUTO-ÉVALUATION RAPIDE (8 QCM — PAGES 49 à 78)
+       ========================================================================= */
+    const quizQuestions = [
+      {
+        q: '1. Dans le diagramme de Bode, à quoi correspond une asymptote de pente +1 ?',
+        opts: [
+          '+10 dB/décade ou +3 dB/octave',
+          '+20 dB/décade ou +6 dB/octave',
+          '+40 dB/décade ou +12 dB/octave',
+          '+6 dB/décade ou +20 dB/octave'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-2-1 (Pages 51–52) : 20 log₁₀(10) = 20 dB/décade et 20 log₁₀(2) = 6 dB/octave.'
+      },
+      {
+        q: '2. Pour h₂(ω) = 1 / (1 + jωT) à la pulsation de cassure ω = ω_b = 1/T, quels sont le module exact et la phase exacte ?',
+        opts: [
+          '+3 dB et +45°',
+          '0 dB et −90°',
+          '−3 dB et −45°',
+          '−6 dB et −45°'
+        ],
+        ans: 2,
+        exp: 'Chapitre VI-2-2 (Pages 55–56) : à ω = ω_b, l\'écart réel par rapport à 0 dB est −3 dB et la phase vaut −π/4 (−45°).'
+      },
+      {
+        q: '3. Pour un pôle du 2e ordre h₄(ω) = [1 − (ω/ω_b)² + 2jξ(ω/ω_b)]⁻¹, quelle est la condition d\'existence d\'une résonance et sa pulsation ω_R ?',
+        opts: [
+          'ξ < 1 et ω_R = ω_b √(1 − ξ²)',
+          '2ξ² − 1 < 0 (soit ξ² < 1/2) et ω_R = ω_b √(1 − 2ξ²)',
+          'ξ > 1 et ω_R = ω_b √(ξ² − 1)',
+          'ξ = 0,7 et ω_R = ω_b'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-3-2 (Page 64) : le maximum de |h₄(ω)| existe si 2ξ² − 1 < 0, à la pulsation de résonance ω_R = ω_b √(1 − 2ξ²).'
+      },
+      {
+        q: '4. Quelle est la forme géométrique du lieu de Nyquist de h₂(ω) = 1 / (1 + jωT) ?',
+        opts: [
+          'Une demi-droite verticale d\'abscisse R = 1',
+          'Un arc de parabole dans le demi-plan supérieur',
+          'Un demi-cercle inférieur de centre (1/2 ; 0) et de rayon 1/2',
+          'Le demi-axe imaginaire négatif'
+        ],
+        ans: 2,
+        exp: 'Chapitre VI-3-1 (Pages 62–63) : [R(ω) − 1/2]² + X(ω)² = 1/4, obtenu par inversion de la droite 1 + jωT.'
+      },
+      {
+        q: '5. Dans le plan de Black (|H|_dB en fonction de α°), quelle courbe représente un intégrateur pur h₆(ω) = 1 / (jωT) ?',
+        opts: [
+          'Une droite verticale en α = +90° parcourue vers le haut',
+          'Une droite verticale en α = −90° parcourue vers le bas (ω ↗)',
+          'Une droite horizontale à 0 dB',
+          'Un demi-cercle passant par (−45°, −3 dB)'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-4-3 (Page 69) : α₆ = −90° constant et |h₆|_dB = 20 log₁₀(ω_b/ω) décroît de +∞ vers −∞ quand ω croît.'
+      },
+      {
+        q: '6. Sur l\'abaque de Black–Nichols (Page 74), au point M où la boucle ouverte vaut |G|_dB = 0 dB et Arg(G) = −90°, quelles sont les valeurs en boucle fermée F = G/(1+G) ?',
+        opts: [
+          '|F|_dB = 0 dB et Arg(F) = −90°',
+          '|F|_dB = −3 dB et Arg(F) = −45°',
+          '|F|_dB = +3 dB et Arg(F) = −135°',
+          '|F|_dB = −6 dB et Arg(F) = −180°'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-4-4 (Page 74) : si G = −j, alors F = −j/(1 − j) = (1 − j)/2, soit |F| = 1/√2 (−3 dB) et Arg(F) = −45°.'
+      },
+      {
+        q: '7. Pour utiliser l\'abaque de Nichols lorsque la boucle de retour contient un bloc H(p) ≠ 1, quelle démarche applique-t-on ?',
+        opts: [
+          'On trace G(jω) seul et on multiplie le résultat par H(jω)',
+          'On trace G(jω)·H(jω), on lit la B.F. sur Nichols, puis on divise par H(jω)',
+          'On trace G(jω) / H(jω) puis on ajoute 1',
+          'L\'abaque de Nichols est inutilisable si H(p) ≠ 1'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-4-4 (Page 75) : F(jω) = [G(jω)h(jω) / (1 + G(jω)h(jω))] · [1 / h(jω)].'
+      },
+      {
+        q: '8. Pour un système du 1er ordre H₁(p) = 1 / (1 + Tp) soumis à un échelon unitaire, quelles sont les valeurs du temps de montée t_m (10 % → 90 %) et du temps de réponse t_r (±5 %) ?',
+        opts: [
+          't_m = T et t_r = 2T',
+          't_m = 2,2 T et t_r = 3 T',
+          't_m = 3 T et t_r = 5 T',
+          't_m = 0,63 T et t_r = 0,95 T'
+        ],
+        ans: 1,
+        exp: 'Chapitre VII (Page 78) : t_m = T ln(9) = 2,2 T et t_r = −T ln(0,05) = 3 T (avec une erreur statique nulle).'
+      }
+    ];
+
+    let quizScore = 0;
+    function renderQuiz() {
+      quizScore = 0;
+      document.getElementById('quizScoreTag').textContent = 'Score : 0 / ' + quizQuestions.length;
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      quizQuestions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-q';
+        div.innerHTML = `<p class="q-title">${item.q}</p>
+          <div class="quiz-opts" id="qopts-${idx}">
+            ${item.opts.map((o, i) => `<button type="button" class="quiz-opt" onclick="answerQuiz(${idx}, ${i}, this)">${o}</button>`).join('')}
+          </div>
+          <div class="quiz-exp" id="qexp-${idx}">${item.exp}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    window.answerQuiz = function(qIdx, optIdx, btn) {
+      const opts = document.querySelectorAll('#qopts-' + qIdx + ' .quiz-opt');
+      opts.forEach(b => b.disabled = true);
+      const correct = quizQuestions[qIdx].ans;
+      if (optIdx === correct) {
+        btn.classList.add('correct');
+        quizScore++;
+      } else {
+        btn.classList.add('wrong');
+        opts[correct].classList.add('correct');
+      }
+      document.getElementById('qexp-' + qIdx).classList.add('show');
+      document.getElementById('quizScoreTag').textContent = 'Score : ' + quizScore + ' / ' + quizQuestions.length;
+    };
+
+    window.resetQuiz = renderQuiz;
+    renderQuiz();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNAM UE AUT001 — Fiche Interactive : Partie 1 (Chapitres I à IV, Pages 1 à 18)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEMES (Light / Dark + Print-ready A4)
+       ========================================================================= */
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f5f8fc;
+      --surface-zebra: #f8fafd;
+      --navy: #16325b;
+      --navy-soft: #e6eef7;
+      --steel: #2563a6;
+      --steel-light: #cfe0f5;
+      --text: #1e293b;
+      --muted: #526173;
+      --border: #cfdbe8;
+      --amber-bg: #fff8e6;
+      --amber-border: #d97706;
+      --amber-text: #7c3f00;
+      --green: #146c43;
+      --green-bg: #e7f6ee;
+      --red: #b4232c;
+      --red-bg: #fdecec;
+      --highlight: #fff3a1;
+      --shadow: 0 3px 14px rgba(22, 50, 91, 0.08);
+      --radius: 10px;
+      --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-math: "Cambria Math", "STIX Two Math", "Liberation Serif", Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0d1522;
+      --surface: #152134;
+      --surface-alt: #1b2a42;
+      --surface-zebra: #19263c;
+      --navy: #93c5fd;
+      --navy-soft: #1f3352;
+      --steel: #60a5fa;
+      --steel-light: #2a4369;
+      --text: #e6edf5;
+      --muted: #9eb0c6;
+      --border: #2c3f5d;
+      --amber-bg: #332611;
+      --amber-border: #f59e0b;
+      --amber-text: #fde68a;
+      --green: #6ee7b7;
+      --green-bg: #123326;
+      --red: #fca5a5;
+      --red-bg: #3a181d;
+      --highlight: #665c00;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.52;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* =========================================================================
+       STICKY NAVIGATION TOOLBAR
+       ========================================================================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      stroke: var(--muted);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 7px 30px 7px 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--steel);
+      background: var(--surface);
+    }
+
+    #clearSearch {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .btn-primary {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    .btn-primary:hover {
+      background: #2563a6;
+      border-color: #2563a6;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--steel); }
+
+    .tab-btn.active {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    #matchInfo {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       LAYOUT & CHAPTER CARDS
+       ========================================================================= */
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid #16325b;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55em;
+      color: var(--navy);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      background: linear-gradient(90deg, #16325b 0%, #2563a6 100%);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chapter-header h2 {
+      margin: 0;
+      font-size: 1.12em;
+      font-weight: 700;
+    }
+
+    .page-tag {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .chapter-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--steel);
+      border-radius: 8px;
+      padding: 14px 16px;
+      break-inside: avoid;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02em;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .card h4 {
+      margin: 10px 0 5px;
+      font-size: 0.95em;
+      color: var(--steel);
+    }
+
+    .card p { margin: 5px 0; }
+    .card ul, .card ol { margin: 5px 0; padding-left: 20px; }
+    .card li { margin-bottom: 4px; }
+
+    .note-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 7px;
+      padding: 9px 12px;
+      margin: 8px 0 2px;
+      font-size: 0.93em;
+    }
+
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .formula-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      background: var(--navy-soft);
+      border: 1px solid var(--steel-light);
+      border-radius: 7px;
+      padding: 6px 12px;
+    }
+
+    .svg-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .svg-panel svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 12px;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 200px;
+      font-size: 12.5px;
+    }
+
+    .slider-group input[type="range"] {
+      flex: 1;
+      accent-color: var(--steel);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sub-tab {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sub-tab.active {
+      background: var(--steel);
+      color: #ffffff;
+      border-color: var(--steel);
+    }
+
+    /* =========================================================================
+       NATIVE HTML + CSS MATH TYPOGRAPHY (ZERO LaTeX / ZERO CDN)
+       ========================================================================= */
+    .m {
+      font-family: var(--font-math);
+      font-size: 1.08em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .m-wrap {
+      font-family: var(--font-math);
+      font-size: 1.06em;
+      line-height: 1.5;
+    }
+
+    .m var, .m-wrap var { font-style: italic; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-family: var(--font-math);
+      font-size: 0.93em;
+      line-height: 1.12;
+    }
+
+    .frac > .num {
+      padding: 0 4px 1px;
+      border-bottom: 1.15px solid currentColor;
+      text-align: center;
+    }
+
+    .frac > .den {
+      padding: 1px 4px 0;
+      text-align: center;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      font-family: var(--font-math);
+    }
+
+    .sqrt > .rad { font-size: 1.1em; margin-right: 1px; }
+    .sqrt > .radicand { border-top: 1.1px solid currentColor; padding: 1px 2px 0; }
+
+    .op {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1;
+    }
+
+    .op > .op-top { font-size: 0.65em; }
+    .op > .op-sym { font-size: 1.3em; line-height: 1; }
+    .op > .op-bot { font-size: 0.65em; }
+
+    .lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin-right: 3px;
+      font-family: var(--font-math);
+    }
+
+    .lim > .lim-sub { font-size: 0.68em; }
+
+    /* =========================================================================
+       TABLES & FLASHCARD DRILL
+       ========================================================================= */
+    .table-wrap { overflow-x: auto; margin: 6px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94em;
+    }
+
+    th {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 9px;
+      border-bottom: 2px solid var(--steel);
+    }
+
+    td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) td { background: var(--surface-zebra); }
+
+    .flash-blur {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.2s ease;
+      background: var(--navy-soft);
+      border-radius: 4px;
+      padding: 2px 6px;
+      display: inline-block;
+    }
+
+    .flash-blur.revealed {
+      filter: none;
+      background: var(--green-bg);
+    }
+
+    /* Interactive SVG clickable blocks */
+    .click-block {
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .click-block:hover rect {
+      stroke-width: 2.8;
+    }
+
+    .click-block.selected rect {
+      stroke: #d97706 !important;
+      stroke-width: 3 !important;
+    }
+
+    .info-callout {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--steel-light);
+      border-left: 4px solid var(--steel);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.94em;
+    }
+
+    /* Step-by-step revealer */
+    .step-item {
+      padding: 8px 12px;
+      margin: 6px 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: none;
+    }
+
+    .step-item.visible { display: block; }
+
+    /* Pole-zero inputs */
+    .num-input {
+      width: 68px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--font-math);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       QUIZ STYLES
+       ========================================================================= */
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+
+    .quiz-q p.q-title {
+      margin: 0 0 8px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    @media (max-width: 680px) {
+      .quiz-opts { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .quiz-exp {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      display: none;
+      background: var(--surface);
+      border-left: 3px solid var(--steel);
+    }
+
+    .quiz-exp.show { display: block; }
+
+    .hidden { display: none !important; }
+
+    mark.hl {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .muted { color: var(--muted); font-size: 0.9em; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       PRINT / EXPORT PDF
+       ========================================================================= */
+    @page { size: A4 portrait; margin: 12mm; }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; font-size: 10pt !important; }
+      .toolbar, .controls-bar, .sub-tabs, #quiz-section { display: none !important; }
+      .chapter { display: block !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .chapter-header { background: #16325b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .step-item { display: block !important; }
+      .flash-blur { filter: none !important; }
+      .card, .svg-panel { break-inside: avoid !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       STICKY TOP NAVIGATION
+       ======================================================================= -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-row">
+        <span class="brand">CNAM AUT001 • Partie 1</span>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Rechercher : bouclage, erreur statique, Laplace, pôles, superposition…">
+          <button id="clearSearch" type="button" title="Effacer">×</button>
+        </div>
+        <button id="themeBtn" type="button" class="btn">Thème : Clair</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+      <div class="toolbar-row">
+        <nav class="tabs" id="chapterTabs">
+          <button type="button" class="tab-btn active" data-target="all">Tout voir</button>
+          <button type="button" class="tab-btn" data-target="ch1">Ch. I — Intro</button>
+          <button type="button" class="tab-btn" data-target="ch2">Ch. II — BO / BF</button>
+          <button type="button" class="tab-btn" data-target="ch3">Ch. III — Laplace</button>
+          <button type="button" class="tab-btn" data-target="ch4">Ch. IV — Transfert</button>
+          <button type="button" class="tab-btn" data-target="quiz-section">Auto-évaluation (8 QCM)</button>
+        </nav>
+        <span id="matchInfo">5 modules affichés</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>CNAM UE AUT001 — Fiche Interactive de Cours (Partie 1)</h1>
+      <p>Chapitres I à IV (Pages 1 à 18) : Introduction · Boucle ouverte et boucle fermée · Transformée de Laplace · Fonctions de transfert</p>
+    </section>
+
+    <!-- =====================================================================
+         CHAPITRE I — INTRODUCTION (Page 1)
+         ===================================================================== -->
+    <section class="chapter" id="ch1" data-ch="ch1">
+      <div class="chapter-header">
+        <h2>Chapitre I — Introduction</h2>
+        <span class="page-tag">Page 1</span>
+      </div>
+      <div class="chapter-content">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Définition &amp; Rôles des systèmes automatiques</h3>
+            <p><strong>Définition :</strong> « Réaliser un système asservi, c'est effectuer une ou plusieurs opérations sans intervention humaine. »</p>
+            <p class="muted"><em>Exemples :</em> machine à laver automatique, pilotage automatique d'un avion, etc.</p>
+            <h4>Les systèmes automatiques permettent de :</h4>
+            <ul>
+              <li>réaliser les opérations complexes, pénibles ou délicates et ne pouvant être confiées à l'homme ;</li>
+              <li>substituer la machine à l'homme dans des opérations trop répétitives, ou dénuées d'intérêt.</li>
+            </ul>
+            <p class="muted"><em>Exemples :</em> boîtes de vitesse automatiques, appareillage électroménager, etc.</p>
+            <div class="note-box">
+              <strong>Notion fondamentale :</strong> le retour vers la phase d'observation constitue le <strong>bouclage</strong>, appelé aussi <strong>« feedback »</strong> (<em>nourrir en retour</em>).
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Cycle interactif en 3 phases (Exemple : remplissage d'une cuve)</h3>
+            <p class="muted">Cliquez sur une phase du schéma ou utilisez les boutons pour parcourir le cycle homme/machine :</p>
+            <div class="svg-panel">
+              <svg viewBox="0 0 420 190" width="420" height="190" aria-label="Cycle en 3 phases">
+                <defs>
+                  <marker id="arr1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,1 L10,5 L0,9 z" fill="#2563a6"/>
+                  </marker>
+                </defs>
+                <!-- Arrows -->
+                <path d="M128,46 L158,46" stroke="#2563a6" stroke-width="2" marker-end="url(#arr1)"/>
+                <path d="M262,46 L292,46" stroke="#2563a6" stroke-width="2" marker-end="url(#arr1)"/>
+                <path d="M350,74 L350,145 L70,145 L70,76" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arr1)"/>
+                <text x="210" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706">Retour = Bouclage (« Feedback » : nourrir en retour)</text>
+
+                <!-- Phase 1 -->
+                <g class="click-block selected" id="phaseNode1" onclick="selectPhase(1)">
+                  <rect x="14" y="20" width="112" height="52" rx="8" fill="#e6eef7" stroke="#16325b" stroke-width="2"/>
+                  <text x="70" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">1re phase</text>
+                  <text x="70" y="59" text-anchor="middle" font-size="12" fill="#16325b">Observation</text>
+                </g>
+                <!-- Phase 2 -->
+                <g class="click-block" id="phaseNode2" onclick="selectPhase(2)">
+                  <rect x="160" y="20" width="100" height="52" rx="8" fill="#e6eef7" stroke="#16325b" stroke-width="2"/>
+                  <text x="210" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">2e phase</text>
+                  <text x="210" y="59" text-anchor="middle" font-size="12" fill="#16325b">Réflexion</text>
+                </g>
+                <!-- Phase 3 -->
+                <g class="click-block" id="phaseNode3" onclick="selectPhase(3)">
+                  <rect x="294" y="20" width="112" height="52" rx="8" fill="#e6eef7" stroke="#16325b" stroke-width="2"/>
+                  <text x="350" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">3e phase</text>
+                  <text x="350" y="59" text-anchor="middle" font-size="12" fill="#16325b">Action</text>
+                </g>
+              </svg>
+              <div class="sub-tabs" style="margin:0;">
+                <button type="button" class="sub-tab active" id="pBtn1" onclick="selectPhase(1)">1. Observation</button>
+                <button type="button" class="sub-tab" id="pBtn2" onclick="selectPhase(2)">2. Réflexion</button>
+                <button type="button" class="sub-tab" id="pBtn3" onclick="selectPhase(3)">3. Action + Retour</button>
+              </div>
+              <div class="info-callout" id="phaseDesc">
+                <strong>1re phase — Observation :</strong> dans l'exemple du remplissage d'une cuve à une hauteur donnée d'eau, on effectue l'<strong>observation du niveau actuel dans la cuve</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPITRE II — BOUCLE OUVERTE ET BOUCLE FERMÉE (Pages 2 à 8)
+         ===================================================================== -->
+    <section class="chapter" id="ch2" data-ch="ch2">
+      <div class="chapter-header">
+        <h2>Chapitre II — Boucle ouverte et boucle fermée</h2>
+        <span class="page-tag">Pages 2 à 8</span>
+      </div>
+      <div class="chapter-content">
+        <!-- II-1 & II-2 -->
+        <div class="grid-2">
+          <div class="card">
+            <h3>II-1. Définition du bouclage (Page 2)</h3>
+            <ul>
+              <li><strong>Boucle ouverte (BO) :</strong> réalise les trois phases « Observation, réflexion, puis action » <em>sans retour</em> à la phase d'observation.</li>
+              <li><strong>Bouclage (BF) :</strong> apparaît chaque fois qu'au cours d'une opération, un système prend en compte l'observation de son état pour le modifier.</li>
+            </ul>
+            <p class="muted"><em>Exemples du cours :</em> Automobile + chauffeur réalisant l'opération de conduite sur une route (<em>système non bouclé</em>) ; Régulation de la température d'un fer à repasser (<em>système bouclé</em>).</p>
+            <h4>Un bouclage est nécessaire lorsque :</h4>
+            <ol type="a">
+              <li>la précision (ou la puissance) mise en jeu est importante ;</li>
+              <li>des perturbations interviennent en cours d'opération en modifiant un signe d'état du système.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>II-2. Régulation et asservissement (Pages 2–3)</h3>
+            <p>Parmi les systèmes automatiques, on distingue :</p>
+            <ol type="a">
+              <li><strong>Les systèmes programmés et séquentiels :</strong> l'automatisation porte sur un nombre fini d'opérations prédéterminées dans leur déroulement (<em>ex. : ascenseur, machine à laver</em>).</li>
+              <li><strong>Les systèmes asservis :</strong> capables de répondre à tous les cas possibles. N'étant pas prévisibles, le déroulement d'une opération ne peut pas être connu à l'avance (<em>ex. : antenne de radar asservie à la poursuite d'un avion</em>).</li>
+            </ol>
+            <div class="note-box">
+              <strong>Propriété :</strong> les systèmes asservis sont <strong>nécessairement bouclés</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- II-3 Schémas 1 & 2 -->
+        <div class="card">
+          <h3>II-3. Structure d'un système asservi : Schémas 1 &amp; 2 (Page 3)</h3>
+          <div class="grid-2">
+            <div class="svg-panel">
+              <strong style="font-size:12.5px; color:var(--navy);">Schéma 1 : Structure générale (Réflexion — Action — Observation)</strong>
+              <svg viewBox="0 0 430 125" width="430" height="125">
+                <line x1="8" y1="40" x2="90" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+                <text x="48" y="25" text-anchor="middle" font-size="10" fill="currentColor">Entrée</text>
+                <text x="48" y="35" text-anchor="middle" font-size="9" fill="#526173">(tâche à exécuter)</text>
+                <rect x="92" y="22" width="82" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+                <text x="133" y="44" text-anchor="middle" font-size="11" fill="#16325b">Réflexion</text>
+                <line x1="174" y1="40" x2="218" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+                <rect x="220" y="22" width="76" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+                <text x="258" y="44" text-anchor="middle" font-size="11" fill="#16325b">Action</text>
+                <line x1="296" y1="40" x2="418" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+                <text x="372" y="30" text-anchor="middle" font-size="10" fill="currentColor">Effet de l'action</text>
+                <circle cx="332" cy="40" r="3" fill="#16325b"/>
+                <polyline points="332,40 332,96 266,96" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+                <rect x="172" y="78" width="92" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+                <text x="218" y="100" text-anchor="middle" font-size="11" fill="#16325b">Observation</text>
+                <polyline points="172,96 133,96 133,60" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+              </svg>
+            </div>
+            <div class="svg-panel">
+              <strong style="font-size:12.5px; color:var(--navy);">Schéma 2 : Schéma fonctionnel général (Chaîne directe et retour)</strong>
+              <svg viewBox="0 0 430 125" width="430" height="125">
+                <line x1="8" y1="40" x2="72" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+                <text x="36" y="32" text-anchor="middle" font-size="10.5" fill="currentColor">Entrée</text>
+                <text x="64" y="32" font-size="11" font-weight="700" fill="#146c43">+</text>
+                <circle cx="84" cy="40" r="11" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+                <text x="84" y="44" text-anchor="middle" font-size="11" fill="#16325b">Σ</text>
+                <line x1="95" y1="40" x2="146" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+                <rect x="148" y="20" width="150" height="40" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+                <text x="223" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="#16325b">Chaîne directe</text>
+                <text x="223" y="51" text-anchor="middle" font-size="9.5" fill="#526173">(ou d'action)</text>
+                <line x1="298" y1="40" x2="416" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+                <text x="382" y="32" text-anchor="middle" font-size="10.5" fill="currentColor">Sortie</text>
+                <circle cx="344" cy="40" r="3" fill="#16325b"/>
+                <polyline points="344,40 344,96 300,96" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+                <rect x="148" y="76" width="150" height="40" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+                <text x="223" y="94" text-anchor="middle" font-size="10.5" font-weight="600" fill="#16325b">Chaîne de retour</text>
+                <text x="223" y="107" text-anchor="middle" font-size="9.5" fill="#526173">(ou d'observation)</text>
+                <polyline points="148,96 84,96 84,53" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+                <text x="90" y="66" font-size="12" font-weight="700" fill="#b4232c">−</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- II-3 INTERACTIVE SIMULATOR : SCHÉMA 3 (Cuve avec flotteur) -->
+        <div class="card">
+          <h3>Simulateur interactif — Schéma 3 (Page 3) : Régulation du niveau d'eau dans une cuve avec fuite</h3>
+          <p class="muted">L'ouverture ou la fermeture de la vanne est commandée par la position relative du flotteur via un levier articulé sur un pivot. Modifiez la <strong>consigne</strong> (niveau désiré) ou la <strong>fuite</strong> (perturbation) pour observer la régulation mécanique en temps réel.</p>
+          <div class="svg-panel">
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Consigne (niveau désiré) :</strong>
+                <input id="tankSetpoint" type="range" min="30" max="80" value="60">
+                <span class="val-pill" id="tankSetpointVal">60 %</span>
+              </label>
+              <label class="slider-group">
+                <strong>Fuite / soutirage (perturbation) :</strong>
+                <input id="tankLeak" type="range" min="0" max="100" value="35">
+                <span class="val-pill" id="tankLeakVal">35 %</span>
+              </label>
+              <span class="val-pill" id="tankActualVal" style="min-width:110px;">Niveau : 56 %</span>
+            </div>
+            <svg viewBox="0 0 560 240" width="560" height="240" aria-label="Simulateur de cuve avec flotteur">
+              <!-- Supply pipe -->
+              <rect x="20" y="26" width="185" height="18" fill="#cfe0f5" stroke="#16325b" stroke-width="1.6"/>
+              <rect x="187" y="26" width="18" height="46" fill="#cfe0f5" stroke="#16325b" stroke-width="1.6"/>
+              <text x="68" y="20" font-size="11" font-weight="600" fill="currentColor">Alimentation</text>
+              <!-- Water stream from pipe -->
+              <rect id="waterJet" x="191" y="72" width="10" height="110" fill="#3b82f6" opacity="0.7"/>
+              <!-- Tank walls -->
+              <rect x="160" y="65" width="290" height="150" fill="none" stroke="#16325b" stroke-width="3"/>
+              <!-- Water inside tank -->
+              <rect id="tankWater" x="162" y="130" width="286" height="83" fill="#60a5fa" opacity="0.45"/>
+              <line id="waterSurface" x1="162" y1="130" x2="448" y2="130" stroke="#1d4ed8" stroke-width="2"/>
+              <!-- Setpoint dashed line -->
+              <line id="setpointLine" x1="162" y1="125" x2="448" y2="125" stroke="#146c43" stroke-width="1.5" stroke-dasharray="6,3"/>
+              <text id="setpointLabel" x="454" y="129" font-size="10.5" font-weight="700" fill="#146c43">Consigne</text>
+              <!-- Leak pipe at bottom right -->
+              <rect x="448" y="192" width="46" height="16" fill="#cfe0f5" stroke="#16325b" stroke-width="1.5"/>
+              <rect id="leakStream" x="494" y="195" width="38" height="10" fill="#3b82f6" opacity="0.65"/>
+              <text x="498" y="186" font-size="10.5" font-weight="600" fill="#b4232c">Fuite</text>
+              <!-- Valve symbol -->
+              <polygon points="106,24 134,46 134,24 106,46" fill="#ffffff" stroke="#16325b" stroke-width="1.8"/>
+              <rect id="valveGate" x="117" y="26" width="6" height="18" fill="#d97706"/>
+              <text x="120" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16325b">Vanne</text>
+              <!-- Pivot support -->
+              <polygon points="245,95 234,114 256,114" fill="#94a3b8" stroke="#16325b" stroke-width="1.5"/>
+              <text x="245" y="128" text-anchor="middle" font-size="10" fill="currentColor">Pivot</text>
+              <!-- Valve stem, Lever, Float stem, Float -->
+              <line id="valveStem" x1="120" y1="46" x2="120" y2="95" stroke="#16325b" stroke-width="2.2"/>
+              <line id="leverBar" x1="120" y1="95" x2="365" y2="95" stroke="#16325b" stroke-width="3.5" stroke-linecap="round"/>
+              <line id="floatStem" x1="365" y1="95" x2="365" y2="130" stroke="#16325b" stroke-width="2"/>
+              <circle id="floatBall" cx="365" cy="130" r="15" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+              <text id="floatLabel" x="386" y="134" font-size="10.5" font-weight="700" fill="#9a3412">Flotteur</text>
+              <!-- Readout -->
+              <text id="valveStatusText" x="20" y="232" font-size="11" fill="currentColor">Ouverture vanne : 50 % • Écart ε = +4 %</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- II-3 INTERACTIVE CLICKABLE BLOCK DIAGRAM (Pages 4-5) -->
+        <div class="card">
+          <h3>Schéma bloc général interactif d'un système asservi / régulé (Pages 4–5)</h3>
+          <p class="muted">Cliquez sur n'importe quel organe du schéma bloc pour afficher son rôle exact selon le cours :</p>
+          <div class="formula-row">
+            <span class="formula-box"><span class="m"><var>ε</var> = Consigne − Retour</span></span>
+          </div>
+          <div class="svg-panel">
+            <svg viewBox="0 0 680 185" width="680" height="185" aria-label="Schéma bloc général interactif">
+              <!-- Dashed box Régulateur -->
+              <rect x="108" y="16" width="192" height="82" rx="8" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,3"/>
+              <text x="204" y="11" text-anchor="middle" font-size="10.5" font-weight="700" fill="#526173">Régulateur</text>
+
+              <!-- Input -->
+              <line x1="8" y1="58" x2="122" y2="58" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+              <text x="54" y="42" text-anchor="middle" font-size="10.5" fill="currentColor">Entrée /</text>
+              <text x="54" y="53" text-anchor="middle" font-size="10.5" fill="currentColor">Consigne</text>
+              <text x="114" y="50" font-size="11" font-weight="700" fill="#146c43">+</text>
+
+              <!-- Comparateur -->
+              <g class="click-block" data-org="reg" onclick="selectOrgan('reg')">
+                <circle cx="136" cy="58" r="12" fill="#fff" stroke="#16325b" stroke-width="1.8"/>
+                <text x="136" y="62" text-anchor="middle" font-size="12" fill="#16325b">Σ</text>
+              </g>
+              <line x1="148" y1="58" x2="188" y2="58" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+              <text x="168" y="51" text-anchor="middle" font-size="12" font-style="italic" font-family="Georgia,serif" fill="currentColor">ε</text>
+
+              <!-- Correcteur (part of Régulateur) -->
+              <g class="click-block selected" id="org-reg" onclick="selectOrgan('reg')">
+                <rect x="190" y="36" width="98" height="44" rx="6" fill="#e6eef7" stroke="#16325b" stroke-width="1.8"/>
+                <text x="239" y="62" text-anchor="middle" font-size="11.5" font-weight="600" fill="#16325b">Correcteur</text>
+              </g>
+              <line x1="288" y1="58" x2="338" y2="58" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+              <text x="313" y="50" text-anchor="middle" font-size="9.5" fill="#526173">Ordre</text>
+
+              <!-- Actionneur -->
+              <g class="click-block" id="org-act" onclick="selectOrgan('act')">
+                <rect x="340" y="36" width="102" height="44" rx="6" fill="#e6eef7" stroke="#16325b" stroke-width="1.8"/>
+                <text x="391" y="62" text-anchor="middle" font-size="11.5" font-weight="600" fill="#16325b">Actionneur</text>
+              </g>
+              <line x1="442" y1="58" x2="480" y2="58" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+              <!-- Perturbations -->
+              <line x1="540" y1="6" x2="540" y2="34" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arr1)"/>
+              <text x="546" y="20" font-size="10.5" font-weight="700" fill="#b4232c">Perturbations</text>
+
+              <!-- Système dynamique -->
+              <g class="click-block" id="org-sys" onclick="selectOrgan('sys')">
+                <rect x="482" y="36" width="116" height="44" rx="6" fill="#e6eef7" stroke="#16325b" stroke-width="1.8"/>
+                <text x="540" y="55" text-anchor="middle" font-size="11" font-weight="600" fill="#16325b">Système</text>
+                <text x="540" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#16325b">dynamique</text>
+              </g>
+
+              <!-- Output -->
+              <line x1="598" y1="58" x2="670" y2="58" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+              <text x="646" y="49" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Sortie</text>
+
+              <!-- Feedback to Capteur -->
+              <circle cx="624" cy="58" r="3" fill="#16325b"/>
+              <polyline points="624,58 624,148 444,148" fill="none" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+              <!-- Capteur -->
+              <g class="click-block" id="org-cap" onclick="selectOrgan('cap')">
+                <rect x="340" y="126" width="102" height="44" rx="6" fill="#e6eef7" stroke="#16325b" stroke-width="1.8"/>
+                <text x="391" y="152" text-anchor="middle" font-size="11.5" font-weight="600" fill="#16325b">Capteur</text>
+              </g>
+              <polyline points="340,148 136,148 136,72" fill="none" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+              <text x="238" y="164" text-anchor="middle" font-size="10" fill="#526173">Signal de mesure</text>
+              <text x="144" y="84" font-size="13" font-weight="700" fill="#b4232c">−</text>
+            </svg>
+            <div class="info-callout" id="organInfo">
+              <strong>a) Le régulateur (Comparateur + Correcteur) :</strong> il élabore l'ordre de commande à partir du signal d'écart <span class="m"><var>ε</var></span> ; c'est l'organe « <strong>intelligent</strong> ».
+            </div>
+          </div>
+          <div class="note-box">
+            <strong>Remarque (Page 5) :</strong> le signal <span class="m"><var>ε</var></span> (écart ou erreur) caractérise la qualité de fonctionnement d'un système asservi. On vise à obtenir un écart faible. Notons toutefois que cet écart peut difficilement être nul en permanence (car dans ce cas, la structure asservie serait inutile).
+          </div>
+        </div>
+
+        <!-- II-4 & II-5 -->
+        <div class="grid-2">
+          <div class="card">
+            <h3>II-4. Entrées secondaires (Page 5)</h3>
+            <p>On choisira pour <strong>sortie utile</strong> celle qui est la plus intéressante pour l'étude qu'on suit.</p>
+            <p>En général, on prend comme <strong>entrée principale</strong> la grandeur de commande. Les autres entrées sont appelées <strong>entrées secondaires</strong> et, lorsqu'elles viennent perturber le fonctionnement du système, on les appelle <strong>entrées parasites</strong>.</p>
+          </div>
+          <div class="card">
+            <h3>II-5. Régulateurs et suiveurs (Pages 5–6)</h3>
+            <ul>
+              <li><strong>a) Régulateurs :</strong> lorsque la grandeur de sortie est de même nature que celle de l'entrée, on peut la ramener à l'entrée sans capteur. Pour une entrée constante et quelles que soient les perturbations, la sortie garde la valeur correspondante à la consigne constante.</li>
+              <li><strong>b) Suiveurs :</strong> système dont l'entrée est variable en fonction du temps et dont la sortie suit l'entrée instantanément.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- II-6 INTERACTIVE GRAPH EXPLORER (Pages 6–8) -->
+        <div class="card">
+          <h3>II-6. Concepts utiles à l'étude des systèmes asservis — Explorateur graphique (Pages 6–8)</h3>
+          <p class="muted">On distingue l'<strong>aspect statique</strong> (régime permanent) de l'<strong>aspect dynamique</strong> (régime transitoire).</p>
+          <div class="sub-tabs" id="conceptTabs">
+            <button type="button" class="sub-tab active" onclick="selectConcept('statique', this)">a) Aspect statique (εₛ)</button>
+            <button type="button" class="sub-tab" onclick="selectConcept('precision', this)">b) Précision dynamique</button>
+            <button type="button" class="sub-tab" onclick="selectConcept('rapidite', this)">c) Rapidité (Lent vs Rapide)</button>
+            <button type="button" class="sub-tab" onclick="selectConcept('stabilite', this)">d) Stabilité (3 cas)</button>
+          </div>
+
+          <!-- Tab a: Aspect statique -->
+          <div id="concept-statique" class="svg-panel">
+            <div class="formula-box">
+              <span class="m"><var>ε</var><sub>s</sub> = Tâche demandée − Tâche réalisée</span>
+            </div>
+            <div class="controls-bar">
+              <label class="slider-group">
+                <strong>Ajuster l'erreur statique <span class="m"><var>ε</var><sub>s</sub></span> :</strong>
+                <input id="esSlider" type="range" min="0" max="35" value="18">
+                <span class="val-pill" id="esVal">18 %</span>
+              </label>
+            </div>
+            <svg viewBox="0 0 500 185" width="500" height="185">
+              <line x1="40" y1="160" x2="480" y2="160" stroke="currentColor" stroke-width="1.4"/>
+              <line x1="40" y1="160" x2="40" y2="15" stroke="currentColor" stroke-width="1.4"/>
+              <text x="475" y="175" font-size="11" font-style="italic" fill="currentColor">t</text>
+              <text x="16" y="20" font-size="11" font-style="italic" fill="currentColor">s(t)</text>
+              <!-- Desired value -->
+              <line x1="40" y1="40" x2="465" y2="40" stroke="#526173" stroke-width="1.4" stroke-dasharray="6,3"/>
+              <text x="260" y="32" font-size="10.5" fill="#526173">Valeur désirée (consigne fixe)</text>
+              <!-- Steady state value -->
+              <line id="esSteadyLine" x1="40" y1="62" x2="465" y2="62" stroke="#2563a6" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <text id="esSteadyText" x="260" y="76" font-size="10.5" fill="#2563a6">Valeur mesurée (régime établi)</text>
+              <!-- Curve -->
+              <path id="esCurve" d="" fill="none" stroke="#16325b" stroke-width="2.4"/>
+              <!-- Error arrow -->
+              <line id="esArrow" x1="445" y1="40" x2="445" y2="62" stroke="#b4232c" stroke-width="2"/>
+              <text id="esLabel" x="452" y="55" font-size="12" font-weight="700" font-style="italic" fill="#b4232c">εₛ</text>
+            </svg>
+          </div>
+
+          <!-- Tab b: Précision dynamique -->
+          <div id="concept-precision" class="svg-panel hidden">
+            <p style="margin:0; font-size:13px;">La <strong>précision dynamique</strong> est caractérisée par l'erreur <span class="m"><var>ε</var>(<var>t</var>) = <var>e</var>(<var>t</var>) − retour</span> avec laquelle la sortie <span class="m"><var>s</var>(<var>t</var>)</span> suit la loi d'entrée <span class="m"><var>e</var>(<var>t</var>)</span>.</p>
+            <svg viewBox="0 0 520 175" width="520" height="175">
+              <line x1="40" y1="150" x2="495" y2="150" stroke="currentColor" stroke-width="1.4"/>
+              <line x1="40" y1="150" x2="40" y2="15" stroke="currentColor" stroke-width="1.4"/>
+              <text x="490" y="166" font-size="11" font-style="italic" fill="currentColor">t</text>
+              <text x="12" y="20" font-size="10.5" font-style="italic" fill="currentColor">e(t), s(t)</text>
+              <path d="M40,150 Q160,92 280,75 T475,28" fill="none" stroke="#526173" stroke-width="2" stroke-dasharray="6,3"/>
+              <text x="455" y="22" font-size="11" font-style="italic" fill="#526173">e(t)</text>
+              <path d="M40,150 Q170,122 290,98 T475,54" fill="none" stroke="#16325b" stroke-width="2.4"/>
+              <text x="455" y="70" font-size="11" font-style="italic" fill="#16325b">s(t)</text>
+              <line x1="300" y1="71" x2="300" y2="96" stroke="#b4232c" stroke-width="2"/>
+              <text x="308" y="88" font-size="11.5" font-weight="700" font-style="italic" fill="#b4232c">ε(t)</text>
+            </svg>
+          </div>
+
+          <!-- Tab c: Rapidité -->
+          <div id="concept-rapidite" class="svg-panel hidden">
+            <p style="margin:0; font-size:13px;">La <strong>rapidité</strong> est caractérisée par le temps de réponse à une variation brusque de l'entrée. <strong>Plus un système est « rapide », plus il est précis.</strong></p>
+            <svg viewBox="0 0 560 175" width="560" height="175">
+              <!-- Lent -->
+              <g transform="translate(10, 0)">
+                <line x1="30" y1="142" x2="255" y2="142" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="30" y1="142" x2="30" y2="18" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="30" y1="68" x2="245" y2="68" stroke="#526173" stroke-dasharray="5,3"/>
+                <path id="slowCurve" d="" fill="none" stroke="#d97706" stroke-width="2.3"/>
+                <text x="142" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706">Système lent</text>
+              </g>
+              <!-- Rapide -->
+              <g transform="translate(290, 0)">
+                <line x1="30" y1="142" x2="255" y2="142" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="30" y1="142" x2="30" y2="18" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="30" y1="68" x2="245" y2="68" stroke="#526173" stroke-dasharray="5,3"/>
+                <path id="fastCurve" d="" fill="none" stroke="#146c43" stroke-width="2.3"/>
+                <text x="142" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146c43">Système rapide</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Tab d: Stabilité -->
+          <div id="concept-stabilite" class="svg-panel hidden">
+            <div class="sub-tabs" style="margin:0;">
+              <button type="button" class="sub-tab active" onclick="setStabilityMode(1, this)">1. Divergence (Instable)</button>
+              <button type="button" class="sub-tab" onclick="setStabilityMode(2, this)">2. Marge insuffisante</button>
+              <button type="button" class="sub-tab" onclick="setStabilityMode(3, this)">3. Marge suffisante (Amorti)</button>
+            </div>
+            <svg viewBox="0 0 500 180" width="500" height="180">
+              <line x1="38" y1="158" x2="480" y2="158" stroke="currentColor" stroke-width="1.3"/>
+              <line x1="38" y1="158" x2="38" y2="14" stroke="currentColor" stroke-width="1.3"/>
+              <line x1="38" y1="86" x2="465" y2="86" stroke="#526173" stroke-dasharray="5,3"/>
+              <text x="470" y="90" font-size="10.5" font-style="italic" fill="#526173">e(t)</text>
+              <path id="stabCurve" d="" fill="none" stroke="#b4232c" stroke-width="2.4"/>
+            </svg>
+            <div class="info-callout" id="stabDesc">
+              <strong>1. Divergence — Système instable :</strong> réponse temporelle <span class="m"><var>s</var>(<var>t</var>)</span> oscillatoire dont l'amplitude augmente indéfiniment au cours du temps autour de la consigne <span class="m"><var>e</var>(<var>t</var>)</span>.
+            </div>
+          </div>
+
+          <p style="margin-top:8px;"><strong>Conclusion (Page 8) :</strong> ces 3 aspects dynamiques — <strong>précision</strong>, <strong>rapidité</strong> et <strong>stabilité</strong> — sont étroitement liés.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPITRE III — TRANSFORMÉE DE LAPLACE (Pages 9 à 12)
+         ===================================================================== -->
+    <section class="chapter" id="ch3" data-ch="ch3">
+      <div class="chapter-header">
+        <h2>Chapitre III — Transformée de Laplace</h2>
+        <span class="page-tag">Pages 9 à 12</span>
+      </div>
+      <div class="chapter-content">
+        <!-- III-1 Définition + Interactive Table -->
+        <div class="card">
+          <h3>III-1. Définition &amp; Tableau interactif des 19 transformées usuelles (Pages 9–10)</h3>
+          <p>Si <span class="m"><var>v</var>(<var>t</var>)</span> est une fonction du temps supposée nulle pour <span class="m"><var>t</var> &lt; 0</span>, il lui correspond la transformée de Laplace :</p>
+          <div class="formula-row">
+            <span class="formula-box">
+              <span class="m">
+                <var>V</var>(<var>p</var>) = ℒ(<var>v</var>(<var>t</var>)) =
+                <span class="op"><span class="op-top">∞</span><span class="op-sym">∫</span><span class="op-bot">0</span></span>
+                <var>e</var><sup>−<var>pt</var></sup> · <var>v</var>(<var>t</var>) d<var>t</var>
+              </span>
+            </span>
+          </div>
+
+          <div class="controls-bar" style="margin-top:8px;">
+            <div class="sub-tabs" style="margin:0;" id="laplaceFilterTabs">
+              <button type="button" class="sub-tab active" onclick="filterLaplace('all', this)">Toutes (19)</button>
+              <button type="button" class="sub-tab" onclick="filterLaplace('common', this)">Les plus communes</button>
+              <button type="button" class="sub-tab" onclick="filterLaplace('exp', this)">Exponentielles</button>
+              <button type="button" class="sub-tab" onclick="filterLaplace('trigo', this)">Trigo &amp; Hyperboliques</button>
+              <button type="button" class="sub-tab" onclick="filterLaplace('damped', this)">Amorties</button>
+            </div>
+            <div style="margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn" id="hideXpBtn" onclick="toggleFlashMode('xp')">Mode Flashcard : Masquer X(p)</button>
+              <button type="button" class="btn" id="hideXtBtn" onclick="toggleFlashMode('xt')">Masquer x(t)</button>
+            </div>
+          </div>
+          <p class="muted" id="flashHint" style="display:none; margin-top:4px;">💡 <strong>Mode Flashcard actif :</strong> cliquez sur une cellule floutée pour révéler la réponse !</p>
+
+          <div class="table-wrap">
+            <table id="laplaceTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Fonction du temps <span class="m"><var>x</var>(<var>t</var>), <var>t</var> &gt; 0</span></th>
+                  <th>Transformée de Laplace <span class="m"><var>X</var>(<var>p</var>)</span></th>
+                  <th>Remarques / Précisions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="common">
+                  <td>1</td>
+                  <td><span class="cell-xt m"><var>δ</var>(<var>t</var>)</span></td>
+                  <td><span class="cell-xp m">1</span></td>
+                  <td>Réponse impulsionnelle <em>(les plus communes)</em></td>
+                </tr>
+                <tr data-cat="common">
+                  <td>2</td>
+                  <td><span class="cell-xt m"><var>δ</var>(<var>t</var> − <var>kT</var>)</span></td>
+                  <td><span class="cell-xp m"><var>e</var><sup>−<var>kTp</var></sup></span></td>
+                  <td>Retard pur <em>(les plus communes)</em></td>
+                </tr>
+                <tr data-cat="common">
+                  <td>3</td>
+                  <td><span class="cell-xt m">Γ(<var>t</var>) = 1</span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num">1</span><span class="den"><var>p</var></span></span></span></td>
+                  <td>Échelon unitaire <em>(les plus communes)</em></td>
+                </tr>
+                <tr data-cat="common">
+                  <td>4</td>
+                  <td><span class="cell-xt m"><var>t</var></span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num">1</span><span class="den"><var>p</var>²</span></span></span></td>
+                  <td>Rampe unitaire <em>(les plus communes)</em></td>
+                </tr>
+                <tr data-cat="common">
+                  <td>5</td>
+                  <td><span class="cell-xt m"><span class="frac"><span class="num"><var>t</var><sup><var>k</var></sup></span><span class="den"><var>k</var>!</span></span></span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num">1</span><span class="den"><var>p</var><sup><var>k</var>+1</sup></span></span></span></td>
+                  <td><em>(les plus communes)</em></td>
+                </tr>
+                <tr data-cat="exp">
+                  <td>6</td>
+                  <td><span class="cell-xt m"><var>e</var><sup>−<var>at</var></sup></span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num">1</span><span class="den"><var>p</var> + <var>a</var></span></span></span></td>
+                  <td>Décroissance exponentielle</td>
+                </tr>
+                <tr data-cat="exp">
+                  <td>7</td>
+                  <td><span class="cell-xt m"><var>t</var> · <var>e</var><sup>−<var>at</var></sup></span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num">1</span><span class="den">(<var>p</var> + <var>a</var>)²</span></span></span></td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr data-cat="exp">
+                  <td>8</td>
+                  <td><span class="cell-xt m"><span class="frac"><span class="num"><var>t</var><sup><var>k</var></sup></span><span class="den"><var>k</var>!</span></span> <var>e</var><sup>−<var>at</var></sup></span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num">1</span><span class="den">(<var>p</var> + <var>a</var>)<sup><var>k</var>+1</sup></span></span></span></td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr data-cat="exp">
+                  <td>9</td>
+                  <td><span class="cell-xt m"><var>f</var>(<var>t</var>) · <var>e</var><sup>−<var>at</var></sup></span></td>
+                  <td><span class="cell-xp m"><var>F</var>(<var>p</var> + <var>a</var>)</span></td>
+                  <td>Théorème du décalage fréquentiel</td>
+                </tr>
+                <tr data-cat="exp">
+                  <td>10</td>
+                  <td><span class="cell-xt m">1 − <var>e</var><sup>−<var>at</var></sup></span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>a</var></span><span class="den"><var>p</var>(<var>p</var> + <var>a</var>)</span></span></span></td>
+                  <td>Réponse indicielle 1<sup>er</sup> ordre</td>
+                </tr>
+                <tr data-cat="exp">
+                  <td>11</td>
+                  <td><span class="cell-xt m"><var>t</var> − <span class="frac"><span class="num">1 − <var>e</var><sup>−<var>at</var></sup></span><span class="den"><var>a</var></span></span></span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>a</var></span><span class="den"><var>p</var>²(<var>p</var> + <var>a</var>)</span></span></span></td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr data-cat="trigo common">
+                  <td>12</td>
+                  <td><span class="cell-xt m">sin(<var>at</var>)</span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>a</var></span><span class="den"><var>p</var>² + <var>a</var>²</span></span></span></td>
+                  <td><em>(très commun)</em></td>
+                </tr>
+                <tr data-cat="trigo common">
+                  <td>13</td>
+                  <td><span class="cell-xt m">cos(<var>at</var>)</span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>p</var></span><span class="den"><var>p</var>² + <var>a</var>²</span></span></span></td>
+                  <td><em>(très commun)</em></td>
+                </tr>
+                <tr data-cat="trigo">
+                  <td>14</td>
+                  <td><span class="cell-xt m">sh(<var>at</var>) = sinh(<var>at</var>)</span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>a</var></span><span class="den"><var>p</var>² − <var>a</var>²</span></span></span></td>
+                  <td>Sinus hyperbolique</td>
+                </tr>
+                <tr data-cat="trigo">
+                  <td>15</td>
+                  <td><span class="cell-xt m">ch(<var>at</var>) = cosh(<var>at</var>)</span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>p</var></span><span class="den"><var>p</var>² − <var>a</var>²</span></span></span></td>
+                  <td>Cosinus hyperbolique</td>
+                </tr>
+                <tr data-cat="trigo">
+                  <td>16</td>
+                  <td><span class="cell-xt m">1 − cos(<var>at</var>)</span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>a</var>²</span><span class="den"><var>p</var>(<var>p</var>² + <var>a</var>²)</span></span></span></td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr data-cat="trigo">
+                  <td>17</td>
+                  <td><span class="cell-xt m"><var>t</var> − <span class="frac"><span class="num">1</span><span class="den"><var>a</var></span></span> sin(<var>at</var>)</span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>a</var>²</span><span class="den"><var>p</var>²(<var>p</var>² + <var>a</var>²)</span></span></span></td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr data-cat="damped">
+                  <td>18</td>
+                  <td><span class="cell-xt m"><var>e</var><sup>−<var>at</var></sup> sin(<var>bt</var>)</span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>b</var></span><span class="den">(<var>p</var> + <var>a</var>)² + <var>b</var>²</span></span></span></td>
+                  <td>Sinusoïde amortie</td>
+                </tr>
+                <tr data-cat="damped">
+                  <td>19</td>
+                  <td><span class="cell-xt m"><var>e</var><sup>−<var>at</var></sup> cos(<var>bt</var>)</span></td>
+                  <td><span class="cell-xp m"><span class="frac"><span class="num"><var>p</var> + <var>a</var></span><span class="den">(<var>p</var> + <var>a</var>)² + <var>b</var>²</span></span></span></td>
+                  <td>Cosinusoïde amortie</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Elementary Signals SVG Gallery -->
+        <div class="card">
+          <h3>Signaux temporels élémentaires (Page 10)</h3>
+          <div class="controls-bar">
+            <label class="slider-group">
+              <strong>Décalage de l'impulsion retardée <span class="m"><var>kT</var></span> :</strong>
+              <input id="delaySlider" type="range" min="1" max="5" step="0.5" value="2.5">
+              <span class="val-pill" id="delayVal">kT = 2.5</span>
+            </label>
+          </div>
+          <div class="svg-panel" style="margin-top:8px;">
+            <svg viewBox="0 0 680 140" width="680" height="140" aria-label="Signaux élémentaires">
+              <!-- 1. Dirac -->
+              <g transform="translate(10,0)">
+                <line x1="15" y1="100" x2="145" y2="100" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="40" y1="110" x2="40" y2="18" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="40" y1="100" x2="40" y2="30" stroke="#16325b" stroke-width="3" marker-end="url(#arr1)"/>
+                <text x="78" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">δ(t) — Impulsion</text>
+              </g>
+              <!-- 2. Echelon -->
+              <g transform="translate(175,0)">
+                <line x1="15" y1="100" x2="145" y2="100" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="40" y1="110" x2="40" y2="18" stroke="currentColor" stroke-width="1.3"/>
+                <polyline points="18,100 40,100 40,46 135,46" fill="none" stroke="#16325b" stroke-width="2.6"/>
+                <text x="28" y="50" font-size="10.5" fill="currentColor">1</text>
+                <text x="78" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">Γ(t) = 1 — Échelon</text>
+              </g>
+              <!-- 3. Dirac retardé -->
+              <g transform="translate(340,0)">
+                <line x1="15" y1="100" x2="145" y2="100" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="35" y1="110" x2="35" y2="18" stroke="currentColor" stroke-width="1.3"/>
+                <line id="delayedImpulse" x1="85" y1="100" x2="85" y2="30" stroke="#d97706" stroke-width="3" marker-end="url(#arr1)"/>
+                <text id="delayedImpulseLbl" x="85" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">kT</text>
+                <text x="78" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">δ(t − kT) — Retardée</text>
+              </g>
+              <!-- 4. Rampe -->
+              <g transform="translate(505,0)">
+                <line x1="15" y1="100" x2="145" y2="100" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="40" y1="110" x2="40" y2="18" stroke="currentColor" stroke-width="1.3"/>
+                <polyline points="18,100 40,100 125,28" fill="none" stroke="#16325b" stroke-width="2.6"/>
+                <text x="78" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#16325b">x(t) = t — Rampe</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- III-2 Propriétés & III-3 Résolution EDO -->
+        <div class="grid-2">
+          <div class="card">
+            <h3>III-2. Propriétés de la transformée de Laplace (Pages 11–12)</h3>
+            <ul>
+              <li><strong>Unicité &amp; inverse :</strong> <span class="m"><var>v</var>(<var>t</var>) ⟷ <var>V</var>(<var>p</var>)</span> et <span class="m"><var>v</var>(<var>t</var>) = ℒ<sup>−1</sup>(<var>V</var>(<var>p</var>))</span>.</li>
+              <li><strong>Linéarité :</strong> <span class="m">ℒ(<var>αv</var><sub>1</sub> + <var>βv</var><sub>2</sub>) = <var>αV</var><sub>1</sub>(<var>p</var>) + <var>βV</var><sub>2</sub>(<var>p</var>)</span>.</li>
+              <li><strong>Théorème de la valeur initiale :</strong> <span class="m"><span class="lim"><span>lim</span><span class="lim-sub"><var>t</var>→0<sup>+</sup></span></span> <var>v</var>(<var>t</var>) = <span class="lim"><span>lim</span><span class="lim-sub"><var>p</var>→∞</span></span> [<var>p</var>·<var>V</var>(<var>p</var>)]</span>.</li>
+              <li><strong>Théorème de la valeur finale :</strong> si <span class="m">lim<sub><var>t</var>→∞</sub> <var>v</var>(<var>t</var>)</span> existe, <span class="m"><span class="lim"><span>lim</span><span class="lim-sub"><var>t</var>→∞</span></span> <var>v</var>(<var>t</var>) = <span class="lim"><span>lim</span><span class="lim-sub"><var>p</var>→0</span></span> [<var>p</var>·<var>V</var>(<var>p</var>)]</span>.</li>
+              <li><strong>Retard pur :</strong> <span class="m">ℒ[<var>v</var>(<var>t</var> − <var>T</var><sub>r</sub>)] = <var>e</var><sup>−<var>T</var><sub>r</sub><var>p</var></sup> · <var>V</var>(<var>p</var>)</span>.</li>
+              <li><strong>Dérivation :</strong>
+                <br><span class="m">ℒ(d<var>v</var>/d<var>t</var>) = <var>pV</var>(<var>p</var>) − <var>v</var>(0<sup>+</sup>)</span>
+                <br><span class="m">ℒ(d²<var>v</var>/d<var>t</var>²) = <var>p</var>²<var>V</var>(<var>p</var>) − <var>pv</var>(0<sup>+</sup>) − <var>v̇</var>(0<sup>+</sup>)</span>
+              </li>
+              <li><strong>Intégration :</strong> <span class="m">ℒ[∫<sub>0</sub><sup><var>t</var></sup> <var>v</var>(<var>λ</var>) d<var>λ</var>] = <span class="frac"><span class="num"><var>V</var>(<var>p</var>)</span><span class="den"><var>p</var></span></span></span> <span class="muted">(ou <span class="m"><span class="frac"><span class="num"><var>V</var>(<var>p</var>) + <var>v</var>(0<sup>+</sup>)</span><span class="den"><var>p</var></span></span></span>)</span>.</li>
+            </ul>
+            <div class="note-box">
+              <strong>Remarque (Page 12) :</strong> avec conditions initiales nulles, dériver revient à multiplier par <span class="m"><var>p</var></span> (<span class="m">d/d<var>t</var> → <var>p</var></span>) et intégrer à diviser par <span class="m"><var>p</var></span> (<span class="m">∫d<var>t</var> → 1/<var>p</var></span>).
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>III-3. Résolution d'équations différentielles — Pas à pas (Page 12)</h3>
+            <p>La transformée de Laplace remplace la résolution d'un système linéaire à coefficients constants par un système algébrique.</p>
+            <div class="formula-row">
+              <span class="formula-box"><span class="m"><var>y</var>(<var>t</var>) + <var>τ</var> <var>y′</var>(<var>t</var>) = <var>k</var> · <var>u</var>(<var>t</var>)</span></span>
+            </div>
+            <div style="display:flex; gap:8px; margin:8px 0;">
+              <button type="button" class="btn btn-primary" onclick="nextOdeStep()">Étape suivante</button>
+              <button type="button" class="btn" onclick="showAllOdeSteps()">Tout afficher</button>
+              <button type="button" class="btn" onclick="resetOdeSteps()">Réinitialiser</button>
+            </div>
+            <div class="step-item visible" id="ode1">
+              <strong>Étape 1 — Appliquer la transformée de Laplace :</strong><br>
+              <span class="m"><var>Y</var>(<var>p</var>) + <var>τ</var>[<var>p</var> <var>Y</var>(<var>p</var>) − <var>y</var>(0<sup>+</sup>)] = <var>k</var> · <var>U</var>(<var>p</var>)</span>
+            </div>
+            <div class="step-item" id="ode2">
+              <strong>Étape 2 — Factoriser <span class="m"><var>Y</var>(<var>p</var>)</span> :</strong><br>
+              <span class="m">(1 + <var>τp</var>) <var>Y</var>(<var>p</var>) = <var>k</var> · <var>U</var>(<var>p</var>) + <var>τ</var> <var>y</var>(0<sup>+</sup>)</span>
+            </div>
+            <div class="step-item" id="ode3">
+              <strong>Étape 3 — Isoler <span class="m"><var>Y</var>(<var>p</var>)</span> :</strong><br>
+              <span class="m"><var>Y</var>(<var>p</var>) = <span class="frac"><span class="num"><var>k</var> · <var>U</var>(<var>p</var>) + <var>τ</var> <var>y</var>(0<sup>+</sup>)</span><span class="den">1 + <var>τp</var></span></span></span>
+            </div>
+            <div class="step-item" id="ode4">
+              <strong>Étape 4 — Transformée inverse :</strong><br>
+              <span class="m"><var>y</var>(<var>t</var>) = ℒ<sup>−1</sup>(<var>Y</var>(<var>p</var>))</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPITRE IV — FONCTIONS DE TRANSFERT (Pages 13 à 18)
+         ===================================================================== -->
+    <section class="chapter" id="ch4" data-ch="ch4">
+      <div class="chapter-header">
+        <h2>Chapitre IV — Fonctions de transfert</h2>
+        <span class="page-tag">Pages 13 à 18</span>
+      </div>
+      <div class="chapter-content">
+        <!-- IV-1 Définition + Interactive Pole-Zero Explorer -->
+        <div class="grid-2">
+          <div class="card">
+            <h3>IV-1. Définition, pôles et zéros (Pages 13–14)</h3>
+            <p>Un processus est <strong>linéaire</strong> si son évolution est régie par une équation différentielle linéaire à coefficients constants. Avec <strong>conditions initiales nulles</strong> :</p>
+            <div class="formula-row">
+              <span class="formula-box"><span class="m"><var>Y</var>(<var>p</var>) = <var>F</var>(<var>p</var>) · <var>U</var>(<var>p</var>) &nbsp;⇔&nbsp; <var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>Y</var>(<var>p</var>)</span><span class="den"><var>U</var>(<var>p</var>)</span></span></span></span>
+            </div>
+            <ul>
+              <li><strong>1<sup>er</sup> ordre (<span class="m"><var>y</var>(0<sup>+</sup>)=0</span>) :</strong> <span class="m"><var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>k</var></span><span class="den">1 + <var>τp</var></span></span></span>.</li>
+              <li><strong>2<sup>e</sup> ordre :</strong> <span class="m"><var>a</var><sub>0</sub><var>y</var> + <var>a</var><sub>1</sub><var>ẏ</var> + <var>ÿ</var> = <var>b</var><sub>0</sub><var>u</var> + <var>b</var><sub>1</sub><var>u̇</var></span> ⇒ <span class="m"><var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>b</var><sub>0</sub> + <var>b</var><sub>1</sub><var>p</var></span><span class="den"><var>a</var><sub>0</sub> + <var>a</var><sub>1</sub><var>p</var> + <var>p</var>²</span></span></span>.</li>
+              <li><strong>Pôles :</strong> racines du dénominateur <span class="m"><var>D</var>(<var>p</var>) = 0</span>.</li>
+              <li><strong>Zéros :</strong> racines du numérateur <span class="m"><var>N</var>(<var>p</var>) = 0</span>.</li>
+            </ul>
+            <div class="formula-row">
+              <span class="formula-box">
+                <span class="m">
+                  <var>F</var>(<var>p</var>) = <span class="frac"><span class="num"><var>N</var>(<var>p</var>)</span><span class="den"><var>D</var>(<var>p</var>)</span></span> = <var>K</var> ·
+                  <span class="frac"><span class="num">∏<sub><var>i</var>=1..<var>m</var></sub>(<var>p</var> − <var>z</var><sub><var>i</var></sub>)</span><span class="den">∏<sub><var>j</var>=1..<var>n</var></sub>(<var>p</var> − <var>p</var><sub><var>j</var></sub>)</span></span>
+                </span>
+              </span>
+            </div>
+            <p class="muted"><em>Remarque de notation (Page 14) :</em> Σ : somme · Δ : différence · Π : produit.</p>
+          </div>
+
+          <!-- Interactive Pole-Zero Explorer -->
+          <div class="card">
+            <h3>Explorateur interactif Pôles &amp; Zéros (Page 14)</h3>
+            <p class="muted">Préchargé avec l'exemple du cours <span class="m"><var>F</var>(<var>p</var>) = <span class="frac"><span class="num">2<var>p</var> + 3</span><span class="den"><var>p</var>² + 3<var>p</var> + 2</span></span></span>. Modifiez les coefficients pour recalculer les pôles (<strong style="color:var(--red);">×</strong>) et le zéro (<strong style="color:var(--green);">○</strong>) :</p>
+            <div class="controls-bar" style="gap:8px;">
+              <span class="m"><var>b</var><sub>1</sub>=<input id="pzB1" class="num-input" type="number" step="0.5" value="2"></span>
+              <span class="m"><var>b</var><sub>0</sub>=<input id="pzB0" class="num-input" type="number" step="0.5" value="3"></span>
+              <span class="m"><var>a</var><sub>1</sub>=<input id="pzA1" class="num-input" type="number" step="0.5" value="3"></span>
+              <span class="m"><var>a</var><sub>0</sub>=<input id="pzA0" class="num-input" type="number" step="0.5" value="2"></span>
+              <button type="button" class="btn" onclick="resetPZ()">Exemple du cours</button>
+            </div>
+            <div class="svg-panel" style="margin-top:8px;">
+              <svg id="pzSvg" viewBox="0 0 360 200" width="360" height="200" aria-label="Plan complexe pôles et zéros">
+                <!-- Grid & Axes -->
+                <line x1="20" y1="100" x2="340" y2="100" stroke="currentColor" stroke-width="1.3"/>
+                <line x1="220" y1="12" x2="220" y2="188" stroke="currentColor" stroke-width="1.3"/>
+                <text x="334" y="94" font-size="10.5" font-weight="700" fill="currentColor">Re</text>
+                <text x="226" y="22" font-size="10.5" font-weight="700" fill="currentColor">Im</text>
+                <!-- Ticks on Re axis (scale: 40px = 1 unit, origin at x=220) -->
+                <line x1="180" y1="96" x2="180" y2="104" stroke="#64748b"/>
+                <text x="180" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">−1</text>
+                <line x1="140" y1="96" x2="140" y2="104" stroke="#64748b"/>
+                <text x="140" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">−2</text>
+                <line x1="100" y1="96" x2="100" y2="104" stroke="#64748b"/>
+                <text x="100" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">−3</text>
+                <line x1="260" y1="96" x2="260" y2="104" stroke="#64748b"/>
+                <text x="260" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">+1</text>
+                <g id="pzMarkers"></g>
+              </svg>
+              <div class="info-callout" id="pzReadout"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IV-2 COMPOSITION DES FONCTIONS DE TRANSFERT (Pages 14–16) -->
+        <div class="card">
+          <h3>IV-2. Composition des fonctions de transfert — Sélecteur interactif (Pages 14–16)</h3>
+          <div class="sub-tabs" id="compTabs">
+            <button type="button" class="sub-tab active" onclick="selectComp('cascade', this)">1. Cascade (série)</button>
+            <button type="button" class="sub-tab" onclick="selectComp('parallel', this)">2. Parallèle</button>
+            <button type="button" class="sub-tab" onclick="selectComp('closed', this)">3. Bouclé général</button>
+            <button type="button" class="sub-tab" onclick="selectComp('unity', this)">4. Retour unitaire (H₂=1)</button>
+            <button type="button" class="sub-tab" onclick="selectComp('feedforward', this)">5. Exercice Anticipation (p. 16)</button>
+          </div>
+          <div class="svg-panel">
+            <div id="compSvgContainer" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="info-callout" id="compProof"></div>
+          </div>
+        </div>
+
+        <!-- IV-3 EFFET DE PERTURBATIONS — SUPERPOSITION SIMULATOR (Pages 17–18) -->
+        <div class="card">
+          <h3>IV-3. Effet de perturbations — Simulateur du théorème de superposition (Pages 17–18)</h3>
+          <p class="muted">La linéarité permet de calculer l'effet simultané de <span class="m"><var>U</var>(<var>p</var>)</span>, <span class="m"><var>P</var><sub>1</sub>(<var>p</var>)</span> et <span class="m"><var>P</var><sub>2</sub>(<var>p</var>)</span> en superposant leurs effets séparés.</p>
+          <div class="sub-tabs" id="supTabs">
+            <button type="button" class="sub-tab active" onclick="selectSup('all', this)">Système complet (U + P₁ + P₂)</button>
+            <button type="button" class="sub-tab" onclick="selectSup('u', this)">1. Effet de u(t) seul (P₁ = P₂ = 0)</button>
+            <button type="button" class="sub-tab" onclick="selectSup('p1', this)">2. Effet de P₁ seul (U = P₂ = 0)</button>
+            <button type="button" class="sub-tab" onclick="selectSup('p2', this)">3. Effet de P₂ seul (U = P₁ = 0)</button>
+          </div>
+          <div class="svg-panel">
+            <div id="supSvgContainer" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="info-callout" id="supFormula"></div>
+          </div>
+          <div class="formula-row" style="margin-top:10px;">
+            <span class="formula-box">
+              <span class="m-wrap">
+                <strong>Superposition globale :</strong>&nbsp;
+                <var>Y</var>(<var>p</var>) = <var>Y</var><sub><var>u</var></sub> + <var>Y</var><sub><var>P</var><sub>1</sub></sub> + <var>Y</var><sub><var>P</var><sub>2</sub></sub> =
+                <span class="frac"><span class="num"><var>F</var>·<var>H</var><sub>1</sub></span><span class="den">1 + <var>F</var>·<var>H</var><sub>1</sub>·<var>H</var><sub>2</sub></span></span> <var>U</var>(<var>p</var>)
+                − <span class="frac"><span class="num"><var>F</var></span><span class="den">1 + <var>F</var>·<var>H</var><sub>1</sub>·<var>H</var><sub>2</sub></span></span> <var>P</var><sub>1</sub>(<var>p</var>)
+                + <span class="frac"><span class="num">1</span><span class="den">1 + <var>F</var>·<var>H</var><sub>1</sub>·<var>H</var><sub>2</sub></span></span> <var>P</var><sub>2</sub>(<var>p</var>)
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         AUTO-ÉVALUATION RAPIDE (8 QCM — PAGES 1 à 18)
+         ===================================================================== -->
+    <section class="chapter" id="quiz-section" data-ch="quiz-section">
+      <div class="chapter-header">
+        <h2>Auto-évaluation rapide — Partie 1 (8 QCM, Pages 1 à 18)</h2>
+        <span class="page-tag" id="quizScoreTag">Score : 0 / 8</span>
+      </div>
+      <div class="chapter-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <p class="muted" style="margin:0;">Testez votre maîtrise des Chapitres I à IV. Chaque réponse affiche immédiatement la correction et la référence de page.</p>
+          <button type="button" class="btn" onclick="resetQuiz()">Réinitialiser le quiz</button>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <footer>
+      CNAM — UE AUT001 : Fiche Interactive Partie 1 (Chapitres I à IV, Pages 1 à 18) • 100 % autonome (HTML/CSS/SVG natif, zéro CDN, prêt pour impression PDF).
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. NAVIGATION TABS, THEME TOGGLE & LIVE SEARCH WITH HIGHLIGHTING
+       ========================================================================= */
+    const tabs = document.querySelectorAll('#chapterTabs .tab-btn');
+    const chapters = document.querySelectorAll('.chapter');
+    const matchInfo = document.getElementById('matchInfo');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const themeBtn = document.getElementById('themeBtn');
+    let activeTab = 'all';
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.target;
+        applyFilter();
+      });
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.dataset.theme === 'dark';
+      html.dataset.theme = isDark ? 'light' : 'dark';
+      themeBtn.textContent = isDark ? 'Thème : Clair' : 'Thème : Sombre';
+    });
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.hl').forEach(m => {
+        const p = m.parentNode;
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        p.normalize();
+      });
+    }
+
+    function highlightIn(root, q) {
+      if (!q) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => {
+          if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const t = n.parentNode && n.parentNode.tagName;
+          if (['SCRIPT', 'STYLE', 'MARK', 'SVG', 'TEXT', 'INPUT', 'BUTTON'].includes(t)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp('(' + esc + ')', 'gi');
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n => {
+        if (re.test(n.nodeValue)) {
+          const span = document.createElement('span');
+          span.innerHTML = n.nodeValue.replace(re, '<mark class="hl">$1</mark>');
+          n.parentNode.replaceChild(span, n);
+          while (span.firstChild) span.parentNode.insertBefore(span.firstChild, span);
+          span.remove();
+        }
+      });
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearch.style.display = q ? 'inline-block' : 'none';
+      clearHighlights();
+      let shown = 0;
+      chapters.forEach(ch => {
+        const tabOk = activeTab === 'all' || ch.dataset.ch === activeTab;
+        const textOk = !q || ch.textContent.toLowerCase().includes(q);
+        if (tabOk && textOk) {
+          ch.classList.remove('hidden');
+          if (q) highlightIn(ch, searchInput.value.trim());
+          shown++;
+        } else {
+          ch.classList.add('hidden');
+        }
+      });
+      matchInfo.textContent = shown + (shown > 1 ? ' modules affichés' : ' module affiché');
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    clearSearch.addEventListener('click', () => { searchInput.value = ''; applyFilter(); searchInput.focus(); });
+
+    /* =========================================================================
+       2. CHAPITRE I — 3-PHASE FEEDBACK CYCLE STEPPER
+       ========================================================================= */
+    const phaseTexts = {
+      1: '<strong>1re phase — Observation :</strong> dans l\'exemple du remplissage d\'une cuve à une hauteur donnée d\'eau, on effectue l\'<strong>observation du niveau actuel dans la cuve</strong>.',
+      2: '<strong>2e phase — Réflexion :</strong> on effectue la <strong>comparaison avec le niveau souhaité</strong> afin de déterminer s\'il faut ouvrir ou fermer davantage l\'alimentation.',
+      3: '<strong>3e phase — Action puis retour à la 1re phase :</strong> on réalise l\'<strong>action sur le robinet</strong>, puis on retourne à la phase d\'observation. Ce retour constitue le <strong>bouclage (feedback)</strong>.'
+    };
+    window.selectPhase = function(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('phaseNode' + i).classList.toggle('selected', i === n);
+        document.getElementById('pBtn' + i).classList.toggle('active', i === n);
+      });
+      document.getElementById('phaseDesc').innerHTML = phaseTexts[n];
+    };
+
+    /* =========================================================================
+       3. CHAPITRE II — WATER TANK SIMULATOR (Schéma 3, Page 3)
+       ========================================================================= */
+    const spSlider = document.getElementById('tankSetpoint');
+    const lkSlider = document.getElementById('tankLeak');
+    let tankLevel = 56;
+
+    function animateTank() {
+      const sp = parseFloat(spSlider.value);
+      const leak = parseFloat(lkSlider.value);
+      document.getElementById('tankSetpointVal').textContent = sp + ' %';
+      document.getElementById('tankLeakVal').textContent = leak + ' %';
+
+      // Proportional mechanical feedback: error opens valve, leak drains tank
+      const err = sp - tankLevel;
+      const valveOpen = Math.max(0, Math.min(100, 50 + err * 3.2));
+      const inflow = valveOpen * 0.018;
+      const outflow = leak * 0.014;
+      tankLevel = Math.max(8, Math.min(94, tankLevel + (inflow - outflow)));
+
+      // Map level [0..100] to SVG y [213..70]
+      const yWater = 213 - (tankLevel / 100) * 140;
+      const ySp = 213 - (sp / 100) * 140;
+
+      document.getElementById('tankWater').setAttribute('y', yWater.toFixed(1));
+      document.getElementById('tankWater').setAttribute('height', (213 - yWater).toFixed(1));
+      document.getElementById('waterSurface').setAttribute('y1', yWater.toFixed(1));
+      document.getElementById('waterSurface').setAttribute('y2', yWater.toFixed(1));
+      document.getElementById('setpointLine').setAttribute('y1', ySp.toFixed(1));
+      document.getElementById('setpointLine').setAttribute('y2', ySp.toFixed(1));
+      document.getElementById('setpointLabel').setAttribute('y', (ySp + 4).toFixed(1));
+
+      // Lever tilts around pivot (245, 95)
+      const dyFloat = (yWater - 130) * 0.45;
+      const yFloatEnd = 95 + dyFloat;
+      const yValveEnd = 95 - dyFloat * 0.9;
+      document.getElementById('leverBar').setAttribute('y1', yValveEnd.toFixed(1));
+      document.getElementById('leverBar').setAttribute('y2', yFloatEnd.toFixed(1));
+      document.getElementById('valveStem').setAttribute('y2', yValveEnd.toFixed(1));
+      document.getElementById('floatStem').setAttribute('y1', yFloatEnd.toFixed(1));
+      document.getElementById('floatStem').setAttribute('y2', yWater.toFixed(1));
+      document.getElementById('floatBall').setAttribute('cy', yWater.toFixed(1));
+      document.getElementById('floatLabel').setAttribute('y', (yWater + 4).toFixed(1));
+
+      // Water jet & leak stream visuals
+      const jetW = (valveOpen / 100) * 12;
+      document.getElementById('waterJet').setAttribute('width', jetW.toFixed(1));
+      document.getElementById('waterJet').setAttribute('x', (196 - jetW / 2).toFixed(1));
+      document.getElementById('waterJet').setAttribute('height', Math.max(0, yWater - 72).toFixed(1));
+      document.getElementById('leakStream').setAttribute('opacity', (leak / 100 * 0.85).toFixed(2));
+      document.getElementById('valveGate').setAttribute('height', (18 * (1 - valveOpen / 100)).toFixed(1));
+
+      document.getElementById('tankActualVal').textContent = 'Niveau : ' + tankLevel.toFixed(0) + ' %';
+      document.getElementById('valveStatusText').textContent =
+        'Ouverture vanne : ' + valveOpen.toFixed(0) + ' %  •  Écart ε = ' + (err >= 0 ? '+' : '') + err.toFixed(1) + ' %';
+
+      requestAnimationFrame(animateTank);
+    }
+    requestAnimationFrame(animateTank);
+
+    /* =========================================================================
+       4. CHAPITRE II — CLICKABLE BLOCK DIAGRAM (Pages 4-5)
+       ========================================================================= */
+    const organTexts = {
+      reg: '<strong>a) Le régulateur (Comparateur + Correcteur) :</strong> il élabore l\'ordre de commande à partir du signal d\'écart <span class="m"><var>ε</var></span> ; c\'est l\'organe « <strong>intelligent</strong> ».',
+      act: '<strong>b) L\'actionneur (ou organe d\'action) :</strong> il apporte en général la puissance nécessaire à la réalisation de la tâche ; c\'est l\'organe « <strong>muscle</strong> » (<em>Ex. : vanne</em>).',
+      sys: '<strong>c) Le système dynamique :</strong> il évolue selon l\'action, suivant des lois physiques qui lui sont propres. La sortie est une grandeur physique caractérisant la tâche à réaliser et peut fluctuer sous l\'effet de perturbations extérieures imprévisibles.',
+      cap: '<strong>d) Le capteur :</strong> il délivre à partir de la sortie une grandeur caractérisant l\'observation. Sa principale qualité est la <strong>précision</strong>, dont dépendra la précision du système global.'
+    };
+    window.selectOrgan = function(key) {
+      ['reg', 'act', 'sys', 'cap'].forEach(k => {
+        const el = document.getElementById('org-' + k);
+        if (el) el.classList.toggle('selected', k === key);
+      });
+      document.getElementById('organInfo').innerHTML = organTexts[key];
+    };
+
+    /* =========================================================================
+       5. CHAPITRE II-6 — GRAPH EXPLORER (Statique, Précision, Rapidité, Stabilité)
+       ========================================================================= */
+    window.selectConcept = function(id, btn) {
+      document.querySelectorAll('#conceptTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['statique', 'precision', 'rapidite', 'stabilite'].forEach(k => {
+        document.getElementById('concept-' + k).classList.toggle('hidden', k !== id);
+      });
+    };
+
+    function drawStaticCurve() {
+      const es = parseFloat(document.getElementById('esSlider').value);
+      document.getElementById('esVal').textContent = es + ' %';
+      const yDesired = 40;
+      const ySteady = 40 + (es / 100) * 120;
+      document.getElementById('esSteadyLine').setAttribute('y1', ySteady);
+      document.getElementById('esSteadyLine').setAttribute('y2', ySteady);
+      document.getElementById('esSteadyText').setAttribute('y', ySteady + 14);
+      document.getElementById('esArrow').setAttribute('y2', ySteady);
+      document.getElementById('esLabel').setAttribute('y', (yDesired + ySteady) / 2 + 4);
+
+      const amp = 160 - ySteady;
+      let d = 'M 40 160';
+      for (let i = 1; i <= 140; i++) {
+        const t = i / 18;
+        const x = 40 + (i / 140) * 425;
+        const val = amp * (1 - Math.exp(-0.75 * t) * Math.cos(3.4 * t));
+        const y = 160 - val;
+        d += ' L ' + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      document.getElementById('esCurve').setAttribute('d', d);
+    }
+    document.getElementById('esSlider').addEventListener('input', drawStaticCurve);
+    drawStaticCurve();
+
+    // Slow vs Fast curves
+    (function drawSpeedCurves() {
+      let dSlow = 'M 30 142', dFast = 'M 30 142';
+      for (let i = 1; i <= 100; i++) {
+        const t = i / 14;
+        const x = 30 + (i / 100) * 215;
+        const ySlow = 142 - 74 * (1 - Math.exp(-0.38 * t) * Math.cos(2.3 * t));
+        const yFast = 142 - 74 * (1 - Math.exp(-1.25 * t) * Math.cos(5.8 * t));
+        dSlow += ' L ' + x.toFixed(1) + ' ' + ySlow.toFixed(1);
+        dFast += ' L ' + x.toFixed(1) + ' ' + yFast.toFixed(1);
+      }
+      document.getElementById('slowCurve').setAttribute('d', dSlow);
+      document.getElementById('fastCurve').setAttribute('d', dFast);
+    })();
+
+    const stabInfo = {
+      1: { color: '#b4232c', text: '<strong>1. Divergence — Système instable :</strong> réponse temporelle <span class="m"><var>s</var>(<var>t</var>)</span> oscillatoire dont l\'amplitude augmente indéfiniment au cours du temps (enveloppe divergente) autour de la consigne <span class="m"><var>e</var>(<var>t</var>)</span>.' },
+      2: { color: '#d97706', text: '<strong>2. Système stable avec une marge insuffisante (limite de stabilité) :</strong> réponse temporelle <span class="m"><var>s</var>(<var>t</var>)</span> présentant des oscillations entretenues d\'amplitude constante autour de <span class="m"><var>e</var>(<var>t</var>)</span>, sans amortissement efficace.' },
+      3: { color: '#146c43', text: '<strong>3. Système stable avec une marge suffisante :</strong> réponse indicielle <span class="m"><var>s</var>(<var>t</var>)</span> convenablement amortie dont les oscillations s\'atténuent progressivement (enveloppe convergente) pour se stabiliser sur <span class="m"><var>e</var>(<var>t</var>)</span>.' }
+    };
+
+    window.setStabilityMode = function(mode, btn) {
+      if (btn) {
+        btn.parentNode.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      let d = 'M 38 158';
+      for (let i = 1; i <= 150; i++) {
+        const t = i / 20;
+        const x = 38 + (i / 150) * 425;
+        let y;
+        if (mode === 1) {
+          y = 86 - 10 * Math.exp(0.28 * t) * Math.sin(4.5 * t);
+          y = Math.max(16, Math.min(156, y));
+        } else if (mode === 2) {
+          y = 86 + 44 * Math.cos(4.2 * t);
+        } else {
+          y = 86 + 72 * Math.exp(-0.75 * t) * Math.cos(4.2 * t);
+        }
+        d += ' L ' + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      const path = document.getElementById('stabCurve');
+      path.setAttribute('d', d);
+      path.setAttribute('stroke', stabInfo[mode].color);
+      document.getElementById('stabDesc').innerHTML = stabInfo[mode].text;
+    };
+    setStabilityMode(1);
+
+    /* =========================================================================
+       6. CHAPITRE III — LAPLACE TABLE, FLASHCARDS, DELAY SLIDER & ODE STEPPER
+       ========================================================================= */
+    window.filterLaplace = function(cat, btn) {
+      document.querySelectorAll('#laplaceFilterTabs .sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#laplaceTable tbody tr').forEach(tr => {
+        const cats = tr.dataset.cat.split(' ');
+        tr.classList.toggle('hidden', cat !== 'all' && !cats.includes(cat));
+      });
+    };
+
+    let flashMode = null;
+    window.toggleFlashMode = function(mode) {
+      flashMode = (flashMode === mode) ? null : mode;
+      document.getElementById('hideXpBtn').classList.toggle('btn-primary', flashMode === 'xp');
+      document.getElementById('hideXtBtn').classList.toggle('btn-primary', flashMode === 'xt');
+      document.getElementById('flashHint').style.display = flashMode ? 'block' : 'none';
+      document.querySelectorAll('.cell-xp').forEach(el => {
+        el.classList.remove('revealed');
+        el.classList.toggle('flash-blur', flashMode === 'xp');
+      });
+      document.querySelectorAll('.cell-xt').forEach(el => {
+        el.classList.remove('revealed');
+        el.classList.toggle('flash-blur', flashMode === 'xt');
+      });
+    };
+
+    document.getElementById('laplaceTable').addEventListener('click', e => {
+      const target = e.target.closest('.flash-blur');
+      if (target) target.classList.toggle('revealed');
+    });
+
+    // Delayed Dirac slider
+    const delaySlider = document.getElementById('delaySlider');
+    delaySlider.addEventListener('input', () => {
+      const v = parseFloat(delaySlider.value);
+      document.getElementById('delayVal').textContent = 'kT = ' + v;
+      const x = 35 + v * 20;
+      document.getElementById('delayedImpulse').setAttribute('x1', x);
+      document.getElementById('delayedImpulse').setAttribute('x2', x);
+      document.getElementById('delayedImpulseLbl').setAttribute('x', x);
+    });
+
+    // ODE Stepper
+    let odeStep = 1;
+    window.nextOdeStep = function() {
+      if (odeStep < 4) odeStep++;
+      for (let i = 1; i <= 4; i++) document.getElementById('ode' + i).classList.toggle('visible', i <= odeStep);
+    };
+    window.showAllOdeSteps = function() {
+      odeStep = 4;
+      for (let i = 1; i <= 4; i++) document.getElementById('ode' + i).classList.add('visible');
+    };
+    window.resetOdeSteps = function() {
+      odeStep = 1;
+      for (let i = 1; i <= 4; i++) document.getElementById('ode' + i).classList.toggle('visible', i === 1);
+    };
+
+    /* =========================================================================
+       7. CHAPITRE IV — POLE-ZERO EXPLORER (Page 14)
+       ========================================================================= */
+    function updatePZ() {
+      const b1 = parseFloat(document.getElementById('pzB1').value) || 0;
+      const b0 = parseFloat(document.getElementById('pzB0').value) || 0;
+      const a1 = parseFloat(document.getElementById('pzA1').value) || 0;
+      const a0 = parseFloat(document.getElementById('pzA0').value) || 0;
+
+      const markers = document.getElementById('pzMarkers');
+      markers.innerHTML = '';
+      const scale = 40, ox = 220, oy = 100;
+
+      function plotPoint(re, im, type, lbl) {
+        const cx = Math.max(24, Math.min(336, ox + re * scale));
+        const cy = Math.max(18, Math.min(182, oy - im * scale));
+        if (type === 'zero') {
+          markers.innerHTML += `<circle cx="${cx}" cy="${cy}" r="6" fill="none" stroke="#146c43" stroke-width="2.4"/>
+            <text x="${cx}" y="${cy - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#146c43">${lbl}</text>`;
+        } else {
+          const ly = Math.abs(im) < 0.05 ? cy + 28 : (im > 0 ? cy - 10 : cy + 18);
+          markers.innerHTML += `<line x1="${cx-5}" y1="${cy-5}" x2="${cx+5}" y2="${cy+5}" stroke="#b4232c" stroke-width="2.4"/>
+            <line x1="${cx-5}" y1="${cy+5}" x2="${cx+5}" y2="${cy-5}" stroke="#b4232c" stroke-width="2.4"/>
+            <text x="${cx}" y="${ly}" text-anchor="middle" font-size="10" font-weight="700" fill="#b4232c">${lbl}</text>`;
+        }
+      }
+
+      let zeroStr = 'Aucun zéro fini (b₁ = 0)';
+      if (Math.abs(b1) > 1e-9) {
+        const z = -b0 / b1;
+        zeroStr = `<span class="m"><var>z</var><sub>1</sub> = ${z.toFixed(2).replace(/\.00$/, '')}</span>`;
+        plotPoint(z, 0, 'zero', 'z₁');
+      }
+
+      const disc = a1 * a1 - 4 * a0;
+      let poleStr = '';
+      if (disc >= 0) {
+        const p1 = (-a1 - Math.sqrt(disc)) / 2;
+        const p2 = (-a1 + Math.sqrt(disc)) / 2;
+        poleStr = `<span class="m"><var>p</var><sub>1</sub> = ${p1.toFixed(2).replace(/\.00$/, '')}</span> et <span class="m"><var>p</var><sub>2</sub> = ${p2.toFixed(2).replace(/\.00$/, '')}</span> (pôles réels)`;
+        plotPoint(p1, 0, 'pole', 'p₁');
+        plotPoint(p2, 0, 'pole', 'p₂');
+      } else {
+        const re = -a1 / 2;
+        const im = Math.sqrt(-disc) / 2;
+        poleStr = `<span class="m"><var>p</var><sub>1,2</sub> = ${re.toFixed(2)} ± j${im.toFixed(2)}</span> (pôles complexes conjugués)`;
+        plotPoint(re, im, 'pole', 'p₁');
+        plotPoint(re, -im, 'pole', 'p₂');
+      }
+
+      document.getElementById('pzReadout').innerHTML =
+        `<strong>Zéro :</strong> ${zeroStr} &nbsp;|&nbsp; <strong>Pôles :</strong> ${poleStr}`;
+    }
+
+    ['pzB1', 'pzB0', 'pzA1', 'pzA0'].forEach(id => document.getElementById(id).addEventListener('input', updatePZ));
+    window.resetPZ = function() {
+      document.getElementById('pzB1').value = 2;
+      document.getElementById('pzB0').value = 3;
+      document.getElementById('pzA1').value = 3;
+      document.getElementById('pzA0').value = 2;
+      updatePZ();
+    };
+    updatePZ();
+
+    /* =========================================================================
+       8. CHAPITRE IV-2 — COMPOSITION SELECTOR (Pages 14–16)
+       ========================================================================= */
+    const compData = {
+      cascade: {
+        svg: `<svg viewBox="0 0 560 80" width="560" height="80">
+          <line x1="10" y1="40" x2="60" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="28" y="32" font-size="11" fill="currentColor">U(p)</text>
+          <rect x="62" y="20" width="76" height="40" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="100" y="44" text-anchor="middle" font-size="12" fill="#16325b">F₁(p)</text>
+          <line x1="138" y1="40" x2="188" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="163" y="32" text-anchor="middle" font-size="10.5" fill="#526173">X(p)</text>
+          <rect x="190" y="20" width="76" height="40" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="228" y="44" text-anchor="middle" font-size="12" fill="#16325b">F₂(p)</text>
+          <line x1="266" y1="40" x2="316" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="292" y="32" font-size="11" fill="currentColor">Y(p)</text>
+          <text x="342" y="46" font-size="20" font-weight="700" fill="#16325b">≡</text>
+          <line x1="368" y1="40" x2="406" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="408" y="20" width="102" height="40" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.8"/>
+          <text x="459" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3f00">F₁(p) · F₂(p)</text>
+          <line x1="510" y1="40" x2="552" y2="40" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+        </svg>`,
+        proof: '<strong>Mise en cascade (série) :</strong> <span class="m"><var>Y</var>(<var>p</var>) = <var>F</var><sub>2</sub>(<var>p</var>) · <var>X</var>(<var>p</var>) = <var>F</var><sub>2</sub>(<var>p</var>) · <var>F</var><sub>1</sub>(<var>p</var>) · <var>U</var>(<var>p</var>)</span>.'
+      },
+      parallel: {
+        svg: `<svg viewBox="0 0 560 115" width="560" height="115">
+          <line x1="10" y1="58" x2="65" y2="58" stroke="#2563a6" stroke-width="1.8"/>
+          <circle cx="65" cy="58" r="3" fill="#16325b"/>
+          <text x="28" y="50" font-size="11" fill="currentColor">U(p)</text>
+          <polyline points="65,58 65,28 112,28" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <polyline points="65,58 65,88 112,88" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <rect x="114" y="10" width="76" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="152" y="32" text-anchor="middle" font-size="12" fill="#16325b">F₁(p)</text>
+          <rect x="114" y="70" width="76" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="152" y="92" text-anchor="middle" font-size="12" fill="#16325b">F₂(p)</text>
+          <polyline points="190,28 242,28 242,46" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <polyline points="190,88 242,88 242,70" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <circle cx="242" cy="58" r="11" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <text x="242" y="62" text-anchor="middle" font-size="13" fill="#146c43">+</text>
+          <line x1="253" y1="58" x2="306" y2="58" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="280" y="50" font-size="11" fill="currentColor">Y(p)</text>
+          <text x="334" y="64" font-size="20" font-weight="700" fill="#16325b">≡</text>
+          <line x1="362" y1="58" x2="402" y2="58" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="404" y="38" width="108" height="40" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.8"/>
+          <text x="458" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3f00">F₁(p) + F₂(p)</text>
+          <line x1="512" y1="58" x2="552" y2="58" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+        </svg>`,
+        proof: '<strong>Mise en parallèle :</strong> <span class="m"><var>Y</var>(<var>p</var>) = <var>X</var><sub>1</sub>(<var>p</var>) + <var>X</var><sub>2</sub>(<var>p</var>) = [<var>F</var><sub>1</sub>(<var>p</var>) + <var>F</var><sub>2</sub>(<var>p</var>)] · <var>U</var>(<var>p</var>)</span>.'
+      },
+      closed: {
+        svg: `<svg viewBox="0 0 580 120" width="580" height="120">
+          <line x1="8" y1="38" x2="52" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="24" y="30" font-size="10.5" fill="currentColor">U(p)</text>
+          <circle cx="64" cy="38" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="74" y1="38" x2="108" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="110" y="20" width="60" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="140" y="42" text-anchor="middle" font-size="11" fill="#16325b">H₁(p)</text>
+          <line x1="170" y1="38" x2="202" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="204" y="20" width="56" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="232" y="42" text-anchor="middle" font-size="11" fill="#16325b">F(p)</text>
+          <line x1="260" y1="38" x2="318" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="296" y="30" font-size="10.5" fill="currentColor">Y(p)</text>
+          <circle cx="282" cy="38" r="2.8" fill="#16325b"/>
+          <polyline points="282,38 282,94 218,94" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <rect x="152" y="76" width="64" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="184" y="98" text-anchor="middle" font-size="11" fill="#16325b">H₂(p)</text>
+          <polyline points="152,94 64,94 64,50" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <text x="70" y="64" font-size="12" fill="#b4232c">−</text>
+          <text x="342" y="44" font-size="20" font-weight="700" fill="#16325b">≡</text>
+          <line x1="364" y1="38" x2="394" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="396" y="14" width="142" height="48" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.8"/>
+          <text x="467" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3f00">F · H₁</text>
+          <line x1="414" y1="38" x2="520" y2="38" stroke="#7c3f00" stroke-width="1.2"/>
+          <text x="467" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3f00">1 + F · H₁ · H₂</text>
+          <line x1="538" y1="38" x2="572" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+        </svg>`,
+        proof: '<strong>Système bouclé général :</strong> <span class="m"><var>Y</var> = <var>F H</var><sub>1</sub>(<var>U</var> − <var>H</var><sub>2</sub><var>Y</var>) ⇒ (1 + <var>F H</var><sub>1</sub><var>H</var><sub>2</sub>)<var>Y</var> = <var>F H</var><sub>1</sub><var>U</var> ⇒ <var>Y</var>(<var>p</var>) = <span class="frac"><span class="num"><var>F</var>·<var>H</var><sub>1</sub></span><span class="den">1 + <var>F</var>·<var>H</var><sub>1</sub>·<var>H</var><sub>2</sub></span></span> <var>U</var>(<var>p</var>)</span>.'
+      },
+      unity: {
+        svg: `<svg viewBox="0 0 540 105" width="540" height="105">
+          <line x1="8" y1="38" x2="52" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="24" y="30" font-size="10.5" fill="currentColor">U(p)</text>
+          <circle cx="64" cy="38" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="74" y1="38" x2="112" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="114" y="20" width="114" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="171" y="42" text-anchor="middle" font-size="11.5" fill="#16325b">H(p) · F(p)</text>
+          <line x1="228" y1="38" x2="294" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <circle cx="256" cy="38" r="2.8" fill="#16325b"/>
+          <polyline points="256,38 256,86 64,86 64,50" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <text x="160" y="99" text-anchor="middle" font-size="10" fill="#526173">Retour unitaire (H₂ = 1)</text>
+          <text x="70" y="64" font-size="12" fill="#b4232c">−</text>
+          <text x="320" y="44" font-size="20" font-weight="700" fill="#16325b">≡</text>
+          <line x1="346" y1="38" x2="378" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="380" y="14" width="118" height="48" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.8"/>
+          <text x="439" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3f00">F · H</text>
+          <line x1="398" y1="38" x2="480" y2="38" stroke="#7c3f00" stroke-width="1.2"/>
+          <text x="439" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3f00">1 + F · H</text>
+          <line x1="498" y1="38" x2="532" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+        </svg>`,
+        proof: '<strong>Retour unitaire (<span class="m"><var>H</var><sub>2</sub>(<var>p</var>) = 1</span>) :</strong> <span class="m"><var>Y</var>(<var>p</var>) = <var>F</var>·<var>H</var>[<var>U</var>(<var>p</var>) − <var>Y</var>(<var>p</var>)] ⇒ <var>Y</var>(<var>p</var>) = <span class="frac"><span class="num"><var>F</var>(<var>p</var>)·<var>H</var>(<var>p</var>)</span><span class="den">1 + <var>F</var>(<var>p</var>)·<var>H</var>(<var>p</var>)</span></span> <var>U</var>(<var>p</var>)</span>.'
+      },
+      feedforward: {
+        svg: `<svg viewBox="0 0 560 155" width="560" height="155">
+          <line x1="10" y1="78" x2="62" y2="78" stroke="#2563a6" stroke-width="1.8"/>
+          <circle cx="62" cy="78" r="3" fill="#16325b"/>
+          <text x="26" y="70" font-size="11" fill="currentColor">U(p)</text>
+          <!-- Feedforward H3 -->
+          <polyline points="62,78 62,24 196,24" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="198" y="8" width="70" height="32" rx="5" fill="#fff8e6" stroke="#d97706" stroke-width="1.6"/>
+          <text x="233" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3f00">H₃(p)</text>
+          <polyline points="268,24 334,24 334,66" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="304" y="18" font-size="10" fill="#7c3f00">X₂</text>
+          <!-- Direct loop -->
+          <line x1="62" y1="78" x2="114" y2="78" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <circle cx="126" cy="78" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="136" y1="78" x2="196" y2="78" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="166" y="70" text-anchor="middle" font-size="11" font-style="italic" fill="currentColor">ε</text>
+          <rect x="198" y="60" width="70" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="233" y="82" text-anchor="middle" font-size="11.5" fill="#16325b">H₁(p)</text>
+          <line x1="268" y1="78" x2="322" y2="78" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="295" y="70" text-anchor="middle" font-size="10" fill="#526173">X₃</text>
+          <circle cx="334" cy="78" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <text x="334" y="82" text-anchor="middle" font-size="12" fill="#146c43">+</text>
+          <line x1="344" y1="78" x2="394" y2="78" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="369" y="70" text-anchor="middle" font-size="10" fill="#526173">X₁</text>
+          <rect x="396" y="60" width="66" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="429" y="82" text-anchor="middle" font-size="11.5" fill="#16325b">F(p)</text>
+          <line x1="462" y1="78" x2="545" y2="78" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="520" y="70" font-size="11" fill="currentColor">Y(p)</text>
+          <!-- Feedback H2 -->
+          <circle cx="496" cy="78" r="3" fill="#16325b"/>
+          <polyline points="496,78 496,132 332,132" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <rect x="260" y="114" width="70" height="34" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="295" y="135" text-anchor="middle" font-size="11.5" fill="#16325b">H₂(p)</text>
+          <polyline points="260,132 126,132 126,90" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <text x="134" y="104" font-size="12" fill="#b4232c">−</text>
+        </svg>`,
+        proof: '<strong>Exercice (Page 16) :</strong> <span class="m-wrap"><var>Y</var> = <var>F</var>(<var>X</var><sub>2</sub>+<var>X</var><sub>3</sub>) = <var>F</var>[<var>H</var><sub>3</sub><var>U</var> + <var>H</var><sub>1</sub>(<var>U</var> − <var>H</var><sub>2</sub><var>Y</var>)] ⇒ (1 + <var>FH</var><sub>1</sub><var>H</var><sub>2</sub>)<var>Y</var> = <var>F</var>(<var>H</var><sub>1</sub> + <var>H</var><sub>3</sub>)<var>U</var> ⇒ <strong><var>Y</var>(<var>p</var>) = <span class="frac"><span class="num"><var>F</var>(<var>p</var>)[<var>H</var><sub>1</sub>(<var>p</var>) + <var>H</var><sub>3</sub>(<var>p</var>)]</span><span class="den">1 + <var>F</var>(<var>p</var>)·<var>H</var><sub>1</sub>(<var>p</var>)·<var>H</var><sub>2</sub>(<var>p</var>)</span></span> <var>U</var>(<var>p</var>)</strong></span>.'
+      }
+    };
+
+    window.selectComp = function(key, btn) {
+      if (btn) {
+        document.querySelectorAll('#compTabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('compSvgContainer').innerHTML = compData[key].svg;
+      document.getElementById('compProof').innerHTML = compData[key].proof;
+    };
+    selectComp('cascade');
+
+    /* =========================================================================
+       9. CHAPITRE IV-3 — SUPERPOSITION SIMULATOR (Pages 17–18)
+       ========================================================================= */
+    const supData = {
+      all: {
+        svg: `<svg viewBox="0 0 600 140" width="600" height="140">
+          <line x1="8" y1="62" x2="62" y2="62" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="26" y="54" font-size="11" fill="currentColor">U(p)</text>
+          <circle cx="74" cy="62" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="84" y1="62" x2="124" y2="62" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="126" y="44" width="68" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="160" y="66" text-anchor="middle" font-size="11.5" fill="#16325b">H₁(p)</text>
+          <line x1="194" y1="62" x2="246" y2="62" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="236" y="76" font-size="12" fill="#b4232c">−</text>
+          <circle cx="258" cy="62" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="258" y1="10" x2="258" y2="50" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="266" y="24" font-size="11" font-weight="700" fill="#b4232c">P₁(p) (+)</text>
+          <line x1="268" y1="62" x2="314" y2="62" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="316" y="44" width="68" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="350" y="66" text-anchor="middle" font-size="11.5" fill="#16325b">F(p)</text>
+          <line x1="384" y1="62" x2="436" y2="62" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="426" y="76" font-size="12" fill="#b4232c">−</text>
+          <circle cx="448" cy="62" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="448" y1="10" x2="448" y2="50" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="456" y="24" font-size="11" font-weight="700" fill="#b4232c">P₂(p) (+)</text>
+          <line x1="458" y1="62" x2="585" y2="62" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="556" y="54" font-size="11" font-weight="700" fill="currentColor">Y(p)</text>
+          <circle cx="516" cy="62" r="3" fill="#16325b"/>
+          <polyline points="516,62 516,118 336,118" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <rect x="260" y="100" width="74" height="34" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="297" y="121" text-anchor="middle" font-size="11.5" fill="#16325b">H₂(p)</text>
+          <polyline points="260,118 74,118 74,74" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <text x="82" y="88" font-size="12" fill="#b4232c">−</text>
+        </svg>`,
+        formula: '<strong>Système complet :</strong> trois entrées agissent simultanément (<span class="m"><var>U</var>, <var>P</var><sub>1</sub>, <var>P</var><sub>2</sub></span>). On applique le <strong>théorème de superposition</strong> en étudiant chaque entrée séparément.'
+      },
+      u: {
+        svg: `<svg viewBox="0 0 560 115" width="560" height="115">
+          <line x1="8" y1="38" x2="58" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="24" y="30" font-size="11" fill="currentColor">U(p)</text>
+          <circle cx="70" cy="38" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="80" y1="38" x2="116" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="118" y="20" width="58" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="147" y="42" text-anchor="middle" font-size="11.5" fill="#16325b">H₁</text>
+          <line x1="176" y1="38" x2="206" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="208" y="22" width="44" height="32" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.6"/>
+          <text x="230" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b4232c">−1</text>
+          <line x1="252" y1="38" x2="282" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="284" y="20" width="64" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="316" y="42" text-anchor="middle" font-size="11.5" fill="#16325b">F(p)</text>
+          <line x1="348" y1="38" x2="378" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="380" y="22" width="44" height="32" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.6"/>
+          <text x="402" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b4232c">−1</text>
+          <line x1="424" y1="38" x2="540" y2="38" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="514" y="30" font-size="11" font-weight="700" fill="currentColor">Yᵤ</text>
+          <circle cx="476" cy="38" r="3" fill="#16325b"/>
+          <polyline points="476,38 476,94 316,94" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <rect x="248" y="76" width="66" height="34" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="281" y="97" text-anchor="middle" font-size="11.5" fill="#16325b">H₂</text>
+          <polyline points="248,94 70,94 70,50" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+        </svg>`,
+        formula: '<strong>1. Effet de <span class="m"><var>u</var>(<var>t</var>)</span> seul (<span class="m"><var>P</var><sub>1</sub> = <var>P</var><sub>2</sub> = 0</span>) :</strong> les deux inversions <span class="m">(−1)×(−1) = +1</span> se compensent ⇒ <strong><span class="m"><var>Y</var><sub><var>u</var></sub>(<var>p</var>) = <span class="frac"><span class="num"><var>F</var>(<var>p</var>)·<var>H</var><sub>1</sub>(<var>p</var>)</span><span class="den">1 + <var>F</var>(<var>p</var>)·<var>H</var><sub>1</sub>(<var>p</var>)·<var>H</var><sub>2</sub>(<var>p</var>)</span></span> <var>U</var>(<var>p</var>)</span></strong>.'
+      },
+      p1: {
+        svg: `<svg viewBox="0 0 500 115" width="500" height="115">
+          <line x1="8" y1="36" x2="62" y2="36" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="26" y="28" font-size="11" font-weight="700" fill="#b4232c">P₁</text>
+          <circle cx="74" cy="36" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="84" y1="36" x2="144" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="146" y="18" width="76" height="36" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="184" y="40" text-anchor="middle" font-size="11.5" fill="#16325b">F(p)</text>
+          <line x1="222" y1="36" x2="278" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <rect x="280" y="20" width="48" height="32" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.6"/>
+          <text x="304" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b4232c">−1</text>
+          <line x1="328" y1="36" x2="466" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="438" y="28" font-size="11" font-weight="700" fill="currentColor">Y_P₁</text>
+          <circle cx="394" cy="36" r="3" fill="#16325b"/>
+          <polyline points="394,36 394,92 346,92" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <rect x="286" y="76" width="58" height="32" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="315" y="96" text-anchor="middle" font-size="11" fill="#16325b">H₂</text>
+          <line x1="286" y1="92" x2="254" y2="92" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <rect x="208" y="76" width="44" height="32" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.6"/>
+          <text x="230" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#b4232c">−1</text>
+          <line x1="208" y1="92" x2="178" y2="92" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <rect x="118" y="76" width="58" height="32" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.6"/>
+          <text x="147" y="96" text-anchor="middle" font-size="11" fill="#16325b">H₁</text>
+          <polyline points="118,92 74,92 74,48" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+        </svg>`,
+        formula: '<strong>2. Effet de <span class="m"><var>P</var><sub>1</sub></span> seul (<span class="m"><var>U</var> = <var>P</var><sub>2</sub> = 0</span>) :</strong> <strong><span class="m"><var>Y</var><sub><var>P</var><sub>1</sub></sub>(<var>p</var>) = −<span class="frac"><span class="num"><var>F</var>(<var>p</var>)</span><span class="den">1 + <var>F</var>(<var>p</var>)·<var>H</var><sub>1</sub>(<var>p</var>)·<var>H</var><sub>2</sub>(<var>p</var>)</span></span> <var>P</var><sub>1</sub>(<var>p</var>)</span></strong>.'
+      },
+      p2: {
+        svg: `<svg viewBox="0 0 540 115" width="540" height="115">
+          <line x1="8" y1="36" x2="62" y2="36" stroke="#b4232c" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="26" y="28" font-size="11" font-weight="700" fill="#b4232c">P₂</text>
+          <circle cx="74" cy="36" r="10" fill="#fff" stroke="#16325b" stroke-width="1.6"/>
+          <line x1="84" y1="36" x2="520" y2="36" stroke="#2563a6" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <text x="492" y="28" font-size="11" font-weight="700" fill="currentColor">Y_P₂</text>
+          <circle cx="460" cy="36" r="3" fill="#16325b"/>
+          <polyline points="460,36 460,92 426,92" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <rect x="374" y="76" width="50" height="32" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+          <text x="399" y="96" text-anchor="middle" font-size="11" fill="#16325b">H₂</text>
+          <line x1="374" y1="92" x2="352" y2="92" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr1)"/>
+          <rect x="312" y="76" width="38" height="32" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.5"/>
+          <text x="331" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b4232c">−1</text>
+          <line x1="312" y1="92" x2="290" y2="92" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr1)"/>
+          <rect x="238" y="76" width="50" height="32" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+          <text x="263" y="96" text-anchor="middle" font-size="11" fill="#16325b">H₁</text>
+          <line x1="238" y1="92" x2="216" y2="92" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr1)"/>
+          <rect x="176" y="76" width="38" height="32" rx="5" fill="#fdecec" stroke="#b4232c" stroke-width="1.5"/>
+          <text x="195" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b4232c">−1</text>
+          <line x1="176" y1="92" x2="154" y2="92" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arr1)"/>
+          <rect x="102" y="76" width="50" height="32" rx="5" fill="#e6eef7" stroke="#16325b" stroke-width="1.5"/>
+          <text x="127" y="96" text-anchor="middle" font-size="11" fill="#16325b">F</text>
+          <polyline points="102,92 74,92 74,48" fill="none" stroke="#2563a6" stroke-width="1.6" marker-end="url(#arr1)"/>
+        </svg>`,
+        formula: '<strong>3. Effet de <span class="m"><var>P</var><sub>2</sub></span> seul (<span class="m"><var>U</var> = <var>P</var><sub>1</sub> = 0</span>) :</strong> la chaîne directe vaut 1 ⇒ <strong><span class="m"><var>Y</var><sub><var>P</var><sub>2</sub></sub>(<var>p</var>) = <span class="frac"><span class="num">1</span><span class="den">1 + <var>F</var>(<var>p</var>)·<var>H</var><sub>1</sub>(<var>p</var>)·<var>H</var><sub>2</sub>(<var>p</var>)</span></span> <var>P</var><sub>2</sub>(<var>p</var>)</span></strong>.'
+      }
+    };
+
+    window.selectSup = function(key, btn) {
+      if (btn) {
+        document.querySelectorAll('#supTabs .sub-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('supSvgContainer').innerHTML = supData[key].svg;
+      document.getElementById('supFormula').innerHTML = supData[key].formula;
+    };
+    selectSup('all');
+
+    /* =========================================================================
+       10. AUTO-ÉVALUATION RAPIDE (8 QCM — Pages 1 à 18)
+       ========================================================================= */
+    const quizQuestions = [
+      {
+        q: '1. Quelle notion fondamentale caractérise le retour vers la phase d\'observation dans un système automatique ?',
+        opts: ['La linéarité', 'Le bouclage (feedback)', 'La mise en cascade', 'La perturbation'],
+        ans: 1,
+        exp: 'Chapitre I (Page 1) : ce retour constitue le bouclage, appelé aussi « feedback » (nourrir en retour).'
+      },
+      {
+        q: '2. Dans la structure générale d\'un système asservi, quel organe est qualifié d\'« organe muscle » ?',
+        opts: ['Le régulateur', 'Le capteur', 'L\'actionneur', 'Le comparateur'],
+        ans: 2,
+        exp: 'Chapitre II-3 (Page 4) : l\'actionneur apporte la puissance nécessaire à la tâche (« organe muscle », ex. : vanne), tandis que le régulateur est l\'« organe intelligent ».'
+      },
+      {
+        q: '3. Quelle est la différence principale entre un système régulateur et un système suiveur ?',
+        opts: [
+          'Le régulateur a une entrée constante, le suiveur a une entrée variable dans le temps',
+          'Le régulateur est en boucle ouverte, le suiveur est en boucle fermée',
+          'Le suiveur ne possède jamais de capteur',
+          'Le régulateur ne subit pas de perturbations'
+        ],
+        ans: 0,
+        exp: 'Chapitre II-5 (Pages 5–6) : un régulateur maintient la sortie sur une consigne constante malgré les perturbations ; un suiveur suit une entrée variable dans le temps.'
+      },
+      {
+        q: '4. Un système dont la réponse indicielle présente des oscillations entretenues d\'amplitude constante est :',
+        opts: [
+          'Instable (divergence)',
+          'Stable avec une marge suffisante',
+          'Stable avec une marge insuffisante (à la limite de stabilité)',
+          'En boucle ouverte'
+        ],
+        ans: 2,
+        exp: 'Chapitre II-6 (Page 8) : des oscillations entretenues d\'amplitude constante correspondent à une marge de stabilité insuffisante (limite de stabilité).'
+      },
+      {
+        q: '5. Quelle est la transformée de Laplace de l\'échelon unitaire Γ(t) = 1 (pour t > 0) ?',
+        opts: ['1', '1 / p', '1 / p²', 'e^(−Tp)'],
+        ans: 1,
+        exp: 'Chapitre III-1 (Page 9) : Γ(t) = 1 ⟷ 1/p (tandis que δ(t) ⟷ 1 et t ⟷ 1/p²).'
+      },
+      {
+        q: '6. Lorsque les conditions initiales sont nulles, dériver par rapport au temps en Laplace revient à :',
+        opts: ['Diviser par p', 'Ajouter p', 'Multiplier par p', 'Remplacer p par 0'],
+        ans: 2,
+        exp: 'Chapitre III-2 (Page 12) : avec conditions initiales nulles, d/dt → p et ∫dt → 1/p.'
+      },
+      {
+        q: '7. Pour F(p) = (2p + 3) / ((p + 2)(p + 1)), quels sont les pôles et le zéro ?',
+        opts: [
+          'Pôles : −2 et −1 ; Zéro : −3/2',
+          'Pôles : +2 et +1 ; Zéro : +3/2',
+          'Pôle : −3/2 ; Zéros : −2 et −1',
+          'Pôles : −2 et −1 ; Zéro : −2/3'
+        ],
+        ans: 0,
+        exp: 'Chapitre IV-1 (Page 14) : les pôles annulent le dénominateur (p = −2, p = −1) et le zéro annule le numérateur (2p + 3 = 0 ⇔ p = −3/2).'
+      },
+      {
+        q: '8. Pour un système bouclé à retour unitaire (H₂ = 1) de chaîne directe H(p)·F(p), quelle est la fonction de transfert en boucle fermée ?',
+        opts: [
+          'F(p)·H(p)',
+          'F(p)·H(p) / [1 − F(p)·H(p)]',
+          'F(p)·H(p) / [1 + F(p)·H(p)]',
+          '1 / [1 + F(p)·H(p)]'
+        ],
+        ans: 2,
+        exp: 'Chapitre IV-2 (Page 15) : Y(p) = F·H·[U(p) − Y(p)] ⇒ Y(p)/U(p) = (F·H) / (1 + F·H).'
+      }
+    ];
+
+    let quizScore = 0;
+    function renderQuiz() {
+      quizScore = 0;
+      document.getElementById('quizScoreTag').textContent = 'Score : 0 / ' + quizQuestions.length;
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      quizQuestions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-q';
+        div.innerHTML = `<p class="q-title">${item.q}</p>
+          <div class="quiz-opts" id="qopts-${idx}">
+            ${item.opts.map((o, i) => `<button type="button" class="quiz-opt" onclick="answerQuiz(${idx}, ${i}, this)">${o}</button>`).join('')}
+          </div>
+          <div class="quiz-exp" id="qexp-${idx}">${item.exp}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    window.answerQuiz = function(qIdx, optIdx, btn) {
+      const opts = document.querySelectorAll('#qopts-' + qIdx + ' .quiz-opt');
+      opts.forEach(b => b.disabled = true);
+      const correct = quizQuestions[qIdx].ans;
+      if (optIdx === correct) {
+        btn.classList.add('correct');
+        quizScore++;
+      } else {
+        btn.classList.add('wrong');
+        opts[correct].classList.add('correct');
+      }
+      document.getElementById('qexp-' + qIdx).classList.add('show');
+      document.getElementById('quizScoreTag').textContent = 'Score : ' + quizScore + ' / ' + quizQuestions.length;
+    };
+
+    window.resetQuiz = renderQuiz;
+    renderQuiz();
+  </script>
+</body>
+</html>
