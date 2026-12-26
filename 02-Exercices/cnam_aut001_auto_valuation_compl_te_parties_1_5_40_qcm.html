@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNAM UE AUT001 — Auto-évaluation Complète (Parties 1 à 5 — 40 QCM, Pages 1 à 152)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEMES (Light / Dark + Print-ready A4)
+       ========================================================================= */
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f5f8fc;
+      --navy: #16325b;
+      --navy-soft: #e6eef7;
+      --steel: #2563a6;
+      --steel-light: #cfe0f5;
+      --text: #1e293b;
+      --muted: #526173;
+      --border: #cfdbe8;
+      --amber-bg: #fff8e6;
+      --amber-border: #d97706;
+      --amber-text: #7c3f00;
+      --green: #146c43;
+      --green-bg: #e7f6ee;
+      --red: #b4232c;
+      --red-bg: #fdecec;
+      --highlight: #fff3a1;
+      --shadow: 0 3px 14px rgba(22, 50, 91, 0.08);
+      --radius: 10px;
+      --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-math: "Cambria Math", "STIX Two Math", "Liberation Serif", Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0d1522;
+      --surface: #152134;
+      --surface-alt: #1b2a42;
+      --navy: #93c5fd;
+      --navy-soft: #1f3352;
+      --steel: #60a5fa;
+      --steel-light: #2a4369;
+      --text: #e6edf5;
+      --muted: #9eb0c6;
+      --border: #2c3f5d;
+      --amber-bg: #332611;
+      --amber-border: #f59e0b;
+      --amber-text: #fde68a;
+      --green: #6ee7b7;
+      --green-bg: #123326;
+      --red: #fca5a5;
+      --red-bg: #3a181d;
+      --highlight: #665c00;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* =========================================================================
+       STICKY NAVIGATION TOOLBAR
+       ========================================================================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 14px;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      flex: 1 1 220px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      stroke: var(--muted);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 7px 28px 7px 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--steel);
+      background: var(--surface);
+    }
+
+    #clearSearch {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .btn-primary {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    .btn-primary:hover {
+      background: #2563a6;
+      border-color: #2563a6;
+    }
+
+    .btn-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--steel); }
+
+    .tab-btn.active {
+      background: #16325b;
+      color: #ffffff;
+      border-color: #16325b;
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    #matchInfo {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       LAYOUT, SCORE DASHBOARD & PART SECTIONS
+       ========================================================================= */
+    .container {
+      max-width: 1120px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid #16325b;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 1.45em;
+      color: var(--navy);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93em;
+    }
+
+    .score-badge-big {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--navy-soft);
+      border: 1.5px solid var(--steel);
+      border-radius: 9px;
+      padding: 8px 18px;
+      min-width: 155px;
+    }
+
+    .score-badge-big .big-num {
+      font-size: 1.45em;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .score-badge-big .big-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 10px;
+    }
+
+    .progress-ok {
+      background: #146c43;
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .progress-bad {
+      background: #b4232c;
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .part-pills {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 780px) {
+      .part-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .part-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .part-pill:hover { border-color: var(--steel); }
+    .part-pill .plbl { display: block; color: var(--muted); font-size: 11px; }
+    .part-pill .pval { font-weight: 700; color: var(--navy); font-size: 13px; }
+
+    /* Part Container */
+    .part-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .part-header {
+      background: linear-gradient(90deg, #16325b 0%, #2563a6 100%);
+      color: #ffffff;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .part-header h2 {
+      margin: 0;
+      font-size: 1.05em;
+      font-weight: 700;
+    }
+
+    .page-tag {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .part-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       QUIZ CARDS
+       ========================================================================= */
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--steel);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .quiz-q.state-correct { border-left-color: var(--green); }
+    .quiz-q.state-wrong { border-left-color: var(--red); }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      margin: 0;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .q-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    @media (max-width: 680px) {
+      .quiz-opts { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      line-height: 1.4;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt .opt-let {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--steel);
+      background: var(--navy-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .quiz-opt.correct .opt-let {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .quiz-opt.wrong .opt-let {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .quiz-exp {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 6px;
+      font-size: 12.8px;
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--steel-light);
+      border-left: 3.5px solid var(--steel);
+    }
+
+    .quiz-exp.show { display: block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    mark.hl {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       PRINT / EXPORT PDF
+       ========================================================================= */
+    @page { size: A4 portrait; margin: 12mm; }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; font-size: 9.8pt !important; }
+      .toolbar { display: none !important; }
+      .hero, .part-block { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .part-header { background: #16325b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .quiz-opt.correct { background: #e7f6ee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .quiz-q { break-inside: avoid !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY NAVIGATION TOOLBAR -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-row">
+        <span class="brand">CNAM AUT001 • Auto-évaluation (40 QCM)</span>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Filtrer par mot-clé : Routh, Bode, ZDAN, Millman, KHUO, Laplace, retard…">
+          <button id="clearSearch" type="button" title="Effacer">×</button>
+        </div>
+        <button id="shuffleBtn" type="button" class="btn" onclick="toggleShuffle()">Mode Examen (Mélanger)</button>
+        <button id="keyBtn" type="button" class="btn btn-amber" onclick="toggleAnswerKey()">Afficher le corrigé</button>
+        <button type="button" class="btn" onclick="resetAll()">Réinitialiser</button>
+        <button id="themeBtn" type="button" class="btn">Thème : Clair</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+      <div class="toolbar-row">
+        <nav class="tabs" id="partTabs">
+          <button type="button" class="tab-btn active" data-part="all">Toutes les parties (40)</button>
+          <button type="button" class="tab-btn" data-part="1">Partie 1 (Ch. I–IV)</button>
+          <button type="button" class="tab-btn" data-part="2">Partie 2 (Ch. V &amp; Ex. 1–10)</button>
+          <button type="button" class="tab-btn" data-part="3">Partie 3 (Ch. VI–VII)</button>
+          <button type="button" class="tab-btn" data-part="4">Partie 4 (Ch. VIII–X &amp; Ex. 11–17B)</button>
+          <button type="button" class="tab-btn" data-part="5">Partie 5 (Ch. X, Ex. 18–21 &amp; Exam)</button>
+          <button type="button" class="tab-btn" data-part="wrong">Mes erreurs (0)</button>
+        </nav>
+        <span id="matchInfo">40 questions affichées</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>CNAM UE AUT001 — Banque complète d'Auto-évaluation (Parties 1 à 5)</h1>
+          <p>Les 40 QCM des 5 fiches interactives réunis dans un seul fichier (Pages 1 à 152) • Correction instantanée &amp; références de pages</p>
+        </div>
+        <div class="score-badge-big">
+          <span class="big-num" id="globalScoreNum">0 / 40</span>
+          <span class="big-sub" id="globalScoreSub">0 répondue • 0 %</span>
+        </div>
+      </div>
+
+      <div class="progress-track" title="Vert : bonnes réponses · Rouge : erreurs">
+        <div class="progress-ok" id="progOk"></div>
+        <div class="progress-bad" id="progBad"></div>
+      </div>
+
+      <div class="part-pills" id="partScorePills">
+        <div class="part-pill" onclick="jumpToPart('1')"><span class="plbl">Partie 1 (p. 1–18)</span><span class="pval" id="pScore1">0 / 8</span></div>
+        <div class="part-pill" onclick="jumpToPart('2')"><span class="plbl">Partie 2 (p. 19–49)</span><span class="pval" id="pScore2">0 / 8</span></div>
+        <div class="part-pill" onclick="jumpToPart('3')"><span class="plbl">Partie 3 (p. 49–78)</span><span class="pval" id="pScore3">0 / 8</span></div>
+        <div class="part-pill" onclick="jumpToPart('4')"><span class="plbl">Partie 4 (p. 79–113)</span><span class="pval" id="pScore4">0 / 8</span></div>
+        <div class="part-pill" onclick="jumpToPart('5')"><span class="plbl">Partie 5 (p. 114–152)</span><span class="pval" id="pScore5">0 / 8</span></div>
+      </div>
+    </section>
+
+    <!-- QUIZ CONTENT -->
+    <div id="quizRoot"></div>
+
+    <footer>
+      CNAM — UE AUT001 : Compilation complète des auto-évaluations (Parties 1 à 5, 40 QCM, Pages 1 à 152) • Utilisez « Afficher le corrigé » avant d'imprimer pour obtenir la version corrigée en PDF.
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       COMPLETE 40-QUESTION DATASET (PARTIES 1 TO 5, VERBATIM FROM WORKSHEETS)
+       ========================================================================= */
+    const PARTS_META = {
+      1: { title: 'Partie 1 — Fondamentaux, Bouclage, Laplace & Fonctions de transfert', pages: 'Pages 1 à 18' },
+      2: { title: 'Partie 2 — Réponse temporelle (1er & 2e ordre) et Exercices 1 à 10', pages: 'Pages 19 à 49' },
+      3: { title: 'Partie 3 — Lieux de transfert (Bode, Nyquist, Black–Nichols) & Chapitre VII', pages: 'Pages 49 à 78' },
+      4: { title: 'Partie 4 — Stabilité (Routh, Marges), Performances (Classes) & Exercices 11–17 Bis', pages: 'Pages 79 à 113' },
+      5: { title: 'Partie 5 — Régulateurs analogiques (PI/PD/PID, AOP), Ex. 18–21 & Examen 2025–2026', pages: 'Pages 114 à 152' }
+    };
+
+    const ALL_QUESTIONS = [
+      // --- PARTIE 1 (8 QCM) ---
+      {
+        id: 'p1_1', part: 1, num: 1,
+        q: 'Quelle notion fondamentale caractérise le retour vers la phase d\'observation dans un système automatique ?',
+        opts: ['La linéarité', 'Le bouclage (feedback)', 'La mise en cascade', 'La perturbation'],
+        ans: 1,
+        exp: 'Chapitre I (Page 1) : ce retour constitue le bouclage, appelé aussi « feedback » (nourrir en retour).'
+      },
+      {
+        id: 'p1_2', part: 1, num: 2,
+        q: 'Dans la structure générale d\'un système asservi, quel organe est qualifié d\'« organe muscle » ?',
+        opts: ['Le régulateur', 'Le capteur', 'L\'actionneur', 'Le comparateur'],
+        ans: 2,
+        exp: 'Chapitre II-3 (Page 4) : l\'actionneur apporte la puissance nécessaire à la tâche (« organe muscle », ex. : vanne), tandis que le régulateur est l\'« organe intelligent ».'
+      },
+      {
+        id: 'p1_3', part: 1, num: 3,
+        q: 'Quelle est la différence principale entre un système régulateur et un système suiveur ?',
+        opts: [
+          'Le régulateur a une entrée constante, le suiveur a une entrée variable dans le temps',
+          'Le régulateur est en boucle ouverte, le suiveur est en boucle fermée',
+          'Le suiveur ne possède jamais de capteur',
+          'Le régulateur ne subit pas de perturbations'
+        ],
+        ans: 0,
+        exp: 'Chapitre II-5 (Pages 5–6) : un régulateur maintient la sortie sur une consigne constante malgré les perturbations ; un suiveur suit une entrée variable dans le temps.'
+      },
+      {
+        id: 'p1_4', part: 1, num: 4,
+        q: 'Un système dont la réponse indicielle présente des oscillations entretenues d\'amplitude constante est :',
+        opts: [
+          'Instable (divergence)',
+          'Stable avec une marge suffisante',
+          'Stable avec une marge insuffisante (à la limite de stabilité)',
+          'En boucle ouverte'
+        ],
+        ans: 2,
+        exp: 'Chapitre II-6 (Page 8) : des oscillations entretenues d\'amplitude constante correspondent à une marge de stabilité insuffisante (limite de stabilité).'
+      },
+      {
+        id: 'p1_5', part: 1, num: 5,
+        q: 'Quelle est la transformée de Laplace de l\'échelon unitaire Γ(t) = 1 (pour t > 0) ?',
+        opts: ['1', '1 / p', '1 / p²', 'e^(−Tp)'],
+        ans: 1,
+        exp: 'Chapitre III-1 (Page 9) : Γ(t) = 1 ⟷ 1/p (tandis que δ(t) ⟷ 1 et t ⟷ 1/p²).'
+      },
+      {
+        id: 'p1_6', part: 1, num: 6,
+        q: 'Lorsque les conditions initiales sont nulles, dériver par rapport au temps en Laplace revient à :',
+        opts: ['Diviser par p', 'Ajouter p', 'Multiplier par p', 'Remplacer p par 0'],
+        ans: 2,
+        exp: 'Chapitre III-2 (Page 12) : avec conditions initiales nulles, d/dt → p et ∫dt → 1/p.'
+      },
+      {
+        id: 'p1_7', part: 1, num: 7,
+        q: 'Pour F(p) = (2p + 3) / ((p + 2)(p + 1)), quels sont les pôles et le zéro ?',
+        opts: [
+          'Pôles : −2 et −1 ; Zéro : −3/2',
+          'Pôles : +2 et +1 ; Zéro : +3/2',
+          'Pôle : −3/2 ; Zéros : −2 et −1',
+          'Pôles : −2 et −1 ; Zéro : −2/3'
+        ],
+        ans: 0,
+        exp: 'Chapitre IV-1 (Page 14) : les pôles annulent le dénominateur (p = −2, p = −1) et le zéro annule le numérateur (2p + 3 = 0 ⇔ p = −3/2).'
+      },
+      {
+        id: 'p1_8', part: 1, num: 8,
+        q: 'Pour un système bouclé à retour unitaire (H₂ = 1) de chaîne directe H(p)·F(p), quelle est la fonction de transfert en boucle fermée ?',
+        opts: [
+          'F(p)·H(p)',
+          'F(p)·H(p) / [1 − F(p)·H(p)]',
+          'F(p)·H(p) / [1 + F(p)·H(p)]',
+          '1 / [1 + F(p)·H(p)]'
+        ],
+        ans: 2,
+        exp: 'Chapitre IV-2 (Page 15) : Y(p) = F·H·[U(p) − Y(p)] ⇒ Y(p)/U(p) = (F·H) / (1 + F·H).'
+      },
+
+      // --- PARTIE 2 (8 QCM) ---
+      {
+        id: 'p2_1', part: 2, num: 1,
+        q: 'Pour un système du 1er ordre F(p) = K / (1 + τp) soumis à un échelon u₀·Γ(t), quel est le temps de réponse à 5 % (T₉₅) ?',
+        opts: ['T₉₅ = τ', 'T₉₅ = 2τ', 'T₉₅ = 3τ', 'T₉₅ = 5τ'],
+        ans: 2,
+        exp: 'Chapitre V-2 (Page 21) : à t = 3τ, la réponse atteint 95 % de Ku₀ (écart résiduel de 5 %), donc T₉₅ = 3τ.'
+      },
+      {
+        id: 'p2_2', part: 2, num: 2,
+        q: 'Quelle est l\'erreur de traînage ε_T d\'un système du 1er ordre soumis à une rampe u(t) = a·t ?',
+        opts: ['ε_T = K·a / τ', 'ε_T = K·a·τ', 'ε_T = 2ξ·a·K·τ', 'ε_T = 0'],
+        ans: 1,
+        exp: 'Chapitre V-2 (Pages 21–22) : le comportement limite est y_l(t) = Ka(t − τ), d\'où une erreur de traînage constante ε_T = Kaτ.'
+      },
+      {
+        id: 'p2_3', part: 2, num: 3,
+        q: 'Pour un système du 2e ordre, quelle valeur du coefficient d\'amortissement ξ minimise le temps de réponse T₉₅ ?',
+        opts: ['ξ = 0,2', 'ξ = 0,7 (≈ √2 / 2)', 'ξ = 1,0', 'ξ = 2,0'],
+        ans: 1,
+        exp: 'Chapitre V-3 (Pages 24–25) : T₉₅ est minimum pour ξ = 0,7 (compromis optimal rapidité/amortissement avec un dépassement d\'environ 4 %).'
+      },
+      {
+        id: 'p2_4', part: 2, num: 4,
+        q: 'Pour un système du 2e ordre soumis à un échelon de vitesse (rampe a·t), quelle est l\'erreur de traînage en régime permanent ?',
+        opts: ['ε_T = a·K·τ_n', 'ε_T = 2ξ·a·K·τ_n', 'ε_T = K·a / (2ξ)', 'ε_T = 6ξ·τ_n'],
+        ans: 1,
+        exp: 'Chapitre V-3 (Pages 25–26) : en régime permanent sur rampe, l\'erreur de traînage d\'un 2e ordre vaut ε_T = 2ξaKτ_n.'
+      },
+      {
+        id: 'p2_5', part: 2, num: 5,
+        q: 'Dans l\'Exercice 5 (m·x\'\' + k·x = 0, x(0⁺) = x₀), pourquoi lim_{p→0} p·X(p) = 0 ne donne-t-il PAS lim_{t→∞} x(t) ?',
+        opts: [
+          'Parce que le système est du 1er ordre',
+          'Parce que x(0⁺) est nul',
+          'Parce que x(t) oscille indéfiniment sans limite quand t → ∞',
+          'Parce qu\'il faut multiplier par p²'
+        ],
+        ans: 2,
+        exp: 'Exercice 5 (Page 35) : x(t) = x₀ cos(√(k/m)·t) varie indéfiniment entre −x₀ et +x₀. La limite temporelle n\'existe pas, donc le théorème de la valeur finale ne s\'applique pas.'
+      },
+      {
+        id: 'p2_6', part: 2, num: 6,
+        q: 'Dans l\'Exercice 6 (circuit RC à 2 condensateurs C₁, C₂), quelle est la valeur du courant i(0⁺) juste après fermeture de l\'interrupteur ?',
+        opts: [
+          'i(0⁺) = 0',
+          'i(0⁺) = E₁ / R',
+          'i(0⁺) = (E₁ / R) · [C₁ / (C₁ + C₂)]',
+          'i(0⁺) = E₁ · C₁'
+        ],
+        ans: 2,
+        exp: 'Exercice 6 (Page 37) : par le théorème de Millman, I(p) = E₁C₁ / [1 + R(C₁+C₂)p], d\'où i(0⁺) = (E₁/R)·[C₁/(C₁+C₂)].'
+      },
+      {
+        id: 'p2_7', part: 2, num: 7,
+        q: 'Dans l\'Exercice 9 (Machine à courant continu en moteur), pourquoi le schéma isolant E_g comme sortie de l\'équation électrique est-il inacceptable ?',
+        opts: [
+          'Il annule le couple moteur C_m',
+          'Il inverse la causalité physique et introduit des blocs dérivateurs (Jp + B) et (R_a + Lp) en retour',
+          'Il supprime l\'intégrateur 1/p',
+          'Il ne fait pas apparaître la résistance R_a'
+        ],
+        ans: 1,
+        exp: 'Exercice 9 (Pages 42–43) : isoler I_a = (V_a − E_g)/(R + Lp) respecte la causalité physique ; isoler E_g crée des dérivateurs non causaux en boucle de retour.'
+      },
+      {
+        id: 'p2_8', part: 2, num: 8,
+        q: 'Pour ramener un système bouclé (chaîne directe A, retour B) à un système à retour unitaire (FR = 1), que place-t-on dans la boucle et en sortie ?',
+        opts: [
+          'A/B dans la boucle et B en sortie',
+          'A + B dans la boucle et 1 en sortie',
+          'A·B dans la boucle (FTBO = A·B) et un bloc compensateur 1/B en sortie',
+          'B dans la boucle et A en sortie'
+        ],
+        ans: 2,
+        exp: 'Exercice 10 (Page 45) : on intègre B dans la chaîne directe de la boucle unitaire (FTBO = A·B, FR = 1) et on compense par 1/B en sortie hors boucle.'
+      },
+
+      // --- PARTIE 3 (8 QCM) ---
+      {
+        id: 'p3_1', part: 3, num: 1,
+        q: 'Dans le diagramme de Bode, à quoi correspond une asymptote de pente +1 ?',
+        opts: [
+          '+10 dB/décade ou +3 dB/octave',
+          '+20 dB/décade ou +6 dB/octave',
+          '+40 dB/décade ou +12 dB/octave',
+          '+6 dB/décade ou +20 dB/octave'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-2-1 (Pages 51–52) : 20 log₁₀(10) = 20 dB/décade et 20 log₁₀(2) = 6 dB/octave.'
+      },
+      {
+        id: 'p3_2', part: 3, num: 2,
+        q: 'Pour h₂(ω) = 1 / (1 + jωT) à la pulsation de cassure ω = ω_b = 1/T, quels sont le module exact et la phase exacte ?',
+        opts: ['+3 dB et +45°', '0 dB et −90°', '−3 dB et −45°', '−6 dB et −45°'],
+        ans: 2,
+        exp: 'Chapitre VI-2-2 (Pages 55–56) : à ω = ω_b, l\'écart réel par rapport à 0 dB est −3 dB et la phase vaut −π/4 (−45°).'
+      },
+      {
+        id: 'p3_3', part: 3, num: 3,
+        q: 'Pour un pôle du 2e ordre h₄(ω) = [1 − (ω/ω_b)² + 2jξ(ω/ω_b)]⁻¹, quelle est la condition d\'existence d\'une résonance et sa pulsation ω_R ?',
+        opts: [
+          'ξ < 1 et ω_R = ω_b √(1 − ξ²)',
+          '2ξ² − 1 < 0 (soit ξ² < 1/2) et ω_R = ω_b √(1 − 2ξ²)',
+          'ξ > 1 et ω_R = ω_b √(ξ² − 1)',
+          'ξ = 0,7 et ω_R = ω_b'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-3-2 (Page 64) : le maximum de |h₄(ω)| existe si 2ξ² − 1 < 0, à la pulsation de résonance ω_R = ω_b √(1 − 2ξ²).'
+      },
+      {
+        id: 'p3_4', part: 3, num: 4,
+        q: 'Quelle est la forme géométrique du lieu de Nyquist de h₂(ω) = 1 / (1 + jωT) ?',
+        opts: [
+          'Une demi-droite verticale d\'abscisse R = 1',
+          'Un arc de parabole dans le demi-plan supérieur',
+          'Un demi-cercle inférieur de centre (1/2 ; 0) et de rayon 1/2',
+          'Le demi-axe imaginaire négatif'
+        ],
+        ans: 2,
+        exp: 'Chapitre VI-3-1 (Pages 62–63) : [R(ω) − 1/2]² + X(ω)² = 1/4, obtenu par inversion de la droite 1 + jωT.'
+      },
+      {
+        id: 'p3_5', part: 3, num: 5,
+        q: 'Dans le plan de Black (|H|_dB en fonction de α°), quelle courbe représente un intégrateur pur h₆(ω) = 1 / (jωT) ?',
+        opts: [
+          'Une droite verticale en α = +90° parcourue vers le haut',
+          'Une droite verticale en α = −90° parcourue vers le bas (ω ↗)',
+          'Une droite horizontale à 0 dB',
+          'Un demi-cercle passant par (−45°, −3 dB)'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-4-3 (Page 69) : α₆ = −90° constant et |h₆|_dB = 20 log₁₀(ω_b/ω) décroît de +∞ vers −∞ quand ω croît.'
+      },
+      {
+        id: 'p3_6', part: 3, num: 6,
+        q: 'Sur l\'abaque de Black–Nichols (Page 74), au point M où la boucle ouverte vaut |G|_dB = 0 dB et Arg(G) = −90°, quelles sont les valeurs en boucle fermée F = G/(1+G) ?',
+        opts: [
+          '|F|_dB = 0 dB et Arg(F) = −90°',
+          '|F|_dB = −3 dB et Arg(F) = −45°',
+          '|F|_dB = +3 dB et Arg(F) = −135°',
+          '|F|_dB = −6 dB et Arg(F) = −180°'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-4-4 (Page 74) : si G = −j, alors F = −j/(1 − j) = (1 − j)/2, soit |F| = 1/√2 (−3 dB) et Arg(F) = −45°.'
+      },
+      {
+        id: 'p3_7', part: 3, num: 7,
+        q: 'Pour utiliser l\'abaque de Nichols lorsque la boucle de retour contient un bloc H(p) ≠ 1, quelle démarche applique-t-on ?',
+        opts: [
+          'On trace G(jω) seul et on multiplie le résultat par H(jω)',
+          'On trace G(jω)·H(jω), on lit la B.F. sur Nichols, puis on divise par H(jω)',
+          'On trace G(jω) / H(jω) puis on ajoute 1',
+          'L\'abaque de Nichols est inutilisable si H(p) ≠ 1'
+        ],
+        ans: 1,
+        exp: 'Chapitre VI-4-4 (Page 75) : F(jω) = [G(jω)h(jω) / (1 + G(jω)h(jω))] · [1 / h(jω)].'
+      },
+      {
+        id: 'p3_8', part: 3, num: 8,
+        q: 'Pour un système du 1er ordre H₁(p) = 1 / (1 + Tp) soumis à un échelon unitaire, quelles sont les valeurs du temps de montée t_m (10 % → 90 %) et du temps de réponse t_r (±5 %) ?',
+        opts: [
+          't_m = T et t_r = 2T',
+          't_m = 2,2 T et t_r = 3 T',
+          't_m = 3 T et t_r = 5 T',
+          't_m = 0,63 T et t_r = 0,95 T'
+        ],
+        ans: 1,
+        exp: 'Chapitre VII (Page 78) : t_m = T ln(9) = 2,2 T et t_r = −T ln(0,05) = 3 T (avec une erreur statique nulle).'
+      },
+
+      // --- PARTIE 4 (8 QCM) ---
+      {
+        id: 'p4_1', part: 4, num: 1,
+        q: 'Quelle est la condition nécessaire et suffisante (C.N.S.) de stabilité d\'un système en boucle fermée selon le critère de Routh ?',
+        opts: [
+          'Tous les coefficients du polynôme sont nuls',
+          'Aucun changement de signe dans la 1re colonne du tableau de Routh',
+          'Exactement un changement de signe dans la 1re colonne',
+          'La 1re ligne du tableau est décroissante'
+        ],
+        ans: 1,
+        exp: 'Chapitre VIII-2 (Pages 79–80) : stabilité ⇔ tous les pôles de la FTBF ont une partie réelle strictement négative ⇔ aucun changement de signe dans la 1re colonne de Routh.'
+      },
+      {
+        id: 'p4_2', part: 4, num: 2,
+        q: 'Dans l\'Exercice 11 (retour unitaire, FTBO = C(p)), quel polynôme doit-on utiliser pour construire le tableau de Routh ?',
+        opts: ['D(p) = C(p)', 'D(p) = 1 − C(p)', 'D(p) = 1 + C(p)', 'D(p) = p · C(p)'],
+        ans: 2,
+        exp: 'Exercice 11 (Page 83) : FTBF = C(p) / [1 + C(p)], donc le polynôme caractéristique en boucle fermée est D(p) = 1 + C(p).'
+      },
+      {
+        id: 'p4_3', part: 4, num: 3,
+        q: 'Selon les critères géométriques (FTBO à retour unitaire parcourue dans le sens des ω croissants), un système est stable en B.F. si :',
+        opts: [
+          'En Nyquist, on laisse (−1 ; 0) à GAUCHE ; en Black, on laisse (−180° ; 0 dB) à DROITE',
+          'En Nyquist, on laisse (−1 ; 0) à DROITE ; en Black, on laisse (−180° ; 0 dB) à GAUCHE',
+          'En Bode, le gain est supérieur à 0 dB lorsque la phase vaut −180°',
+          'La courbe passe exactement par le point critique (−1 ; 0)'
+        ],
+        ans: 0,
+        exp: 'Chapitre VIII-3 (Pages 98–99) : stable si (−1 ; 0) est à gauche en Nyquist, (−180° ; 0 dB) est à droite en Black, et |FTBO(ω_ox)|_dB < 0 dB en Bode.'
+      },
+      {
+        id: 'p4_4', part: 4, num: 4,
+        q: 'Quelles sont les valeurs recommandées dans le cours pour assurer un bon degré de stabilité ?',
+        opts: ['M_α = 15° et M_g = 3 dB', 'M_α = 45° et M_g = 12 dB', 'M_α = 90° et M_g = 0 dB', 'M_α = −45° et M_g = −12 dB'],
+        ans: 1,
+        exp: 'Chapitre VIII-4 (Page 101) : pour un bon degré de stabilité, on vise M_α = 45° et M_g = 12 dB (et ξ ≈ 0,7 pour un 2e ordre).'
+      },
+      {
+        id: 'p4_5', part: 4, num: 5,
+        q: 'Un système bouclé de Classe 1 (un intégrateur pur 1/p en boucle ouverte) soumis à un échelon de position puis à une rampe de vitesse présente respectivement :',
+        opts: [
+          'Une erreur finie en position et une erreur divergente en vitesse',
+          'Une erreur nulle en position et une erreur finie ε_v = a / K_v en vitesse',
+          'Une erreur nulle en position et une erreur nulle en vitesse',
+          'Une erreur divergente sur les deux entrées'
+        ],
+        ans: 1,
+        exp: 'Chapitre IX-1 (Pages 104–105) : en classe 1, l\'erreur de position est nulle (0), l\'erreur de vitesse vaut a / K_v, et l\'erreur d\'accélération diverge.'
+      },
+      {
+        id: 'p4_6', part: 4, num: 6,
+        q: 'Où doit-on placer un intégrateur pur pour éliminer en régime permanent l\'effet d\'une perturbation constante P ?',
+        opts: [
+          'En aval de la perturbation (après le sommateur de P)',
+          'Dans la chaîne de retour uniquement',
+          'En amont de la perturbation (avant le sommateur de P)',
+          'Un intégrateur ne peut pas rejeter une perturbation constante'
+        ],
+        ans: 2,
+        exp: 'Chapitre IX-3 (Pages 106–107) : les intégrateurs placés en amont de la perturbation annulent son effet (1 intégration pour une perturbation constante, 2 pour une rampe).'
+      },
+      {
+        id: 'p4_7', part: 4, num: 7,
+        q: 'Dans l\'Exercice 17 Bis, quel est l\'effet du retard pur e^(−5p) sur le diagramme de Bode ?',
+        opts: [
+          'Il augmente le gain aux hautes fréquences sans changer la phase',
+          'Il laisse le module inchangé (|e^(−j5ω)| = 1) mais ajoute un déphasage négatif −5ω qui dégrade la stabilité',
+          'Il apporte une avance de phase de +90°',
+          'Il réduit l\'erreur statique à zéro'
+        ],
+        ans: 1,
+        exp: 'Exercice 17 Bis (Pages 110–111) : un retard pur ne modifie pas le module mais fait chuter la phase de −5ω rad, faisant franchir −180°.'
+      },
+      {
+        id: 'p4_8', part: 4, num: 8,
+        q: 'Selon le Chapitre X (Page 112), quel est l\'ordre de priorité d\'un système correcteur et quelle structure de schéma bloc utilise-t-on ?',
+        opts: [
+          'D\'abord la rapidité, puis la stabilité, en boucle ouverte',
+          'D\'abord la stabilité, puis la rapidité et la précision, en se ramenant toujours à un retour unitaire',
+          'Uniquement annuler l\'erreur statique sans vérifier la stabilité',
+          'Supprimer la chaîne de retour pour éviter les oscillations'
+        ],
+        ans: 1,
+        exp: 'Chapitre X (Page 112) : améliorer en priorité la stabilité puis la rapidité et la précision/régulation, en se ramenant toujours au schéma bloc équivalent à retour unitaire.'
+      },
+
+      // --- PARTIE 5 (8 QCM) ---
+      {
+        id: 'p5_1', part: 5, num: 1,
+        q: 'Quel est l\'effet principal de l\'action Intégrale H(p) = 1/(T_i·p) sur un système asservi ?',
+        opts: [
+          'Elle agit aux hautes fréquences et évite les dépassements',
+          'Elle annule l\'erreur statique ε_s = 0 mais ralentit le système et augmente l\'instabilité (−90°)',
+          'Elle n\'a aucun effet en régime permanent',
+          'Elle divise le gain en basses fréquences par 10'
+        ],
+        ans: 1,
+        exp: 'Chapitre X-1 (Page 114) : l\'action I (passé, B.F.) annule ε_s en statique mais dégrade la stabilité (−90°) et la rapidité en dynamique.'
+      },
+      {
+        id: 'p5_2', part: 5, num: 2,
+        q: 'Dans la méthode de ZDAN pour régler un PI sur F(p) = A / [(1 + T₁p)(1 + T₂p)] avec T₁ > T₂, comment choisit-on T_i ?',
+        opts: [
+          'T_i = T₂ (pôle le plus rapide)',
+          'T_i = T₁ (pôle le plus lent, afin de le compenser)',
+          'T_i = T₁ + T₂',
+          'T_i = √(T₁·T₂)'
+        ],
+        ans: 1,
+        exp: 'Chapitre X-2 a (Page 116) : on choisit T_i = T₁ pour éliminer le pôle le plus lent, ramenant la FTBO_c à un second ordre avec intégrateur.'
+      },
+      {
+        id: 'p5_3', part: 5, num: 3,
+        q: 'Par rapport à la méthode de ZDAN, quel est le compromis de la méthode de l\'optimum symétrique ?',
+        opts: [
+          'Plus rapide et plus précis, mais moins stable',
+          'Plus robuste et plus stable, mais moins rapide et moins précis',
+          'Identique à ZDAN dans tous les cas',
+          'N\'annule pas l\'erreur statique'
+        ],
+        ans: 1,
+        exp: 'Chapitre X-2 c (Pages 120–121) : grâce à la tangente horizontale de phase en ω_0dB, l\'optimum symétrique est plus robuste/stable, mais moins rapide et moins précis que ZDAN.'
+      },
+      {
+        id: 'p5_4', part: 5, num: 4,
+        q: 'Pour un correcteur à avance de phase H(p) = K_d·(1 + a·T_d·p)/(1 + T_d·p) avec a > 1 (KHUO), quelles sont l\'avance de phase maximale φ_m et sa pulsation ω_n ?',
+        opts: [
+          'sin(φ_m) = (a − 1)/(a + 1) et ω_n = 1 / (T_d·√a)',
+          'sin(φ_m) = (a + 1)/(a − 1) et ω_n = T_d·√a',
+          'tg(φ_m) = a et ω_n = 1 / T_d',
+          'φ_m = 90° constant et ω_n = a / T_d'
+        ],
+        ans: 0,
+        exp: 'Chapitre X-3 a (Page 122) : sin(φ_m) = (a − 1)/(a + 1) atteint au milieu logarithmique ω_n = 1 / (T_d·√a).'
+      },
+      {
+        id: 'p5_5', part: 5, num: 5,
+        q: 'Dans le montage AOP inverseur du régulateur PD (Z₁ = R₁∥C₁, Z₂ = R₂∥C₂), à quelle condition le correcteur est-il à avance de phase ?',
+        opts: [
+          'T₁ = R₁C₁ < T₂ = R₂C₂',
+          'T₁ = R₁C₁ > T₂ = R₂C₂',
+          'R₁ = R₂ obligatoirement',
+          'x = 1 uniquement'
+        ],
+        ans: 1,
+        exp: 'Chapitre X-5 b (Page 127) : S/E = −(1/x)(R₂/R₁)(1+T₁p)/(1+T₂p) est à avance de phase lorsque T₁ > T₂ (et à retard de phase si T₁ < T₂).'
+      },
+      {
+        id: 'p5_6', part: 5, num: 6,
+        q: 'Dans l\'Exercice 21 (Régulation de température), pourquoi faut-il passer d\'un régulateur PD à un PID en fin d\'étude ?',
+        opts: [
+          'Parce que le PD rend le système instable',
+          'Parce que le PD laisse une erreur statique résiduelle (~9 %) que seule l\'action Intégrale peut annuler',
+          'Parce que le PD ralentit le temps de réponse à 35 s',
+          'Parce que le PD amplifie la perturbation par 11'
+        ],
+        ans: 1,
+        exp: 'Exercice 21 (Page 144) : le régulateur PD R(p) = 10(1+10p) ramène t_s à 1,09 s et divise la perturbation par 11, mais laisse ε_s = 1/11 ≈ 9 %.'
+      },
+      {
+        id: 'p5_7', part: 5, num: 7,
+        q: 'Dans le Problème 6 de l\'Examen Final 2025–2026, un zéro apparaît en 1re colonne du tableau de Routh (ligne p¹). Que conclut-on après remplacement par ε → 0⁺ ?',
+        opts: [
+          'Le système est strictement asymptotiquement stable',
+          'Le système est strictement instable',
+          'Le système possède des racines sur l\'axe imaginaire : il est marginalement stable',
+          'Le critère de Routh ne peut pas être appliqué'
+        ],
+        ans: 2,
+        exp: 'Examen Final, Problème 6 (Page 151) : aucun changement de signe avec ε → 0⁺ et présence de pôles imaginaires purs ⇒ stabilité marginale.'
+      },
+      {
+        id: 'p5_8', part: 5, num: 8,
+        q: 'Dans le Problème 7 de l\'Examen Final (G(p) = 1/[(1+0,1p)(1+0,025p)], PI par ZDAN, M_φ = 45°), quelles sont les valeurs obtenues pour ω₀ et K_p ?',
+        opts: [
+          'ω₀ = 10 rad/s et K_p = √2',
+          'ω₀ = 40 rad/s et K_p = 4√2',
+          'ω₀ = 200 rad/s et K_p = 0,81',
+          'ω₀ = 100 rad/s et K_p = 15'
+        ],
+        ans: 1,
+        exp: 'Examen Final, Problème 7 (Page 152) : T_i = 0,1 s ⇒ 0,025ω₀ = tg(45°) = 1 ⇒ ω₀ = 40 rad/s et |FTBO_c(40)| = K_p / (4√2) = 1 ⇒ K_p = 4√2.'
+      }
+    ];
+
+    /* =========================================================================
+       STATE & RENDER ENGINE
+       ========================================================================= */
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const answers = {}; // { [qId]: chosenIdx }
+    let activePart = 'all';
+    let shuffledMode = false;
+    let shuffledOrder = [...ALL_QUESTIONS];
+    let answerKeyMode = false;
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const themeBtn = document.getElementById('themeBtn');
+    const partTabs = document.querySelectorAll('#partTabs .tab-btn');
+
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.dataset.theme === 'dark';
+      html.dataset.theme = isDark ? 'light' : 'dark';
+      themeBtn.textContent = isDark ? 'Thème : Clair' : 'Thème : Sombre';
+    });
+
+    partTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        partTabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePart = btn.dataset.part;
+        renderQuiz();
+      });
+    });
+
+    window.jumpToPart = function(p) {
+      partTabs.forEach(b => b.classList.toggle('active', b.dataset.part === p));
+      activePart = p;
+      renderQuiz();
+    };
+
+    searchInput.addEventListener('input', () => {
+      clearSearch.style.display = searchInput.value.trim() ? 'inline-block' : 'none';
+      renderQuiz();
+    });
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearch.style.display = 'none';
+      renderQuiz();
+      searchInput.focus();
+    });
+
+    window.toggleShuffle = function() {
+      shuffledMode = !shuffledMode;
+      const btn = document.getElementById('shuffleBtn');
+      btn.classList.toggle('btn-primary', shuffledMode);
+      btn.textContent = shuffledMode ? 'Mode Examen : ACTIF ✓' : 'Mode Examen (Mélanger)';
+      if (shuffledMode) {
+        shuffledOrder = [...ALL_QUESTIONS];
+        for (let i = shuffledOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffledOrder[i], shuffledOrder[j]] = [shuffledOrder[j], shuffledOrder[i]];
+        }
+      }
+      renderQuiz();
+    };
+
+    window.toggleAnswerKey = function() {
+      answerKeyMode = !answerKeyMode;
+      const btn = document.getElementById('keyBtn');
+      btn.textContent = answerKeyMode ? 'Masquer le corrigé' : 'Afficher le corrigé';
+      btn.classList.toggle('btn-primary', answerKeyMode);
+      btn.classList.toggle('btn-amber', !answerKeyMode);
+      renderQuiz();
+    };
+
+    window.resetAll = function() {
+      Object.keys(answers).forEach(k => delete answers[k]);
+      answerKeyMode = false;
+      const keyBtn = document.getElementById('keyBtn');
+      keyBtn.textContent = 'Afficher le corrigé';
+      keyBtn.classList.remove('btn-primary');
+      keyBtn.classList.add('btn-amber');
+      updateStats();
+      renderQuiz();
+    };
+
+    window.pickOption = function(qId, optIdx) {
+      if (answers[qId] !== undefined) return;
+      answers[qId] = optIdx;
+      updateStats();
+      renderQuiz();
+    };
+
+    function updateStats() {
+      let totalCorrect = 0, totalWrong = 0;
+      const perPart = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+
+      ALL_QUESTIONS.forEach(item => {
+        const chosen = answers[item.id];
+        if (chosen !== undefined) {
+          if (chosen === item.ans) {
+            totalCorrect++;
+            perPart[item.part]++;
+          } else {
+            totalWrong++;
+          }
+        }
+      });
+
+      const answered = totalCorrect + totalWrong;
+      const pct = answered > 0 ? Math.round((totalCorrect / answered) * 100) : 0;
+
+      document.getElementById('globalScoreNum').textContent = `${totalCorrect} / ${ALL_QUESTIONS.length}`;
+      document.getElementById('globalScoreSub').textContent = `${answered} répondue${answered > 1 ? 's' : ''} • ${pct} % de réussite`;
+      document.getElementById('progOk').style.width = (totalCorrect / ALL_QUESTIONS.length * 100) + '%';
+      document.getElementById('progBad').style.width = (totalWrong / ALL_QUESTIONS.length * 100) + '%';
+
+      for (let p = 1; p <= 5; p++) {
+        document.getElementById('pScore' + p).textContent = `${perPart[p]} / 8`;
+      }
+
+      const wrongTab = document.querySelector('#partTabs .tab-btn[data-part="wrong"]');
+      wrongTab.textContent = `Mes erreurs (${totalWrong})`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const esc = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return safe.replace(new RegExp('(' + esc + ')', 'gi'), '<mark class="hl">$1</mark>');
+    }
+
+    function buildQuestionCard(item, displayIndex, query) {
+      const chosen = answers[item.id];
+      const isAnswered = chosen !== undefined;
+      const showResult = isAnswered || answerKeyMode;
+      const stateClass = isAnswered ? (chosen === item.ans ? 'state-correct' : 'state-wrong') : '';
+
+      const optsHtml = item.opts.map((opt, idx) => {
+        let cls = 'quiz-opt';
+        if (showResult) {
+          if (idx === item.ans) cls += ' correct';
+          else if (isAnswered && idx === chosen) cls += ' wrong';
+        }
+        const disabled = (isAnswered || answerKeyMode) ? 'disabled' : '';
+        return `<button type="button" class="${cls}" ${disabled} onclick="pickOption('${item.id}', ${idx})">
+          <span class="opt-let">${LETTERS[idx]}</span>
+          <span>${highlightText(opt, query)}</span>
+        </button>`;
+      }).join('');
+
+      return `<div class="quiz-q ${stateClass}">
+        <div class="q-head">
+          <p class="q-title">${displayIndex}. ${highlightText(item.q, query)}</p>
+          <span class="q-badge">Partie ${item.part} • Q${item.num}</span>
+        </div>
+        <div class="quiz-opts">${optsHtml}</div>
+        <div class="quiz-exp ${showResult ? 'show' : ''}">
+          <strong>Explication :</strong> ${highlightText(item.exp, query)}
+        </div>
+      </div>`;
+    }
+
+    function renderQuiz() {
+      const qRaw = searchInput.value.trim();
+      const qLower = qRaw.toLowerCase();
+      const source = shuffledMode ? shuffledOrder : ALL_QUESTIONS;
+
+      const filtered = source.filter(item => {
+        if (activePart === 'wrong') {
+          if (answers[item.id] === undefined || answers[item.id] === item.ans) return false;
+        } else if (activePart !== 'all') {
+          if (String(item.part) !== activePart) return false;
+        }
+        if (qLower) {
+          const hay = (item.q + ' ' + item.opts.join(' ') + ' ' + item.exp).toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('matchInfo').textContent =
+        filtered.length + (filtered.length > 1 ? ' questions affichées' : ' question affichée');
+
+      const root = document.getElementById('quizRoot');
+      if (filtered.length === 0) {
+        root.innerHTML = `<div class="empty-state">
+          ${activePart === 'wrong'
+            ? 'Aucune erreur enregistrée pour le moment ! Continuez votre entraînement ou sélectionnez <strong>Toutes les parties</strong>.'
+            : 'Aucune question ne correspond à votre filtre. Effacez la recherche ou choisissez <strong>Toutes les parties</strong>.'}
+        </div>`;
+        return;
+      }
+
+      if (shuffledMode || activePart === 'wrong') {
+        const hdrTitle = shuffledMode
+          ? 'Mode Examen — Questions mélangées (Parties 1 à 5)'
+          : 'Révision ciblée — Questions à retravailler';
+        root.innerHTML = `<section class="part-block">
+          <div class="part-header">
+            <h2>${hdrTitle}</h2>
+            <span class="page-tag">${filtered.length} QCM</span>
+          </div>
+          <div class="part-body">
+            ${filtered.map((item, idx) => buildQuestionCard(item, idx + 1, qRaw)).join('')}
+          </div>
+        </section>`;
+        return;
+      }
+
+      // Grouped by Part 1..5
+      let html = '';
+      for (let p = 1; p <= 5; p++) {
+        const items = filtered.filter(it => it.part === p);
+        if (items.length === 0) continue;
+        const meta = PARTS_META[p];
+        const partCorrect = items.filter(it => answers[it.id] === it.ans).length;
+        html += `<section class="part-block">
+          <div class="part-header">
+            <h2>${meta.title}</h2>
+            <span class="page-tag">${meta.pages} • Score : ${partCorrect} / ${items.length}</span>
+          </div>
+          <div class="part-body">
+            ${items.map(it => buildQuestionCard(it, it.num, qRaw)).join('')}
+          </div>
+        </section>`;
+      }
+      root.innerHTML = html;
+    }
+
+    updateStats();
+    renderQuiz();
+  </script>
+</body>
+</html>
