@@ -9,5 +9,3 @@ CNAM · Électromécanique
 - [Annales et corrigés des examens](05-Examens/)
 - [Fiches interactives et simulations BO/BF](06-Simulations/)
 - [Livres et documents de référence](07-References/)
-
-[Dossier AUT001 sur Google Drive](https://drive.google.com/drive/folders/1QdKTJ1C9s0bndA8URAGXuonw9pXp_Od5)
